@@ -1,0 +1,242 @@
+{
+  "snapshot_id": "2026-11-28-pm",
+  "snapshot_type": "pm",
+  "calendar_date": "2026-11-28",
+  "generated_at": "2026-11-28T18:25:00Z",
+  "generated_at_local": "2026-11-28T13:25:00-05:00",
+  "phase_history": [
+    {
+      "phase": "digest",
+      "ran_at": "2026-11-28T18:00:00Z",
+      "duration_ms": 1500000
+    }
+  ],
+  "tier_counts": {
+    "1": 0,
+    "2": 4,
+    "3": 1
+  },
+  "items": [
+    {
+      "id": "eu-ai-act-article-50-marking-december-2-deadline",
+      "tier": 3,
+      "title": "EU AI Act Article 50(2) marking grace period expires December 2 — 4 days out, every generative AI system placed on the EU market before August 2 must now machine-readably mark its output",
+      "summary": "December 2, 2026 is the AI Omnibus-granted grace-period expiry for the Article 50(2) provider duty to make AI-generated output detectable through machine-readable marks. The grace period applies ONLY to generative AI systems that were already on the EU market before August 2, 2026 (when Article 50 as a whole took effect); systems placed on the market on or after August 2 had no grace period and have been obligated since. Deployer duties — labelling of deepfakes under Article 50(4) and the emotion-recognition / biometric-categorisation notification duties — were never postponed; they have been in force since August. Pre-existing synthetic content generated before August 2, 2026 does not need to be retroactively marked. The Commission's voluntary Code of Practice on marking and labelling AI-generated content has been formally assessed by the AI Board and Commission as adequate for Article 50 compliance, but signing it remains optional. One widely-cited exemption: where an AI-generated text has been reviewed and edited by a human with named editorial responsibility, the text disclosure obligation does not apply — though law-firm commentary (Ropes & Gray, Reed Smith) has cautioned that the reviewer needs real expertise and authority, not a rubber-stamp sign-off. The grace period derives from the AI Omnibus politically agreed on May 7, 2026 and published in late July; the Omnibus also delayed standalone high-risk deadlines to December 2, 2027 and product-embedded high-risk to August 2, 2028.",
+      "link": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "why_it_matters": "This is the deadline that quietly closes one of the two narrow windows the AI Omnibus opened in May. If you (or anyone in a codebase you work on) ship a generative-AI-assisted feature that touches EU users — text generation, image generation, audio, deepfakes, any synthetic output — and that feature was live before August 2, by December 2 the output has to carry a machine-readable mark that identifies it as AI-generated. The specific obligation is on the provider (the company that offers the generative system), not downstream resellers or users, but deployer duties on labelling deepfakes have already been in force since August, and the Commission has specifically said a deployer can't satisfy its own Article 50(4) duty by pointing at the provider's embedded mark. For Gabe specifically: not a direct Python-stack issue, but the concrete-takeaway shape of the rule is worth internalizing because the same pattern is about to show up in other jurisdictions (US FCC AI call rules landed September; UK CMA consultation runs through Q1 2027). The thing to watch over the next 4 days is whether any major US lab with EU exposure quietly publishes a technical note on their marking scheme (C2PA Content Credentials, SynthID, watermarking scheme X). The voluntary Code of Practice is the shortest path to a defensible compliance posture, but it's not a legal safe harbour — the AI Board calls it 'adequate' for demonstrating compliance, which legal commentary reads as meaningfully weaker than 'presumed compliant.'",
+      "why_it_matters_brief": "Pre-August generative AI systems in the EU must machine-readably mark their output by Dec 2 — the AI Omnibus grace period closes in 4 days, deployer deepfake-labelling duties have been live since August.",
+      "source": {
+        "name": "European Commission AI Office — Article 50 FAQ (digital-strategy.ec.europa.eu); Cloud Security Alliance research note (September 2026); Ropes & Gray 'You Talkin' to Me?' operationalising transparency obligations; Reed Smith 'Always Read the Label'; BSI press release (August 2026); Morgan Lewis Sourcing blog (August 2026)",
+        "type": "scrape",
+        "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+      },
+      "region": "EU",
+      "hero_image": null,
+      "added_at": "2026-11-28T18:20:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-28T18:20:00Z",
+          "by": "digest",
+          "change": "created — December 2 2026 AI Omnibus grace-period expiry for Article 50(2) machine-readable marking of generative AI output. Applies only to systems on the market before August 2 2026. Deployer deepfake-labelling and emotion-recognition duties live since August and were never postponed. Voluntary Code of Practice assessed as 'adequate' by AI Board. Human-review editorial-responsibility exemption applies to text. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "European Commission — Article 50 FAQ",
+          "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+          "take": "Primary EU source. Article 50 FAQ explains the provider duty under 50(2), the four deployer duties under 50(3) and 50(4), and the human-review editorial-responsibility carve-out. Does not retroactively require marking of pre-August 2 output."
+        },
+        {
+          "source": "Cloud Security Alliance — 'EU AI Act Watermarking Grace Period Ends December 2026'",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-article50-watermarking-deadline/",
+          "take": "Research note dated September 21, 2026. Dates the AI Omnibus political agreement to May 7, confirms the scope of the December 2 grace-period expiry applies only to Article 50(2) machine-readable marking for pre-August 2 systems."
+        },
+        {
+          "source": "Ropes & Gray — 'You Talkin' to Me? Operationalising the EU AI Act's Transparency Obligations'",
+          "url": "https://www.ropesgray.com/en/insights/viewpoints/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations",
+          "take": "Primary law-firm commentary. Flags that the human-review editorial-responsibility exemption requires a reviewer with real expertise and named authority, not a rubber-stamp sign-off. Warns that deployers cannot satisfy their own Article 50(4) duty by pointing at the provider's embedded mark."
+        },
+        {
+          "source": "Reed Smith — 'Always Read the Label: EU AI Transparency Rules and Questions That Remain Unanswered'",
+          "url": "https://www.reedsmith.com/our-insights/blogs/viewpoints/102nfqg/always-read-the-label-eu-ai-transparency-rules-and-questions-that-remain-unanswe/",
+          "take": "Secondary commentary. Notes the Commission's draft Article 50 guidelines and that the Code of Practice is 'adequate' for demonstrating compliance rather than creating a legal safe harbour."
+        }
+      ]
+    },
+    {
+      "id": "huggingface-inference-providers-openrouter-routing-nov16",
+      "tier": 2,
+      "title": "Hugging Face Inference Providers switched LLM routing to OpenRouter's engine on November 16 — 600+ models and 80+ providers behind the same HF token, image/video/audio still routed through HF directly",
+      "summary": "On November 16, 2026, Hugging Face moved the routing layer behind its Inference Providers chat/completions API from its own custom router to OpenRouter's engine. The practical change: a call to the Hugging Face chat completions endpoint now goes through OpenRouter, which picks the serving provider in real time based on live price, speed, and reliability, and automatically retries on a different provider if the first one fails. Scope is text/chat only — image generation, video generation, and audio generation still route directly through Hugging Face's own Inference Providers path. The router supports OpenAI's Chat Completions API and Responses API, plus Anthropic's Messages API shape, for every chat model in the catalog. OpenRouter reports its catalog at 600+ models from 80+ providers. The cost model stays the same; sources conflict on whether users can continue to use their own provider API keys for LLM calls. Hugging Face's own blog post frames this as the first step of our partnership with OpenRouter, with later steps including the ability to connect an OpenRouter account directly and to route more task types (not just text) through OpenRouter's engine.",
+      "link": "https://huggingface.co/blog/openrouter",
+      "why_it_matters": "This is a routing-layer change most teams will never notice until they try to pin a specific serving provider. The useful mental model: before Nov 16, 'Hugging Face Inference Providers' was the brand and HF's own router picked which backend handled the call. After Nov 16, 'Hugging Face Inference Providers' is still the brand and the billing surface, but OpenRouter's router is what actually decides which of ~80 backends serves each call. That's good news for most practical workloads — OpenRouter's 'try provider A, fall back to provider B on failure' behavior is exactly the kind of resilience you otherwise have to hand-roll — and bad news if you were depending on consistent provider selection for reproducibility or compliance. For Gabe specifically: if you've been calling Hugging Face's chat endpoint from Python to try a new model, nothing in your code changes, and you get free failover and a larger catalog by default. The concrete thing worth knowing is that when you call the HF endpoint now, which specific provider actually served your response is decided per-request by OpenRouter's live pricing/reliability signal, not by HF directly — which means you can't cleanly correlate 'I got a weird response from this model' with 'this specific provider is miscalibrated' without digging into response metadata. The feature that would most likely matter later: HF's post hints at letting you connect your own OpenRouter account to the HF integration, which is how you'd get a consolidated billing view across both platforms.",
+      "why_it_matters_brief": "Hugging Face's chat/completions API now routes through OpenRouter's engine — 600+ models and 80+ providers behind the same HF token, with automatic cross-provider failover; image/video/audio stay direct.",
+      "source": {
+        "name": "Hugging Face Blog ('Partnership with OpenRouter'); Hugging Face Changelog (inference-providers-openai-compatible); AlphaSignal ('Hugging Face Drops Its Chat Router and Hands Control to OpenRouter'); TestingCatalog; LetsDataScience",
+        "type": "scrape",
+        "url": "https://huggingface.co/blog/openrouter"
+      },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-11-28T18:20:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-28T18:20:00Z",
+          "by": "digest",
+          "change": "created — Hugging Face Inference Providers chat/completions routing moved from HF's custom router to OpenRouter's engine on Nov 16 2026. OpenRouter catalog 600+ models from 80+ providers. Automatic failover and live price/speed/reliability-based provider selection. Image/video/audio generation still routed directly through HF. Sources conflict on whether BYO provider keys are retained for LLMs. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Hugging Face Blog — 'Partnership with OpenRouter'",
+          "url": "https://huggingface.co/blog/openrouter",
+          "take": "Primary announcement from Hugging Face. Frames the November 16 change as the first step of a broader partnership, with planned next steps including OpenRouter account connect and extension to more task types beyond chat."
+        },
+        {
+          "source": "AlphaSignal — 'Hugging Face Drops Its Chat Router and Hands Control to OpenRouter'",
+          "url": "https://alphasignal.ai/news/hugging-face-drops-its-chat-router-and-hands-control-to-openrouter",
+          "take": "Secondary coverage. Confirms the November 16 date, the 600+ models / 80+ providers catalog scope, and that image/video/audio remain on Hugging Face's own path."
+        },
+        {
+          "source": "TestingCatalog — 'Hugging Face Moves Inference Providers Routing to OpenRouter'",
+          "url": "https://www.testingcatalog.com/hugging-face-moves-inference-providers-routing-to-openrouter/",
+          "take": "Secondary technical coverage. Notes the router supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages API shapes across every chat model in the catalog, with automatic retry on a different provider when the first fails."
+        }
+      ]
+    },
+    {
+      "id": "tauri-cli-2-12-5-rustsec-zstandard-nov16",
+      "tier": 2,
+      "title": "Tauri CLI 2.12.5 shipped November 16 as a security-only release — 13 RustSec advisories patched in the bundled Zstandard dependency plus crate bumps to tauri-bundler 2.10.5 and tauri-utils 2.10.3",
+      "summary": "Tauri CLI 2.12.5 shipped on November 16, 2026, and is a single-purpose security release: its primary change is updating the locked Zstandard dependencies to resolve RustSec advisories RUSTSEC-2026-0391, RUSTSEC-2026-0395 through RUSTSEC-2026-0406, and RUSTSEC-2026-0410 — 13 advisories in all. The release also bumps the bundled crates to tauri-bundler@2.10.5 and tauri-utils@2.10.3. There are no new features in 2.12.5. Two days later, on November 18, a follow-up CLI changelog entry addresses a separate issue: the dev server's root URL is now always served as HTML, which restores the auto-reload script that had been broken for certain project layouts. The Tauri core crate remains at 2.11.5 (July 1, 2026) per the GitHub releases page; this release is a CLI/bundler-side patch only. The Zstandard RustSec advisories referenced all cluster in the September-October 2026 disclosure window, meaning teams running Tauri CLI 2.12.4 or earlier have been exposed to those specific Zstd issues for roughly 6-8 weeks before this patch landed.",
+      "link": "https://v2.tauri.app/release/@tauri-apps/cli/v2.12.5/",
+      "why_it_matters": "Tauri is the Rust-based alternative to Electron for building cross-platform desktop apps with HTML/CSS/JS frontends — which is exactly the kind of thing that would be useful for a Python/HTML/CSS developer who wants to ship a desktop app without switching ecosystems. For Gabe specifically: this is the kind of security advisory you should know exists but wouldn't need to act on unless you've actually built with Tauri (the CLI is what runs `cargo tauri dev` and `cargo tauri build`). The specific pattern worth noting: Tauri's security posture is that the CLI and bundler get frequent security-only point releases while the core framework stays on a slower cadence (2.11.5 from July, still current). That's the opposite of the Electron pattern (major-version bumps every few months, lots of breaking changes) and is a reasonable argument for Tauri as the 'pick it up and come back in six months, nothing will have changed under you' option for desktop tooling. The 13-advisory count in a single Zstd dependency is the specific detail worth internalizing — it's a reminder that Rust dependencies, like Python dependencies, accumulate CVEs between releases and the only practical defense is actually keeping tooling updated. The dev-server URL fix on November 18 is minor but useful: if you tried Tauri a month ago, hit the auto-reload issue, and gave up, 2.12.5 plus the Nov 18 patch resolves the specific thing that was broken.",
+      "why_it_matters_brief": "Tauri CLI 2.12.5 is a security-only patch — 13 RustSec advisories in the bundled Zstd dependency, plus a Nov 18 follow-up that restores the broken dev-server auto-reload for some project layouts.",
+      "source": {
+        "name": "Tauri Release Notes v2.12.5 (v2.tauri.app); Tauri CLI Full Changelog; Tauri GitHub Releases",
+        "type": "scrape",
+        "url": "https://v2.tauri.app/release/@tauri-apps/cli/v2.12.5/"
+      },
+      "region": "EU",
+      "hero_image": null,
+      "added_at": "2026-11-28T18:20:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-28T18:20:00Z",
+          "by": "digest",
+          "change": "created — Tauri CLI 2.12.5 shipped Nov 16 2026 as a security-only release. Patches 13 RustSec advisories (RUSTSEC-2026-0391, 0395-0406, 0410) in bundled Zstandard. Bumps tauri-bundler to 2.10.5, tauri-utils to 2.10.3. Nov 18 follow-up CLI changelog entry fixes dev server root URL serving for auto-reload. Core tauri crate remains 2.11.5 from July 1 2026. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Tauri Release Notes — @tauri-apps/cli v2.12.5",
+          "url": "https://v2.tauri.app/release/@tauri-apps/cli/v2.12.5/",
+          "take": "Primary release notes. Lists the 13 RustSec advisories patched in the Zstd dependency and the crate bumps to tauri-bundler@2.10.5 and tauri-utils@2.10.3. No new features."
+        },
+        {
+          "source": "Tauri Core Releases page",
+          "url": "https://tauri.app/release/core/",
+          "take": "Confirms Tauri core crate remains at 2.11.5 (July 1, 2026). The 2.12.5 release is CLI/bundler scope only, not a framework update."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-2-1-327-managed-settings-checksum-nov17",
+      "tier": 2,
+      "title": "Claude Code 2.1.327 shipped November 17 — gateway hint headers now carry a managed-settings checksum so policy drift between client and gateway becomes a detectable error, not a silent misconfiguration",
+      "summary": "Claude Code version 2.1.327 shipped on November 17, 2026. The headline change is a managed-settings checksum attached to gateway hint headers on each outbound request. The purpose is enterprise policy enforcement: when an organization pins Claude Code's behavior via managed settings (model allowlist, tool restrictions, repository-scope rules), every client request now includes a hash of the settings-as-seen-by-the-client, and the Anthropic gateway can compare that hash to what the admin pinned on the policy side. If they differ, the request is a detectable violation rather than a silent 'policy didn't apply because the file wasn't found.' This fits the recent pattern of enterprise-hardening changes in the 2.1.320-series: 2.1.321 added Claude Fable 5.2 as the default Fable model, 2.1.326 made Code Mode work with agent teams, and 2.1.292 earlier in October moved stdio MCP servers to the 2026-07-28 protocol by default. The underlying protocol driving this is MCP 2026-07-28, which is the fifth MCP spec and which Anthropic rolled out across its products through the fall.",
+      "link": "https://code.claude.com/docs/en/changelog",
+      "why_it_matters": "This is a specifically-enterprise feature with specifically-individual-developer implications. The enterprise story: if you work in a company that pins Claude Code via managed settings, the gateway now has cryptographic evidence that the pinned policy actually reached each developer's client, which closes a real audit gap. The individual-developer angle: this is the same pattern that's now standard in every enterprise-grade developer tool, and it's useful to know Claude Code supports it, because the next thing it predicts is per-request policy inspection (what MODEL did my colleague actually use on this commit?). For Gabe specifically: if you're building a Python tool that also makes authenticated requests to a configurable backend, the design pattern Anthropic is using here — client computes a checksum of its view of the settings, gateway validates against its view, mismatch is a detectable condition — is a nice compact example of how to catch 'the config didn't propagate' bugs without needing full policy-replication machinery on both sides. The specific thing worth reading in Anthropic's docs: the changelog shows the full 2.1.320-series as a coherent push to make Claude Code enterprise-safe (managed settings, MCP protocol defaults, agent-team behavior), which means it's the specific window where going from 'personal Claude Code' to 'team Claude Code' got meaningfully easier. The 2.1.327 release itself is small, but the direction is the story.",
+      "why_it_matters_brief": "Claude Code 2.1.327 adds a managed-settings checksum to every gateway request — enterprise policy drift now surfaces as a detectable error, closing a real audit gap for managed deployments.",
+      "source": {
+        "name": "Claude Code Changelog (code.claude.com/docs/en/changelog); ClaudeKit release notes (2.1.327); Havoptic release notes (2.1.326)",
+        "type": "scrape",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-11-28T18:20:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-28T18:20:00Z",
+          "by": "digest",
+          "change": "created — Claude Code 2.1.327 shipped Nov 17 2026. Notable change per third-party trackers (ClaudeKit, Havoptic): gateway hint headers now include a managed-settings checksum enabling enterprise policy drift detection between client and gateway. Fits the 2.1.320-series enterprise-hardening pattern alongside 2.1.321 (Fable 5.2 default), 2.1.326 (Code Mode + agent teams). hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Claude Code Changelog (code.claude.com)",
+          "url": "https://code.claude.com/docs/en/changelog",
+          "take": "Primary authoritative changelog. The 2.1.320-series entries (2.1.321 default Fable model to Fable 5.2, 2.1.326 Code Mode / agent teams, 2.1.327 managed-settings checksum) are all visible on the official page, confirming the enterprise-hardening direction."
+        },
+        {
+          "source": "ClaudeKit — Claude Code 2.1.327 release notes",
+          "url": "https://claudekit.io/en/updates/claude-code-2-1-327/",
+          "take": "Third-party summary of 2.1.327. Dates the release to November 17, 2026 and specifically calls out the managed-settings checksum in gateway hint headers as the notable change."
+        }
+      ]
+    },
+    {
+      "id": "github-copilot-vscode-1-146-agent-model-comparison-nov9",
+      "tier": 2,
+      "title": "GitHub Copilot's November 9 weekly release ships VS Code 1.146 with agent-driven model comparison runs, Enterprise Server repos in the Copilot app, and adds Claude Fable 5.2 plus Gemini 4 Carbon to the picker",
+      "summary": "GitHub published its weekly Copilot changelog entry on November 16, covering the November 9 release wave. The headline VS Code 1.146 feature: an agent can run the same prompt or coding task across multiple models in parallel and produce a side-by-side comparison, so the question 'does Claude or Gemini do this better on my codebase?' becomes a built-in action rather than a manual two-window workflow. The same release added GitHub Enterprise Server repositories to the Copilot app, which is the first time self-hosted enterprise repos have had full Copilot app parity. Two new models joined the picker: Claude Fable 5.2 (shipped by Anthropic November 9 as the flagship upgrade from Fable 5.1 with a 20% price cut, $8 input and $40 output per million tokens) and Gemini 4 Carbon (Google's Gemini 4 release that benchmarks at #2 on the Artificial Analysis Intelligence Index). The Copilot weekly release also surfaced which agent sessions need attention first in VS Code — a prioritization UI addition — on top of the existing September public preview of scheduled recurring agent tasks (hourly, daily, or weekly).",
+      "link": "https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9",
+      "why_it_matters": "Model-comparison-as-a-built-in-feature is the specifically interesting change here, because it maps directly to a workflow that was previously high-friction: 'given this exact codebase state, which model handles my task best?' The old answer was 'run it manually against one, then the other, then eyeball the diff.' The new answer is the agent runs both in parallel and shows you a side-by-side. For Gabe specifically: this is useful if you ever want to try a model other than Claude for a specific Python or HTML task — Copilot is one of the few places where getting Fable 5.2 (Anthropic), Gemini 4 Carbon (Google), and GPT-6.x (OpenAI) side-by-side on the same prompt is a one-click action. The Enterprise Server repos addition is less personally relevant but is the specific thing that was previously a reason enterprises stuck with the older Copilot-for-Business flow. The broader pattern worth noting: GitHub's weekly cadence is the fastest-moving AI-coding-tool release cycle by a wide margin (Anthropic ships Claude Code weekly-ish, Cursor slowed to monthly after its October push, Devin ships quarterly-ish), which means Copilot features often arrive before third-party tracker sites catch up. If you want to see what's new, the changelog itself is the fastest path.",
+      "why_it_matters_brief": "Copilot's Nov 9 release ships side-by-side agent model comparison as a built-in action, plus Claude Fable 5.2 and Gemini 4 Carbon in the model picker — the 'which model handles my task best?' question gets a one-click answer.",
+      "source": {
+        "name": "GitHub Changelog ('GitHub Copilot weekly releases: November 9'); GitHub Copilot usage metrics API; Anthropic Fable 5.2 announcement coverage (9to5Mac, OfficeChai); Google Gemini 4 Carbon via Artificial Analysis Intelligence Index",
+        "type": "scrape",
+        "url": "https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-11-28T18:20:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-28T18:20:00Z",
+          "by": "digest",
+          "change": "created — GitHub Copilot Nov 9 weekly release ships VS Code 1.146 with agent-driven parallel model comparison, adds GitHub Enterprise Server repos to the Copilot app, and adds Claude Fable 5.2 ($8 input / $40 output per 1M, 20% cut vs Fable 5.1) + Gemini 4 Carbon (#2 on Artificial Analysis Intelligence Index) to the model picker. Changelog entry posted Nov 16. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "GitHub Changelog — 'GitHub Copilot weekly releases: November 9'",
+          "url": "https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9",
+          "take": "Primary GitHub changelog entry dated November 16 covering the November 9 release wave. Confirms VS Code 1.146, agent-driven model comparison runs, Enterprise Server repos in the Copilot app, and the two new models added to the picker."
+        },
+        {
+          "source": "9to5Mac — 'Anthropic upgrades Claude with new Fable 5.2 model: details here'",
+          "url": "https://9to5mac.com/2026/11/09/anthropic-upgrades-claude-with-new-fable-5-2-model-details-here/",
+          "take": "Primary consumer-press coverage of the Fable 5.2 launch date (November 9, 2026) and the pricing cut ($8 input / $40 output per 1M tokens, 20% below Fable 5.1)."
+        },
+        {
+          "source": "OfficeChai — 'Anthropic Launches Fable 5.2 & Mythos 5.2, Beats Gemini 4 Carbon, GPT-6 Astra On Most Benchmarks'",
+          "url": "https://officechai.com/ai/fable-5-2-benchmarks/",
+          "take": "Secondary launch coverage of Fable 5.2 and Mythos 5.2. Reports Anthropic-run benchmarks showing Fable 5.2 ahead of Gemini 4 Carbon and GPT-6 Astra on most head-to-heads; same caveat as always — these are the lab's own evals, not independent ones."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}
