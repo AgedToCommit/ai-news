@@ -2,17 +2,22 @@
   "snapshot_id": "2026-11-29-am",
   "snapshot_type": "am",
   "calendar_date": "2026-11-29",
-  "generated_at": "2026-11-29T07:25:00Z",
-  "generated_at_local": "2026-11-29T02:25:00-05:00",
+  "generated_at": "2026-11-29T12:30:00Z",
+  "generated_at_local": "2026-11-29T07:30:00-05:00",
   "phase_history": [
     {
       "phase": "enrichment",
       "ran_at": "2026-11-29T07:00:00Z",
       "duration_ms": 1500000
+    },
+    {
+      "phase": "refresh",
+      "ran_at": "2026-11-29T12:00:00Z",
+      "duration_ms": 1800000
     }
   ],
   "tier_counts": {
-    "1": 0,
+    "1": 1,
     "2": 3,
     "3": 1
   },
@@ -249,6 +254,56 @@
           "source": "9to5Mac — 'Anthropic upgrades Claude with new Fable 5.2 model: details here'",
           "url": "https://9to5mac.com/2026/11/09/anthropic-upgrades-claude-with-new-fable-5-2-model-details-here/",
           "take": "Primary consumer-press coverage of the Fable 5.2 launch date (November 9, 2026) and the pricing cut ($8 input / $40 output per 1M tokens, 20% below Fable 5.1)."
+        }
+      ]
+    },
+    {
+      "id": "alpoge-claude-generalized-riemann-hypothesis-proof-nov20",
+      "tier": 1,
+      "title": "Anthropic mathematician Levent Alpöge and Claude prove the Generalized Riemann Hypothesis — Lean FRO verifies all 175,187 proof modules compile correctly",
+      "summary": "On November 20, 2026, Anthropic mathematician Levent Alpöge posted a Lean 4 formalization of the Generalized Riemann Hypothesis (GRH), developed with an unreleased internal Claude model. GRH extends Riemann's 1859 conjecture to all Dirichlet L-functions — a central unresolved problem in analytic number theory for over 160 years, and one of the Clay Mathematics Institute's Millennium Prize Problems. On November 21, the Lean Focused Research Organization (Lean FRO) and the Mathlib Initiative announced they had run all four validation checks with no errors: all 175,187 Lean modules compile correctly against the main Mathlib branch's definitions. The formal proof is notably large — the initial archive runs approximately 17 million lines of Lean code. On November 25, Anthropic researcher Luke Sernau published a significantly shorter reformulation: approximately 76,000 lines (compact edition) or 300,000 lines (readable edition). As of late November 2026, no complete human-readable mathematical narrative of the argument has been published. The proof sidesteps two distinct categories of skepticism: (1) whether the Lean code faithfully states the intended theorem — Lean FRO has formally confirmed that the final theorem statement in the code matches Mathlib's established GRH definition; (2) whether the mathematical argument is sound — human verification is still in progress. The GRH proof is unrelated to the separate series of AI-assisted RSA cryptanalysis results (Google DeepMind's November 6 weak-key paper for legacy 1024-bit RSA; Anthropic's July 2026 Claude Mythos factoring paper), but the two research threads together have driven renewed discussion about whether AI labs may be holding undisclosed results in cryptography.",
+      "link": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+      "why_it_matters": "The GRH is one of the oldest and most consequential open questions in mathematics. Proving it would not by itself break RSA or other public-key encryption schemes in widespread use — RSA's security depends on the hardness of integer factorization, not on GRH's truth or falsity — but it would validate a large class of conditional results in number theory, speed up primality-testing algorithms, and settle the statistical distribution of prime numbers in arithmetic progressions definitively. The proof's immediate practical implication is narrow but the symbolic one is not: an unsolved Millennium Prize Problem was apparently machine-proved with AI assistance, and the formal verification machinery (Lean FRO, Mathlib) can confirm correctness faster than any human review could. The 'can AI prove hard math?' question has a provisional yes. What the proof doesn't settle is whether the argument is correct in a way that a mathematician would endorse: Lean confirming that the code compiles is not the same as a human expert reading and accepting the mathematical reasoning. That human review is the missing piece. For Gabe specifically: GRH itself isn't a Python-stack issue, but the meta-story is relevant — Anthropic used an internal, unreleased Claude model for the proof work, which means capability is running ahead of what's publicly available. The bigger-picture pattern is that the AI-assisted mathematics pipeline (AI generates proof sketch → Lean formalizes → Lean FRO verifies) is now working for Millennium Prize-level problems, which changes what 'AI can do' means in a concrete way.",
+      "why_it_matters_brief": "An Anthropic mathematician used an unreleased Claude to formalize the GRH — a Millennium Prize Problem unsolved for 160 years — and Lean FRO verified all 175,187 proof modules compile; human review of the mathematical argument is still pending.",
+      "source": {
+        "name": "Alpöge/Claude GRH Proof (Waterloo hosting); Lean FRO/Mathlib Initiative verification; Wikipedia (Alpöge's proof of the Riemann hypothesis); cryptobriefing.com; CASRAI research note",
+        "type": "scrape",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-11-29T12:00:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-11-29T12:00:00Z",
+          "by": "refresh",
+          "change": "created — Anthropic mathematician Levent Alpöge posted Lean 4 formalization of GRH on Nov 20 2026, using an unreleased Claude model. Lean FRO + Mathlib Initiative verified all 175,187 modules compile Nov 21. Luke Sernau (Anthropic) published a shortened version Nov 25. Human review ongoing. GRH proof missed by prior enrichment runs; surfaced this refresh. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "University of Waterloo — Alpöge/Claude GRH proof host",
+          "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+          "take": "Primary hosting page for the Lean 4 formalization. Contains the proof archive, the compact and readable editions, and verification results."
+        },
+        {
+          "source": "Wikipedia — Alpöge's proof of the Riemann hypothesis",
+          "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis",
+          "take": "Encyclopedic summary. Notes the November 20 posting date, the November 21 Lean FRO/Mathlib verification, and that human review of the mathematical argument is ongoing."
+        },
+        {
+          "source": "CryptoBriefing — 'Anthropic researcher publishes AI-built Lean proof of the Riemann hypothesis'",
+          "url": "https://cryptobriefing.com/anthropic-researcher-ai-riemann-hypothesis-proof/",
+          "take": "Secondary coverage. Confirms Lean FRO machine-verified the code and stresses that human review is the missing piece — machine verification confirms code correctness, not mathematical soundness from a human expert's perspective."
+        },
+        {
+          "source": "CASRAI — '175,000-File Lean Riemann Hypothesis Proof Claim'",
+          "url": "https://casrai.org/news/anthropic-levent-alpoge-claude-lean-riemann-hypothesis-claim-2026",
+          "take": "Secondary research note. Covers the scope of the formalization, the Luke Sernau Nov 25 shortened version, and the distinction between Lean FRO's formal verification and a full human mathematical review."
         }
       ]
     }
