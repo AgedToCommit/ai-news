@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-11-29T07:00:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-11-29T07:00:00Z",
+      "ended_at": "2026-11-29T07:25:00Z",
+      "wall_time_ms": 1500000,
+      "tokens_used": 28000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 18500,
+        "curation": 8500,
+        "output_write": 500
+      },
+      "fetches_made": 7,
+      "items_input": 5,
+      "items_output": 4,
+      "items_added": 0,
+      "items_kept": 4,
+      "items_dropped": 1,
+      "snapshot_written": "2026-11-29-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Sun Nov 29 2026. Input: yesterday's 2026-11-28-pm.json with 5 items (1 Tier 3 EU AI Act, 4 Tier 2). DNS blocking persists; all research via WebSearch (standard mode). 7 searches: (1) EU AI Act Article 50 Dec 2 deadline; (2) Hugging Face OpenRouter BYO keys; (3) Tauri CLI 2.12.5/2.12.6 RustSec; (4) Claude Code 2.1.328/2.1.329 changelog; (5) GitHub Copilot VS Code 1.147 model comparison; (6) late-breaking general AI news Nov 29; (7) late-breaking open weights DeepSeek/Qwen/Moonshot Nov 28-29. Thanksgiving-weekend quiet cycle continued (fourth consecutive quiet day); no new Tier-1 model releases from any major US/Asia/EU lab in the 24-hour window. 4 items kept + enriched, 1 dropped: (a) 'eu-ai-act-article-50-marking-december-2-deadline' — enriched with final-guidelines translation-exemption detail plus Faegre Drinker and artificialintelligenceact.eu secondary sources; day count refined to 3 days out; (b) 'huggingface-inference-providers-openrouter-routing-nov16' — resolved BYO-key source-conflict flag: LLM calls no longer accept third-party provider keys (billed through HF at unchanged pricing), image/video providers still accept BYO keys; added OpenRouter own announcement and Magica as sources; (c) 'claude-code-2-1-327-managed-settings-checksum-nov17' — folded in 2.1.328 (auto-mode default on Opus 4.6/Sonnet 4.6, hook failures can block actions, CLAUDE_CODE_FORK_SUBAGENT=0 subagent behavior) and 2.1.329 (/tasks shows scheduled tasks + forks, /status flags marketplaces without auto-updates, sign-out/teleport/file fixes, self-hosted-runner branch-deletion patch); noted Nov 18 vs Nov 19 2.1.328 date disagreement between Havoptic and Claudekit; (d) 'github-copilot-vscode-1-146-agent-model-comparison-nov9' — added VS Code 1.147 (shipped ~Nov 18): comparisons persist attached to chat thread in sessions list, scheduled chat requests, multi-draft support, share remote as GitHub Environment; added lineage back to VS Code 1.143 October bake-off introduction. Item dropped: 'tauri-cli-2-12-5-rustsec-zstandard-nov16' — 13-day-old security-only release with no new follow-up; no 2.12.6 release confirmed; the Nov 18 dev-server HTML fix was already captured in the digest. Late-breaking pass added 0 items: Thanksgiving-weekend US cycle quiet (fourth consecutive day), no Asia/Europe overnight signal from Qwen/DeepSeek/Moonshot/Z.ai/MiniMax/Mistral, no NeurIPS pre-conference announcements in window. Final snapshot: 4 items, tier_counts {1:0, 2:3, 3:1}."
+    },
+    {
       "run_id": "2026-11-28T18:00:00Z-digest",
       "phase": "digest",
       "status": "success",
