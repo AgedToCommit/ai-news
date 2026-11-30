@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-11-30T06:14:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-11-30T06:14:00Z",
+      "ended_at": "2026-11-30T06:30:00Z",
+      "wall_time_ms": 960000,
+      "tokens_used": 36000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 22000,
+        "curation": 12500,
+        "output_write": 1000
+      },
+      "fetches_made": 9,
+      "items_input": 6,
+      "items_output": 5,
+      "items_added": 0,
+      "items_kept": 5,
+      "items_dropped": 1,
+      "snapshot_written": "2026-11-30-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Mon Nov 30 2026. Yesterday-pm (2026-11-29-pm.json) read OK with 6 items. DNS blocking persists from prior runs; all research via WebSearch (standard mode). 9 WebSearch queries total: (1) Anthropic ANT stock close Nov 20-27; (2) Gemini 4 Argon pricing Dec 1 end date confirmation; (3) Cloudflare Kitesurf benchmarks/adoption/GitHub stars; (4) HF Transformers v5.23.0 release notes GitHub; (5) LangGraph Python 1.2.25/1.2.26 late Nov; (6) Microsoft Copilot Code GA December 2026; (7) AI news Nov 29/30 2026 model releases; (8) DeepSeek/Qwen/Moonshot/MiniMax late-Nov open releases; (9) Nov 29/30 2026 model release OpenAI/Anthropic/Google; plus follow-up on Anthropic Thanksgiving-week trading and Simon Willison Nov 27-29 posts. Prune/enrich sub-task: 5 items KEPT+ENRICHED (Anthropic IPO day-one close $97.17 +17% + $92.72-$114.99 swing + ~$1.8T fully-diluted mcap; Gemini 4 Argon pricing cliff downgraded — Google footnote names no Dec 1 date, 'at least one month' per eesel.ai; Cloudflare Kitesurf pre-OSS benchmarks ~3x CPU savings but ~2x slower elapsed + capability gaps no video/WebGL/TLS-bot-challenges/long-lived-auth; Transformers v5.23 attributed Inkling 2 Small -> Thinking Machines, LFM3/LFM3-VL -> Liquid AI, called out ep_router removal + [audio] extras no longer installing librosa/phonemizer + 2.4-3.9x OpenVINO decode speedup; Microsoft Office in Copilot pinned Copilot Code 'coming weeks' to Dec CY2026 GA target per Microsoft 365 Roadmap item RM571887 + added Oct 21 Copilot Blog post as primary product description); 1 item DROPPED (langchain-core-1-4-langgraph-1-2-24-november-cadence — no post-Nov-20 patch activity, no benchmarks/adoption data on decision models, 0.4-maintenance-end Dec 2026 signal unchanged from yesterday). Late-breaking sub-task: Thanksgiving-weekend quiet persists through overnight — no confirmed Nov 29/30 Tier-1 drops from major US labs or Asia (DeepSeek/Qwen/Moonshot/MiniMax/Mistral) found in searches. Added 0 late-breaking items. Tier counts in new am: {1:1, 2:3, 3:1}. The Finimize alternate day-one close figure of $95.05 vs $97.17 for ANT, and Artificial Analysis's alternate Sept 30 launch date for Argon (High) vs Oct 13 global GA, were noted as outliers but anchor figures kept at the more widely-cited values. Pre-run env note: local main was a week behind the detached HEAD at session start (ab16ba5 Nov 23 vs 48d03bc Nov 29); fast-forwarded main to 48d03bc before committing this run so the Nov 24-29 commits reach origin together with today's enrichment."
+    },
+    {
       "run_id": "2026-11-29T18:30:00Z-digest",
       "phase": "digest",
       "status": "success",
