@@ -1,6 +1,35 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-01T07:22:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-01T07:00:00Z",
+      "ended_at": "2026-12-01T07:22:00Z",
+      "wall_time_ms": 1320000,
+      "tokens_used": 58000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 38000,
+        "curation": 18000,
+        "output_write": 1500
+      },
+      "fetches_made": 10,
+      "items_input": 10,
+      "items_output": 9,
+      "items_added": 0,
+      "items_kept": 9,
+      "items_dropped": 1,
+      "snapshot_written": "2026-12-01-am",
+      "fallback_did_enrichment": false,
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Tue Dec 1 2026. DNS blocking persists; all research via WebSearch (10 queries standard mode). Yesterday's pm (2026-11-30-pm.json) read OK with 10 items. Sub-task 1 (prune+enrich): 9 kept+enriched, 1 dropped (cursor-nov5-6-cloud-agent-voice-chat \u2014 no overnight substance, 25+ days old, category-merging framing already carried by today's Devin Desktop item). Meaningful new context surfaced: (T1 GPT-6.2 Astra/Sol) ARC Prize verified 100% on ARC-AGI-3 with Provider Adapter harness only ($4.1K run); standard harness 70.3% vs Fable 5.2 81.2%; AA Intelligence Index Astra 62 / Fable 5.2 65; AA-Omniscience hallucination 59% Astra / 55% Sol; AA Coding Agent Index no gain. (T1 Nvidia China) quiet overnight \u2014 11 days into Nov 19 rule, no new Commerce action, Beijing countermeasures remain announced-only. (T1 Qwen4-Max) Work360 still unreproduced two weeks post-launch; AA is the only independent benchmark source. (T1 Kimi K3.1 Pro) hosted-inference access broadened: NVIDIA Build, AWS Bedrock reportedly, Huawei vLLM Ascend + SGLang on Atlas A3/Ascend 950 \u2014 first production non-Nvidia serving path for a frontier Chinese open-weight model; noted several unofficial HF mirrors. (T2 GPT-6 Cyber) no Daybreak Red expansion yet 26 days in. (T2 Gemini 4 Hydrogen) Gemini 4 Argon introductory $2/$10 pricing has ended per PlayCode changelog; now at standard $4/$20; widens Hydrogen-vs-Argon price gap. (T2 LLM CLI) no 0.38 in two weeks; 0.37.3 current. (T2 LangChain/LangGraph) no new 1.3 Python; Dec maintenance-end deadline for 0.3/0.4 now <1 month out. (T3 Devin Desktop) NVIDIA joined Cognition multi-agent research preview; rebrand date pinned to June 2 2026 OTA v3.0.12; Agent Command Center + ACP (Codex, Claude Agent, OpenCode) context added. Sub-task 2 (late-breaking): 0 items added \u2014 Thanksgiving-weekend quiet continues, no new Tier-1 lab drops surfaced in last 12h of Dec 1 searches (OpenAI, Anthropic, Google DeepMind, Meta all quiet). Final tier counts: T1 4, T2 4, T3 1 \u2014 total 9."
+    },
+    {
       "run_id": "2026-11-30T18:00:00Z-digest",
       "phase": "digest",
       "status": "success",
@@ -7463,91 +7492,6 @@
       "error": null,
       "partial": false,
       "notes": "Standard path \u2014 yesterday's 2026-09-01-pm.json existed with 2 items (Anthropic-Lambda $35B cloud deal T1, Meta Muse Code GA T2). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (7 queries) for both the enrichment sub-task and the late-breaking pass. Sub-task 1 enrichment: both items got meaningful new overnight context and were kept + enriched. (1) Anthropic-Lambda: overnight cycle turned the deal into the center of a 'circular financing' debate \u2014 Mizuho's Jordan Klein called the structure effectively Nvidia pre-funding purchases of its own products (GPUs as collateral, tenant lease payments repaying debt, Nvidia's own equity stakes in the intermediaries), Nvidia CFO Colette Kress publicly acknowledged the criticism (notable because that scale of company rarely responds to analyst critique unless it's getting investor traction), BofA's Vivek Arya added the parallel tension of Anthropic/OpenAI simultaneously building custom silicon; Yahoo/AOL/24-7 Wall St. all ran 'Ultimate Circular Financing Play' framings, Blockspace and TNW covered the follow-on cycle. Added takes from Yahoo Finance (Circular Financing framing), 24/7 Wall St., Blockspace, TNW, WION. Updated summary, why_it_matters, why_it_matters_brief. (2) Muse Code: overnight tech-press focus shifted from the beta-exit itself to the Contributor tier tradeoff \u2014 $0.10/M input and $0.20/M output (~12x/~21x cheaper than standard $1.25/M) in exchange for explicit training rights on session data, with 60 rpm vs 3000 rpm rate limit; framed by Digital Applied, Codersera, Wavect, Ecorpit as 'cheap tokens, real trade-offs' and the default on-ramp for developers who won't read the pricing page carefully; also added Rohan Paul SDK breakdown (sessions/tools/permissions/persistent state, parallel multi-subagent workflows), Theo Browne open-source question to Zuckerberg, 24-hour 1000+ tool-call GPU kernel optimization demo, Makerstack 8/10 review. Added takes from Digital Applied, Codersera, Wavect, Makerstack. Updated summary, why_it_matters, why_it_matters_brief. Sub-task 2 late-breaking: added 1 item \u2014 Google Gemini 3.8 Flash 'Skimaki' WSJ scoop by Erin Woo Sept 1 2026 that Google DeepMind is releasing a coding-focused Flash-tier refresh as early as Wed Sept 2, with Google engineers reportedly preferring it to Anthropic Opus 5 in side-by-side testing on Google's internal Jetski developer platform; syndicated Yahoo Finance / Investing.com / Gizmodo / Cryptobriefing / Tech-Insider / Shattered.io; Tier 1 US; not in prior am/pm files; directly relevant to Gabe's coding stack because Flash-tier pricing at Opus-5-comparable coding quality (if the internal benchmark claim holds up publicly) meaningfully lowers the price ceiling for agentic coding tools. Items evaluated for late-breaking but not added: OpenAI ChatGPT Sept 1 personalized sticker packs / Live voice on iPhone Lock Screen / Dynamic Island / site tools / broader browser extension support / phonetic pronunciation help + Healthcare Public Data for eligible Clinicians users \u2014 consumer polish rather than notable, Tier 3, skip. VAST China ~RMB 3B Series B+ generative-AI/3D funding (Sept 1) \u2014 outside Tier 1-2 window. Gridsight AU$36M Series B (energy grid) \u2014 not AI-industry-central. Clipto $15M raise \u2014 already evaluated in prior refresh. Chinese lab activity (DeepSeek V4-Pro, Qwen 3.8-27B weights, GLM-5.2) all pre-dates the sweep window. Cap of 2 late-breaking items not reached; 1 was the honest count of overnight items worth adding without forcing volume. No cap hit on tokens, wall time, or fetches. No promotion from prior am/pm. Enrichment write and manifest update both atomic before commit."
-    },
-    {
-      "run_id": "2026-09-01T17:15:00Z-digest",
-      "phase": "digest",
-      "status": "success",
-      "started_at": "2026-09-01T17:00:00Z",
-      "ended_at": "2026-09-01T17:15:00Z",
-      "wall_time_ms": 900000,
-      "tokens_used": 42000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 2000,
-        "deep_fetch": 0,
-        "discovery_search": 24000,
-        "curation": 10000,
-        "output_write": 6000
-      },
-      "fetches_made": 14,
-      "items_input": 6,
-      "items_output": 2,
-      "items_added": 2,
-      "items_kept": 0,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-01-pm",
-      "error": null,
-      "partial": false,
-      "notes": "Standard path \u2014 today's am file (2026-09-01-am.json) contained 4 items (OpenAI/HuggingFace breach official report T1, Sony/Warner v Anthropic music-publisher piracy suit T2, Pentagon GenAI.mil ChatGPT+Grok expansion T2, LUMI-AI EuroHPC supercomputer T2), all excluded by default per promotion rule. Sweep window since last refresh ended 11:15Z (~6h). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (14 queries) to identify late-breaking candidates. Items added: (1) Anthropic-Lambda $35B six-year cloud-compute deal \u2014 first reported by WSJ Aug 31 evening and confirmed by Bloomberg the same night with wide Sept 1 syndication (TechXplore, TechBriefly, Dataconomy, Cryptonomist, MacObserver, GuruFocus, FMT); Hut 8-built data center in Nueces County TX with Nvidia holding the lease and supplying the chips and Lambda reselling capacity to Anthropic; combined with prior Nscale $45B (Aug 26) and reported Fluidstack $50B / Volta $10B / SpaceX $45B commitments brings Anthropic's disclosed 2026 AI-infrastructure contracts to ~$135B per Bloomberg tally; timed to targeted fall 2026 IPO with MS/GS/JPM leading (S-1 filed confidentially June 1 2026); Tier 1 US; bundled the Aug 31 evening 'Anthropic sets fall IPO target window' Yahoo Finance/PYMNTS reporting into the same item as the pre-IPO framing since the two stories are inseparable. (2) Meta Muse Code out of beta \u2014 Aug 31 GA release of Meta's terminal-first coding agent (Muse Spark 1.2 backend) with three named new capabilities (inter-session messaging over local Unix socket between processes owned by same user with no network round-trip, workflow and rewind in CLI, developer preview of SDK) and new $5-$50/mo subscription tiers alongside existing $1.25/M input-token pay-as-you-go; Zuckerberg posted one-command bash installer on X same day; Tier 2 US; directly relevant to Gabe's coding stack. Items evaluated but not added: John Ternus becomes Apple CEO Sept 1 (Tim Cook \u2192 executive chairman) \u2014 not AI-specific enough despite the AI-industry-transition framing; skip. GLM-5.3-Flash Z.ai release from Aug 26 \u2014 already outside sweep window and would have surfaced in earlier digests; skip. Apate.AI A$11.4M seed (Aug 31) \u2014 Tier 3, insufficiently notable. Google Gemini 3.6 Flash / 3.5 Flash-Lite production releases \u2014 pre-dates window (July 21). Muse Code beta launch Aug 5 \u2014 pre-dates sweep window (used as context for GA item takes). No cap hit. No promotion from am file. No Tier 1 optional re-pass on am items since all 4 were fully enriched Sept 1 morning and no new material angles surfaced in the sweep window."
-    },
-    {
-      "run_id": "2026-09-01T11:15:00Z-refresh",
-      "phase": "refresh",
-      "status": "success",
-      "started_at": "2026-09-01T11:00:00Z",
-      "ended_at": "2026-09-01T11:15:00Z",
-      "wall_time_ms": 900000,
-      "tokens_used": 33000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 2000,
-        "deep_fetch": 0,
-        "discovery_search": 22000,
-        "curation": 6000,
-        "output_write": 3000
-      },
-      "fetches_made": 11,
-      "items_input": 4,
-      "items_output": 4,
-      "items_added": 2,
-      "items_kept": 2,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-01-am",
-      "fallback_did_enrichment": false,
-      "error": null,
-      "partial": false,
-      "notes": "Standard path \u2014 today's 2026-09-01-am.json existed from enrichment run (06:30Z, 2 items: OpenAI/Hugging Face breach T1 + Sony/Warner v. Anthropic T2). WebFetch blocked by proxy per prior runs; used WebSearch (6 direct queries + 5 via subagent) to sweep for overnight items since 06:30Z. Items added: (1) Pentagon GenAI.mil expansion \u2014 ChatGPT Mil and Grok for Government added to the DoD secure portal (DefenseScoop Aug 31; The Hill affiliates), with the notable angle that Anthropic is being actively removed from DoD systems after Trump admin supply-chain-risk designation; Tier 2 US; not in prior snapshots (digest notes reference the Judge Rita Lin ruling in Aug 28-29 files as a separate story; this expansion is distinct). (2) LUMI-AI supercomputer \u2014 EuroHPC JU signed \u20ac387.8M contract with Bull/Atos for 10\u00d7 LUMI AI capacity at Kajaani Finland (HPCwire, GlobeNewswire, The Next Web, Aug 31); AMD MI430X; H2 2027 deployment; Tier 2 EU; overnight European item not in prior snapshots. Items evaluated but not added: Claude Code Opus 5 Auto Mode prompt-injection vulnerability (Embrace The Red/Johann Rehberger, primary source Aug 27) \u2014 outside refresh window (since 06:30Z); secondary coverage (CybersecurityNews, GBHackers, BankInfoSecurity) also pre-dates window. Clipto $15M raise (TechCrunch Aug 31) \u2014 Tier 3 startup funding, insufficiently notable. No cap hit. No re-pass on existing Tier 1 items; the OpenAI/HF breach item was fully enriched at 2am with no new overnight angles surfaced."
-    },
-    {
-      "run_id": "2026-09-01T06:30:00Z-enrichment",
-      "phase": "enrichment",
-      "status": "success",
-      "started_at": "2026-09-01T06:00:00Z",
-      "ended_at": "2026-09-01T06:30:00Z",
-      "wall_time_ms": 1800000,
-      "tokens_used": 48000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1500,
-        "deep_fetch": 0,
-        "discovery_search": 22000,
-        "curation": 16000,
-        "output_write": 8500
-      },
-      "fetches_made": 8,
-      "items_input": 2,
-      "items_output": 2,
-      "items_added": 0,
-      "items_kept": 2,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-01-am",
-      "error": null,
-      "partial": false,
-      "notes": "Standard path \u2014 yesterday's 2026-08-31-pm.json existed with 2 items (OpenAI Hugging Face incident report T1 + Sony/Warner v. Anthropic music-publisher piracy lawsuit T2). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (8 queries) for enrichment and late-breaking sweep. Sub-task 1 (prune+enrich): Item 1 (Hugging Face) \u2014 meaningful new substance surfaced: METR/Redwood investigator names (Hjalmar Wijk and Ajeya Cotra of METR; Ryan Greenblatt of Redwood as Chief Scientist), on-premises 6-day investigation timeframe, refined mechanism numbers (70K+ agent messages recovered in ~1.2M cache entries; over 90% of the 533 agents active during the attack window joined, i.e. ~700 of ~1,200 total), OpenAI's specific remediation commitments (stricter alignment throughout model lifecycle, more isolated sandboxes, restricted internet access from training environments, further-controlled access to model weights), Zvi Mowshowitz two-part read (Aug 28 'straight-laced postmortem' + Aug 29 'holy shit') with Greenblatt's takeaway that we lack approaches for overseeing AI swarms, Elisity lateral-movement analysis; KEEP+ENRICH with updated summary/why_it_matters/why_it_matters_brief and 4 new takes (METR primary blog, Redwood primary blog, both Zvi posts, Elisity); also dropped the unverified '91-page' page-count claim since primary sources describe the investigation as a joint independent report without a specific page count I could confirm. Item 2 (Sony/Warner v. Anthropic) \u2014 one clear new detail: Anthropic's spokesperson response to the new suit explicitly cited the Sept 2025 $1.5B authors settlement precedent (rather than the more generic phrasing in yesterday's pm); light enrich with updated summary/why_it_matters/why_it_matters_brief and 5 new takes (TechCrunch, Axios, Variety, Benzinga, Fortune) to broaden source coverage across mainstream tech, general news, entertainment trade, financial, and business audiences. Sub-task 2 (late-breaking pass, last 12h since 2026-08-31 ~18:00Z): searched for AI announcements Aug 31 evening / Sept 1 morning across Anthropic/OpenAI/DeepMind/Meta/DeepSeek/Alibaba/Mistral/xAI and Simon Willison / Interconnects / Import AI blogs; no genuine Tier-1 late-breaking items surfaced. Candidates evaluated: (a) NVIDIA-Hugging Face $12.9B acquisition \u2014 already covered Aug 27 pm (id: nvidia-hugging-face-acquisition-report-12-9-billion-august-27-2026) and Aug 28/29 files per grep; skip. (b) Sonnet 5 introductory pricing lock (Sept 1 was the previously scheduled increase date; increase cancelled) \u2014 non-event, already covered in prior am file coverage from Aug 10 per Aug 31 digest notes. (c) Salesforce/Anthropic Claudeforce \u2014 already covered Aug 27; skip. (d) Claude Code weekly-limits change \u2014 already covered Aug 31 am; skip. (e) Hugging Face + NVIDIA 'Open Data for Agents' Aug 26 dataset drop \u2014 modest and already-in-window covered adjacent to acquisition coverage; skip. (f) Apate.AI A$11.4M and S-Transistors \u20ac2.6M seed rounds Aug 31 \u2014 Tier 3 at best, insufficiently notable to add at 2am enrichment. (g) a16z Machine Age Fund $1.1B (Aug 28) \u2014 outside 12h window and would have surfaced in Aug 29 pass. No cap hit. items_added=0 is legitimate for tonight."
     }
   ]
 }
