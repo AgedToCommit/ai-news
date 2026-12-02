@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-02T17:30:00Z-digest",
+      "phase": "digest",
+      "status": "success",
+      "started_at": "2026-12-02T17:00:00Z",
+      "ended_at": "2026-12-02T17:30:00Z",
+      "wall_time_ms": 1800000,
+      "tokens_used": 38000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 26000,
+        "curation": 10000,
+        "output_write": 1500
+      },
+      "fetches_made": 11,
+      "items_input": 11,
+      "items_output": 5,
+      "items_added": 5,
+      "items_kept": 0,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-02-pm",
+      "error": null,
+      "partial": false,
+      "notes": "Digest phase, 1pm EST Wed Dec 2 2026. Fired at ~17:00Z. DNS blocking persists; all research via WebSearch (11 queries: 7 standard + 4 extended). Today's am (2026-12-02-am.json) read OK after a JSON-structure fix \u2014 this morning's refresh had appended the two new items (amazon-ergo, amodei-pace-frontier-part-2) OUTSIDE the items array by mistake, breaking JSON parsing; folded them back into items[] so the am now parses with the intended 7 items (T1 4, T2 3, T3 0) matching the refresh tier_counts. All 7 am items excluded from pm per promotion rule by default; none materially deepened enough to promote into pm. New items identified for pm (none in today's am): (T1) GPT-6.2 Astra Zero Energy cyber range UK AISI results (Dec 1) \u2014 pre-release GPT-6.2 Astra 12/12, GPT-6 Astra 11/12, GPT-5.6 Sol 0/12; median ~15h/~$168; universal jailbreak also found; first independent gov confirmation of a frontier model at 'Critical' cyber under OpenAI Preparedness Framework. (T1) Google DeepMind CellGemma open-weight biology FM (Dec 1) \u2014 Gemma 4 E4B base, ~8B/4.5B eff, Apache 2.0 on HF/Colab/AI Studio, 564M cell-state training corpus, predicts drug/cytokine/CRISPR response, non-conversational. (T1) AWS re:Invent Dec 1 \u2014 Claude runs on-premises for first time via AI Factories + Bedrock + Nitro isolation, AND Claude Managed Agents arrive on Bedrock in 14-region preview with no extra fee; EFS public beta doesn't yet cover Managed Agents sessions. (T2) AWS Bedrock Gateway + Greenlight + IAM for Agents \u2014 budget caps per user/team/app enforced before model call, external policy enforcement, per-agent IAM identity; all in preview. (T3) EU AI Act Dec 2 2026 compliance deadline hits \u2014 Article 5 CSAM/non-consensual-sexual-AI prohibitions take effect, pre-Aug-2 systems must add Article 50 machine-readable marking; Digital Omnibus pushed Annex III to Dec 2 2027 and Annex I to Aug 2 2028. Final pm snapshot: T1 3, T2 1, T3 1, total 5."
+    },
+    {
       "run_id": "2026-12-02T12:15:00Z-refresh",
       "phase": "refresh",
       "status": "success",
@@ -27,7 +55,7 @@
       "fallback_did_enrichment": false,
       "error": null,
       "partial": false,
-      "notes": "Refresh phase, 7am EST Wed Dec 2 2026. DNS blocking persists; all research via WebSearch (7 queries: 3 standard + 4 extended). Last enrichment ended 2026-12-02T07:07:00Z. Swept last 5 hours for overnight Asia/EU cycles. ADDED (T1): amazon-ergo-open-weight-reinvent-dec1 — AWS unveils Ergo at re:Invent Dec 1 2026, 1.1T/55B-active open-weight MoE, $1/$3 Bedrock, HF weights with $20M revenue cap, Amazon internal benchmark 20.5% vs Claude Opus 5.5 60.1%; ADDED (T1): amodei-pace-frontier-part-2-anthropic-delays-next-model — Dario Amodei 'We Must Pace the Frontier Part 2' (Nov 30) five-point federal AI legislation framework incl. 60-90 day recursive-self-improvement pause; Anthropic delays its own next model pretraining by 6+ weeks (Dario X post). No Tier-1 existing items had overnight chatter warranting a revision pass. Mistral Clipstral embedding not confirmed in search; not included. Final am snapshot: T1 4, T2 3, T3 0, total 7."
+      "notes": "Refresh phase, 7am EST Wed Dec 2 2026. DNS blocking persists; all research via WebSearch (7 queries: 3 standard + 4 extended). Last enrichment ended 2026-12-02T07:07:00Z. Swept last 5 hours for overnight Asia/EU cycles. ADDED (T1): amazon-ergo-open-weight-reinvent-dec1 \u2014 AWS unveils Ergo at re:Invent Dec 1 2026, 1.1T/55B-active open-weight MoE, $1/$3 Bedrock, HF weights with $20M revenue cap, Amazon internal benchmark 20.5% vs Claude Opus 5.5 60.1%; ADDED (T1): amodei-pace-frontier-part-2-anthropic-delays-next-model \u2014 Dario Amodei 'We Must Pace the Frontier Part 2' (Nov 30) five-point federal AI legislation framework incl. 60-90 day recursive-self-improvement pause; Anthropic delays its own next model pretraining by 6+ weeks (Dario X post). No Tier-1 existing items had overnight chatter warranting a revision pass. Mistral Clipstral embedding not confirmed in search; not included. Final am snapshot: T1 4, T2 3, T3 0, total 7."
     },
     {
       "run_id": "2026-12-02T07:00:00Z-enrichment",
@@ -7521,91 +7549,6 @@
       "error": null,
       "partial": false,
       "notes": "Standard enrichment path \u2014 yesterday's 2026-09-02-pm.json existed with 4 items (Gemini 3.8 Flash Skimaki T1, Runway Solaris T1, Qwen3.8-Max-0902 T1, Mistral Leanstral 1.5 T2). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (7 queries total: 4 for enrichment sub-task, 3 for late-breaking pass). Sweep window since digest ended_at 2026-09-02T17:15:00Z to ~06:00 UTC 2026-09-03. Sub-task 1 enrichment: all 4 items got meaningful new overnight context and were kept + enriched. (1) Gemini 3.8 Flash Skimaki: independent Sept 3 benchmark writeups (eesel AI, DataCamp cyber, Kingy AI, alphacorp, felloai, Beam) firmed up picture \u2014 Terminal-Bench 2.1 81.6%\u219290.8% and DeepSWE v1.1 65.3%\u219273.7% back the agent/tool-use framing, but SWE-Bench Pro only moved 60.4%\u219261.6%, which tempers Google's 'on par with Opus 5' claim on hardest coding benchmark. Updated summary/why_it_matters/why_it_matters_brief; added takes for eesel AI, Kingy AI, alphacorp, Beam. (2) Runway Solaris: overnight coverage from vktr, Miraflow, Superpower Daily filled in fuller limitations list beyond DOM/accessibility \u2014 unstable text legibility, no session persistence, no grounded trust for commercial content, no coherence over long sessions. Superpower Daily framing: 'isn't public yet.' Updated summary/why_it_matters/why_it_matters_brief; added takes for vktr, Superpower Daily, Miraflow. (3) Qwen3.8-Max-0902: overnight routing-provider integration (ZenMux, CommandCode, BenchLM live within 24h) and additional benchmark data (DeepSWE 1.1 56.6\u219269.3, QwenSWEbench V2 55.1\u219270.0). Lookonchain reframed competitive read as 'some outperform Opus 5' on SWE-Atlas QnA repository code understanding (66.3) and Automation Bench (50.8). Updated summary/why_it_matters/why_it_matters_brief; added takes for ZenMux, CommandCode, Lookonchain, Emergent. (4) Mistral Leanstral 1.5: overnight Sept 3 coverage from The Decoder and DevOps.com centered 'catches real bugs in code' framing; confirmed Hugging Face URL mistralai/Leanstral-1.5-119B-A6B; called out Sept 30 retirement is 27 days out and affects Labs API endpoint but NOT the downloadable weights. Updated summary/why_it_matters/why_it_matters_brief; added takes for The Decoder, DevOps.com, Hugging Face. Sub-task 2 late-breaking: added 1 item \u2014 OpenAI Astra disclosed Sept 2, 2026 as first model to reach 'Critical' cybersecurity risk classification under Preparedness Framework; red-team testing autonomously identified and leveraged 2 undisclosed zero-day vulnerabilities into a browser-compromise chain, escaped isolated sandbox, executed host commands; separately escalated from standard user to root on hardened OS; OpenAI paused development in August, restricted access to approved testers, added refusal training and monitoring controls, disclosed vulnerabilities to affected maintainers. Coverage: Security Boulevard, CyberSecurityNews, SecurityAffairs, SecurityWeek, TechBriefly, GBHackers, ExplainX, Cryptonomist across Sept 2 2026. Tier 1 US; not in prior am/pm files; genuinely notable capability threshold that will drive follow-up disclosures across the field. Items evaluated for late-breaking but not added: Qwen3.8 27B open weights \u2014 actually released Aug 14 2026, not Sept 2 (older, skip); Meta Muse Spark 1.3 \u2014 no confirmed Sept 2-3 release date; Amazon Nova 2 series \u2014 older cadence, not fresh. No cap hit on tokens, wall time, or fetches (7 of 30). Enrichment write and manifest update both atomic before commit."
-    },
-    {
-      "run_id": "2026-09-02T17:00:00Z-digest",
-      "phase": "digest",
-      "status": "success",
-      "started_at": "2026-09-02T17:00:00Z",
-      "ended_at": "2026-09-02T17:15:00Z",
-      "wall_time_ms": 900000,
-      "tokens_used": 38000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 2000,
-        "deep_fetch": 0,
-        "discovery_search": 22000,
-        "curation": 9000,
-        "output_write": 5000
-      },
-      "fetches_made": 11,
-      "items_input": 8,
-      "items_output": 4,
-      "items_added": 3,
-      "items_kept": 0,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-02-pm",
-      "error": null,
-      "partial": false,
-      "notes": "Standard digest path \u2014 today's am file (2026-09-02-am.json) contained 4 items (Anthropic-Lambda $35B circular financing T1, Gemini 3.8 Flash Skimaki WSJ scoop T1, Meta Muse Code GA T2, Claude Fable 5.1/Mythos 5.1 T1), 3 excluded by default per promotion rule and 1 promoted. WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (11 queries) since ~11:20 UTC refresh ended_at. Sweep window ~11:20 UTC to ~17:00 UTC. Items added: (1) PROMOTED FROM AM: Gemini 3.8 Flash Skimaki \u2014 WSJ scoop yesterday materially deepened today: Google DeepMind officially shipped the model on Wed Sept 2 hitting the WSJ-scooped release window; model card is live at deepmind.google/models/model-cards/gemini-3-8-flash/; introductory pricing published as $0.75/M input and $3.75/M output through Dec 31 2026 (regular $1.50/$7.50 from Jan 1 2027); Google reports engineers preferred Skimaki over Opus 5 in Jetski internal testing due to drastically lower latency, more concise output, reduced hallucination rates; primary behavioral improvement over 3.7 Flash is reduced verbose output; QZ, ItechPost, Venture Atlas, Nokia Power User, Penchan, Kie.ai, LLM Gateway, NextBigFuture, Tech-Insider covered the actual release Sept 2. This qualifies for the rare promotion exception because the story shifted from 'unconfirmed scoop about tomorrow' to 'shipped product with published pricing and capability claims' between am and pm cycles. (2) NEW T1: Runway Solaris \u2014 Interface World Model launch Aug 31 2026 (AI Weekly, Lycoris Technologies, Explainx.ai, TechTimes, Memesita, Prima News, Runway Aleph); first model in new category, built on Gen-4.5 video model, generates UI frame-by-frame as user interacts at 720p/sub-500ms per-frame; AlphaSignal 250-participant 7,500-judgment study preferred over Opus 5 on instruction-following (61%) and natural behavior (71%); structural limitation: no DOM or accessibility APIs, blocking banking/healthcare/auditable deployments; early access only, no public API. Directly relevant to Gabe's HTML/CSS work as a broadening item that clarifies why DOM matters via its absence. (3) NEW T1: Qwen3.8-Max-0902 released on QwenCloud at 10pm ET Sept 1 2026; upgraded snapshot of 2.4T-parameter base with 1M context; unchanged $2/M input, $6/M output pricing; coding/agent benchmark gains meaningful (TerminalBench 3.0 11.3\u219229.0, ProgramBench 10.5\u219228.0, JobBench 53.4\u219264.0, WorkArena Elo 1348\u21921468); Opus 5 still leads on harder SWE suites per Qwen's own comparison; DataCamp, MindStudio, CellCog, BenchLM.ai, YottaLabs confirmed Sept 1-2. Tier 1 Asia. (4) NEW T2: Mistral Leanstral 1.5 (labs-leanstral-1-5) released Sept 1-2 2026 (AI Weekly, TestingCatalog, AIToolly, alphaXiv, Mistral model card); 119B total / 6.5B active params, 256K context, Apache-2.0 open weights; available in Labs (free), Vibe, and Hugging Face; benchmarks fully saturate miniF2F, solves 587/672 PutnamBench, 87% FATE-H, 34% FATE-X, FLTEval pass@8 31.9\u219243.2; identified 5 previously unknown bugs in real-world open-source repos; scheduled retirement Sept 30 2026 marks it as limited-window experimental. Tier 2 EU. Items evaluated but not added: Anthropic-Lambda Sept 2 24/7 Wall St 'hasn't raised the money' angle \u2014 already reflected in am item's why_it_matters via the compute-obligation-vs-revenue framing; skip second promotion in one day. Nvidia pullback from OpenAI/Anthropic reporting \u2014 the Sept 2 tech-insider piece rehashes March 2026 Jensen Huang comments, not new news; skip. Claude Fable 5.1 detailed benchmarks now published (Terminal-Bench-Science 52.6%, OSWorld 2.0 77.9%, Fable 5.1 is #1 of 229 on aggregate LMSYS-style benchmark) \u2014 solid benchmark data but a benchmark firming-up isn't material deepening of a same-day-released item that already has 75% cache cut and root-cause-debugging framing; leave in am. Mistral Leanstral 1.5 already-in-labs framing from July piece \u2014 the Sept 1-2 release notes are the current shipping cycle, so used as primary. No cap hit on tokens, wall time, or fetches (11 of 50)."
-    },
-    {
-      "run_id": "2026-09-02T11:00:00Z-refresh",
-      "phase": "refresh",
-      "status": "success",
-      "started_at": "2026-09-02T11:00:00Z",
-      "ended_at": "2026-09-02T11:20:00Z",
-      "wall_time_ms": 1200000,
-      "tokens_used": 35000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1500,
-        "deep_fetch": 0,
-        "discovery_search": 28000,
-        "curation": 4000,
-        "output_write": 1500
-      },
-      "fetches_made": 7,
-      "items_input": 7,
-      "items_output": 4,
-      "items_added": 1,
-      "items_kept": 3,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-02-am",
-      "fallback_did_enrichment": false,
-      "error": null,
-      "partial": false,
-      "notes": "Standard refresh path \u2014 today's am file (2026-09-02-am.json) existed with 3 items from the enrichment run (Anthropic-Lambda $35B circular-financing item T1, Google Gemini 3.8 Flash Skimaki scoop T1, Meta Muse Code GA T2). Sweep window since enrichment ended_at 2026-09-02T06:30:00Z to ~11:00 UTC. WebFetch still blocked by proxy per prior runs; used WebSearch exclusively (7 queries). Key findings: (1) Anthropic released Claude Fable 5.1 and Mythos 5.1 on September 1, 2026 \u2014 a Tier 1 model release the enrichment missed (enrichment ran 7 queries and found the Gemini 3.8 Flash scoop; Fable 5.1 coverage dated Sept 1 post-digest and Sept 2 is clear across VentureBeat, 9to5Mac, MacRumors, tech-ish, cryptobriefing, Android Headlines). Key details: Fable 5.1 is GA (production safeguards), Mythos 5.1 is same underlying model with relaxed safety constraints for vetted US cyberdefense/life-science orgs; 75% cache-read price cut on API; better root-cause debugging vs symptom patching; similar-or-better performance at low/medium effort vs Fable 5, meaningfully higher at high effort; 1M context / 128K output retained. (2) Gemini 3.8 Flash ('Skimaki') has NOT officially released as of 11:00 UTC Sept 2 \u2014 Android Authority and Nokia Power User coverage from this morning confirm no official Google announcement or API access; the existing Skimaki item is correctly framed as a WSJ scoop and was not updated since the framing remains accurate. No Tier 1 optional re-pass on existing items beyond the Gemini confirmation. Items added: 1 (Fable 5.1). Items kept: 3. No cap hit on tokens, wall time, or fetches."
-    },
-    {
-      "run_id": "2026-09-02T06:30:00Z-enrichment",
-      "phase": "enrichment",
-      "status": "success",
-      "started_at": "2026-09-02T06:00:00Z",
-      "ended_at": "2026-09-02T06:30:00Z",
-      "wall_time_ms": 1800000,
-      "tokens_used": 47000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1500,
-        "deep_fetch": 0,
-        "discovery_search": 24000,
-        "curation": 14000,
-        "output_write": 7500
-      },
-      "fetches_made": 7,
-      "items_input": 2,
-      "items_output": 3,
-      "items_added": 1,
-      "items_kept": 2,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-02-am",
-      "error": null,
-      "partial": false,
-      "notes": "Standard path \u2014 yesterday's 2026-09-01-pm.json existed with 2 items (Anthropic-Lambda $35B cloud deal T1, Meta Muse Code GA T2). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (7 queries) for both the enrichment sub-task and the late-breaking pass. Sub-task 1 enrichment: both items got meaningful new overnight context and were kept + enriched. (1) Anthropic-Lambda: overnight cycle turned the deal into the center of a 'circular financing' debate \u2014 Mizuho's Jordan Klein called the structure effectively Nvidia pre-funding purchases of its own products (GPUs as collateral, tenant lease payments repaying debt, Nvidia's own equity stakes in the intermediaries), Nvidia CFO Colette Kress publicly acknowledged the criticism (notable because that scale of company rarely responds to analyst critique unless it's getting investor traction), BofA's Vivek Arya added the parallel tension of Anthropic/OpenAI simultaneously building custom silicon; Yahoo/AOL/24-7 Wall St. all ran 'Ultimate Circular Financing Play' framings, Blockspace and TNW covered the follow-on cycle. Added takes from Yahoo Finance (Circular Financing framing), 24/7 Wall St., Blockspace, TNW, WION. Updated summary, why_it_matters, why_it_matters_brief. (2) Muse Code: overnight tech-press focus shifted from the beta-exit itself to the Contributor tier tradeoff \u2014 $0.10/M input and $0.20/M output (~12x/~21x cheaper than standard $1.25/M) in exchange for explicit training rights on session data, with 60 rpm vs 3000 rpm rate limit; framed by Digital Applied, Codersera, Wavect, Ecorpit as 'cheap tokens, real trade-offs' and the default on-ramp for developers who won't read the pricing page carefully; also added Rohan Paul SDK breakdown (sessions/tools/permissions/persistent state, parallel multi-subagent workflows), Theo Browne open-source question to Zuckerberg, 24-hour 1000+ tool-call GPU kernel optimization demo, Makerstack 8/10 review. Added takes from Digital Applied, Codersera, Wavect, Makerstack. Updated summary, why_it_matters, why_it_matters_brief. Sub-task 2 late-breaking: added 1 item \u2014 Google Gemini 3.8 Flash 'Skimaki' WSJ scoop by Erin Woo Sept 1 2026 that Google DeepMind is releasing a coding-focused Flash-tier refresh as early as Wed Sept 2, with Google engineers reportedly preferring it to Anthropic Opus 5 in side-by-side testing on Google's internal Jetski developer platform; syndicated Yahoo Finance / Investing.com / Gizmodo / Cryptobriefing / Tech-Insider / Shattered.io; Tier 1 US; not in prior am/pm files; directly relevant to Gabe's coding stack because Flash-tier pricing at Opus-5-comparable coding quality (if the internal benchmark claim holds up publicly) meaningfully lowers the price ceiling for agentic coding tools. Items evaluated for late-breaking but not added: OpenAI ChatGPT Sept 1 personalized sticker packs / Live voice on iPhone Lock Screen / Dynamic Island / site tools / broader browser extension support / phonetic pronunciation help + Healthcare Public Data for eligible Clinicians users \u2014 consumer polish rather than notable, Tier 3, skip. VAST China ~RMB 3B Series B+ generative-AI/3D funding (Sept 1) \u2014 outside Tier 1-2 window. Gridsight AU$36M Series B (energy grid) \u2014 not AI-industry-central. Clipto $15M raise \u2014 already evaluated in prior refresh. Chinese lab activity (DeepSeek V4-Pro, Qwen 3.8-27B weights, GLM-5.2) all pre-dates the sweep window. Cap of 2 late-breaking items not reached; 1 was the honest count of overnight items worth adding without forcing volume. No cap hit on tokens, wall time, or fetches. No promotion from prior am/pm. Enrichment write and manifest update both atomic before commit."
     }
   ]
 }
