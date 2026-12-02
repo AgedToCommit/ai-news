@@ -2,8 +2,8 @@
   "snapshot_id": "2026-12-02-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-02",
-  "generated_at": "2026-12-02T07:00:00Z",
-  "generated_at_local": "2026-12-02T02:00:00-05:00",
+  "generated_at": "2026-12-02T12:15:00Z",
+  "generated_at_local": "2026-12-02T07:15:00-05:00",
   "phase_history": [
     {
       "phase": "digest",
@@ -14,10 +14,15 @@
       "phase": "enrichment",
       "ran_at": "2026-12-02T07:00:00Z",
       "duration_ms": 420000
+    },
+    {
+      "phase": "refresh",
+      "ran_at": "2026-12-02T12:00:00Z",
+      "duration_ms": 900000
     }
   ],
   "tier_counts": {
-    "1": 2,
+    "1": 4,
     "2": 3,
     "3": 0
   },
@@ -338,6 +343,102 @@
           "source": "the-decoder — 'Thinking Machines bets on efficiency over size with its second model Inkling Small'",
           "url": "https://the-decoder.com/thinking-machines-bets-on-efficiency-over-size-with-its-second-model-inkling-small/",
           "take": "Strategy framing. Reads the Inkling 2 Small spec choice as prioritizing capability-per-active-parameter over multimodal breadth."
+        }
+      ]
+    }
+  ],
+    {
+      "id": "amazon-ergo-open-weight-reinvent-dec1",
+      "tier": 1,
+      "title": "Amazon releases Ergo at AWS re:Invent — 1.1T/55B-active open-weight MoE for agentic coding, $1/$3 on Bedrock, Hugging Face download with $20M revenue cap on commercial reuse",
+      "summary": "AWS unveiled Ergo at re:Invent in Las Vegas on December 1, 2026, making it Amazon's first open-weight frontier model. It is a mixture-of-experts architecture with 1.1 trillion total parameters and 55 billion active per token, text-only, optimized for agentic coding and professional work with a 1-million-token context window. Ergo runs on Amazon's new Trainium3SR chip at over 400 output tokens per second in the standard tier. Weights are on Hugging Face in MXFP4 (626 GB), MXFP8 (1.17 TB), and BF16 (2.22 TB) under a custom license that is free for most uses but requires a separate Amazon agreement if the operator's combined revenue exceeds $20 million over any 12-month period. Bedrock API pricing is $1/$3 per million input/output tokens. Amazon's internal benchmarks place Ergo at 20.5% first-attempt pass rate on a long-task test, below GPT-6 Astra (44.9%) and Claude Opus 5.5 (60.1%) on the same benchmark — but those comparisons come from Amazon's own eval loop, not an independent leaderboard.",
+      "link": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "why_it_matters": "Amazon is the last major US cloud provider to ship a first-party frontier model, and re:Invent is the first time AWS has entered the open-weight race at this scale. Three reads. First, the architecture decision: 1.1T total / 55B active MoE means Amazon is matching the scale of Mistral Large 4 and Kimi K3.1 Pro rather than building something small and cheap. This is not a cost-tier play — Ergo is competing in the same weight class as the labs that have been doing open-weights for a year. Second, the license: the $20M revenue cap makes Ergo non-Apache-2.0 and non-MIT. For Gabe and most hobbyists the free tier covers all reasonable personal and small-commercial use, but it's the second time in a month a lab used a custom license with a revenue gate (Thinking Machines' modified-MIT has similar intent). Third, the benchmark caveat: Amazon's internal long-task benchmarks show Ergo at 20.5% vs Claude Opus 5.5 at 60.1% — a large gap from Amazon's own eval, not from Arena or Artificial Analysis. Wait for independent leaderboard coverage before ranking Ergo against Mistral Large 4 or Kimi K3.1 Pro. For Gabe: the MXFP4 download at 626 GB still isn't a laptop project, but Bedrock at $1/$3 and third-party endpoints (OpenRouter, Together) will carry it quickly. The bigger context: AWS has spent two years selling other companies' models on Bedrock; Ergo is the first sign that Amazon thinks it needs a first-party frontier model in that mix, not just distribution.",
+      "why_it_matters_brief": "Amazon's first open-weight frontier model (1.1T/55B MoE) is now on Hugging Face — $1/$3 on Bedrock, 1M context, free under $20M revenue, with Amazon's own benchmarks showing it trailing Claude Opus 5.5 by 40 points on a long-task eval.",
+      "source": {
+        "name": "AWS Blog ('AWS builds for more ambitious agents'); CNBC ('Amazon releases open-weight AI model'); GeekWire ('Amazon shifts AI strategy with new open-weights Ergo model and faster Trainium3SR system'); Analytics Insight ('Amazon Launches Ergo, a 1.1-Trillion-Parameter Open-Weight AI Model'); Trending Topics EU ('Amazon Enters the Open-Weight Race With Ergo'); Quartz ('Amazon's AWS is launching its first open-weight AI model, Ergo')",
+        "type": "scrape",
+        "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-02T12:00:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-02T12:00:00Z",
+          "by": "refresh",
+          "change": "created — Amazon Ergo announced at AWS re:Invent Dec 1 2026. 1.1T total / 55B active MoE, text-only, 1M context, Trainium3SR 400+ tok/s. HF weights in MXFP4/MXFP8/BF16. Custom license: free, $20M revenue cap triggers Amazon agreement. Bedrock $1/$3 per 1M. Amazon internal benchmark: 20.5% long-task vs Claude Opus 5.5 60.1% (Amazon eval, not independent). hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "AWS Blog — 'AWS builds for more ambitious agents'",
+          "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+          "take": "Primary Amazon announcement. Confirms Ergo's specs, Bedrock pricing, and Trainium3SR chip context."
+        },
+        {
+          "source": "CNBC — 'Amazon releases open-weight AI model as potential China crackdown looms'",
+          "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+          "take": "News coverage. Frames Ergo in context of Amazon's AI strategy shift to first-party open-weight models."
+        },
+        {
+          "source": "GeekWire — 'Amazon shifts AI strategy with new open-weights Ergo model and faster Trainium3SR system'",
+          "url": "https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+          "take": "Detailed strategy analysis. Notes the Trainium3SR Turbo tier and Amazon's shift from pure distribution to first-party frontier."
+        }
+      ]
+    },
+    {
+      "id": "amodei-pace-frontier-part-2-anthropic-delays-next-model",
+      "tier": 1,
+      "title": "Dario Amodei publishes 'We Must Pace the Frontier, Part 2' (Nov 30) — five-point federal AI legislation framework with 60-90 day recursive-self-improvement pause; Anthropic delays its own next model's pretraining by 6+ weeks as the first implementation",
+      "summary": "Dario Amodei published 'We Must Pace the Frontier, Part 2' on November 30, 2026, turning his September call to slow frontier AI into a concrete five-point proposal for federal legislation: mandatory risk assessments before training or deploying frontier models; independent testing and audits by government agencies or licensed third parties; embedded evaluators at frontier labs; a limit on recursive self-improvement (60-90 day pause before a new model can be used to train the next one, extendable by a qualified agency); and a frontiers pacing rule with states able to adopt stronger standards. The framework explicitly targets companies at or near the frontier. Amodei argues voluntary self-regulation is insufficient because one company's defection endangers everyone. Anthropic backed the proposal with an internal policy change: Dario confirmed on X that the company delayed pretraining of its next model by at least six weeks to improve security and alignment. As of December 2, Axios reports that Anthropic, OpenAI, and Google DeepMind all published calls for stricter limits on the same day, though the full scope of OpenAI and DeepMind's concurrent statements is not yet confirmed in primary sources.",
+      "link": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "why_it_matters": "The essay is worth reading carefully because it converts a philosophical position into a verifiable legislative proposal. The five points have specific, enforceable shapes: a 60-90 day recursive-self-improvement pause is not a vague 'slow down' ask — it is a timeline that agencies could implement, and labs would have to put on a calendar. What makes it notable beyond advocacy is the accompanying Anthropic action: delaying next-model pretraining by 6+ weeks is a real cost. Anthropic is running a pilot of its own first principle on its own roadmap. That pushes out whatever comes after Claude Sonnet 5.5 / Opus 5.5 — meaning the next Anthropic flagship is 6 weeks further away than it would otherwise have been. For Gabe, the practical implication: the 2026-27 frontier model pace across all major labs may be slower than expected if Congress picks any of this up, and Anthropic is already self-implementing a constraint. The criticism to keep in mind: several policy observers frame proposals like this as regulatory capture — incumbents proposing compliance costs that large labs can absorb but smaller challengers cannot. Amodei's proposal targets 'companies at or near the frontier,' which is exactly the category Anthropic, OpenAI, and Google belong to; the burden falls symmetrically on them in theory, but compliance overhead hits new entrants proportionally harder. Worth internalizing before treating the essay as purely altruistic advocacy.",
+      "why_it_matters_brief": "Amodei's five-point federal AI bill (Nov 30) includes a 60-90 day pause on recursive self-improvement — and Anthropic already delayed its own next model's pretraining by 6 weeks to demonstrate the first principle.",
+      "source": {
+        "name": "darioamodei.com ('We Must Pace the Frontier, Part 2'); Axios ('Top AI builders are telling us plainly: They don't trust themselves to control what they're making'); ai-tldr.dev ('Anthropic delays its next model's pretraining'); Reason.com ('Anthropic's CEO wants the government to decide which AI models reach the market'); Yahoo Finance / daily.dev",
+        "type": "scrape",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-02T12:00:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-02T12:00:00Z",
+          "by": "refresh",
+          "change": "created — Amodei 'We Must Pace the Frontier Part 2' published Nov 30 2026. Five-point federal AI legislation framework: risk assessments, independent testing/audits, embedded evaluators, 60-90 day recursive-self-improvement pause, frontiers pacing rule with state floor. Accompanied by Anthropic delaying next model pretraining by 6+ weeks (Dario X post confirmed). Dec 2 Axios reports Anthropic/OpenAI/DeepMind all called for limits same day — OpenAI and DeepMind's specific concurrent statements not yet primary-confirmed. hero_image null."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Dario Amodei — 'We Must Pace the Frontier, Part 2'",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "take": "Primary source. Full five-point legislative framework with the 60-90 day recursive-self-improvement pause proposal."
+        },
+        {
+          "source": "Axios — 'Top AI builders are telling us plainly: They don't trust themselves to control what they're making'",
+          "url": "https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea",
+          "take": "Dec 2 framing piece. Reports that Anthropic, OpenAI, and Google DeepMind all published calls for stricter limits on the same day."
+        },
+        {
+          "source": "ai-tldr.dev — 'Anthropic delays its next model's pretraining'",
+          "url": "https://ai-tldr.dev/releases/dario-amodei-pace-the-frontier-part-2/",
+          "take": "Covers the internal Anthropic action: 6-week delay to next model's pretraining as described in Dario's X post."
+        },
+        {
+          "source": "Reason.com — 'Anthropic's CEO wants the government to decide which AI models reach the market'",
+          "url": "https://reason.com/2026/11/30/anthropics-ceo-wants-the-government-to-decide-which-ai-models-reach-the-market/",
+          "take": "Critical framing. Challenges the proposal as giving government de facto control over model releases and raises regulatory-capture concerns."
         }
       ]
     }
