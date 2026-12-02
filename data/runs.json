@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-02T07:00:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-02T07:00:00Z",
+      "ended_at": "2026-12-02T07:07:00Z",
+      "wall_time_ms": 420000,
+      "tokens_used": 38000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 18000,
+        "curation": 14000,
+        "output_write": 6000
+      },
+      "fetches_made": 9,
+      "items_input": 6,
+      "items_output": 5,
+      "items_added": 0,
+      "items_kept": 5,
+      "items_dropped": 1,
+      "snapshot_written": "2026-12-02-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Wed Dec 2 2026. DNS still blocking; all research via WebSearch (9 queries standard mode). Yesterday pm had 6 items: 2 T1 + 3 T2 + 1 T3. KEPT+ENRICHED: Gemini 4 Carbon/Neon pricing (one-day post-cutover update \u2014 Dec 1 lapse still unconfirmed on Google page); Mistral Large 4 (Arena #50/65 at 1,021, MindStudio 8-task 42/80, AA margin vs GLM-5.3 one-point within noise); Muse Ember (Arena #36/65 at 1,100, FrontierCode 2.0 27.2% vs Haiku 34.9%, AA cost /bin/bash.14/task); Transformers v5.23.0 (seven integrations named: Inkling2/JEV/LFM3/LFM3-VL/Dots 3/IQuestCoder/InternLM3, exporter API rebuilt); Inkling 2 (major enrichment \u2014 Inkling 2 Small Nov 5 594B/17B MoE AA Intelligence Index ~31, closed at launch, Apache 2.0 reportedly uploaded to HF Nov 12). DROPPED: OpenAI 5B raise (T3, no new substance 20 days after Nov 12 CNBC report). Late-breaking pass: no strong Tier-1 candidates in last 12 hours after 3 search queries \u2014 skipped added items. Final am snapshot: T1 2, T2 3, T3 0, total 5."
+    },
+    {
       "run_id": "2026-12-01T18:00:00Z-digest",
       "phase": "digest",
       "status": "success",
@@ -26,7 +54,7 @@
       "snapshot_written": "2026-12-01-pm",
       "error": null,
       "partial": false,
-      "notes": "Digest phase, 1pm EST Tue Dec 1 2026. DNS blocking persists; all research via WebSearch (11 queries standard mode). Today's am (2026-12-01-am.json) read OK with 9 items — all excluded by default per promotion rule; no items materially deepened enough to promote into pm. New items identified for pm (none in today's am): (T1) Gemini 4 Carbon public rollout Nov 10 + Neon add Nov 18 + Dec 1 intro-price lapse (consolidated into one item since the Dec 1 pricing-cutover is today). (T1) Mistral Large 4 'Le Chonk' open weights Oct 29 — 1T/52B MoE under modified MIT, launch-day download gap noted. (T2) Meta Muse Ember Nov 9 — closed-weights, $0.10/$0.50 agent-execution tier vs Haiku 5.5 / GPT-6 Luna. (T2) Hugging Face Transformers v5.23.0 Nov 13 — 7 new model integrations incl. LFM3 and Inkling 2, 12 breaking changes, v5.22.2 Nov 6 security patch (Jinja sandboxing + NCCL). (T2) Thinking Machines Inkling 2 — surfaced only via Transformers v5.23.0 integration, Inkling 2-specific details unconfirmed. (T3) OpenAI $15B raise at $1.25T valuation Nov 12 CNBC report — half $30B target, SoftBank/MGX investors, Bloomberg ~$11B Nov 6 tranche close. Final pm snapshot: T1 2, T2 3, T3 1, total 6."
+      "notes": "Digest phase, 1pm EST Tue Dec 1 2026. DNS blocking persists; all research via WebSearch (11 queries standard mode). Today's am (2026-12-01-am.json) read OK with 9 items \u2014 all excluded by default per promotion rule; no items materially deepened enough to promote into pm. New items identified for pm (none in today's am): (T1) Gemini 4 Carbon public rollout Nov 10 + Neon add Nov 18 + Dec 1 intro-price lapse (consolidated into one item since the Dec 1 pricing-cutover is today). (T1) Mistral Large 4 'Le Chonk' open weights Oct 29 \u2014 1T/52B MoE under modified MIT, launch-day download gap noted. (T2) Meta Muse Ember Nov 9 \u2014 closed-weights, $0.10/$0.50 agent-execution tier vs Haiku 5.5 / GPT-6 Luna. (T2) Hugging Face Transformers v5.23.0 Nov 13 \u2014 7 new model integrations incl. LFM3 and Inkling 2, 12 breaking changes, v5.22.2 Nov 6 security patch (Jinja sandboxing + NCCL). (T2) Thinking Machines Inkling 2 \u2014 surfaced only via Transformers v5.23.0 integration, Inkling 2-specific details unconfirmed. (T3) OpenAI $15B raise at $1.25T valuation Nov 12 CNBC report \u2014 half $30B target, SoftBank/MGX investors, Bloomberg ~$11B Nov 6 tranche close. Final pm snapshot: T1 2, T2 3, T3 1, total 6."
     },
     {
       "run_id": "2026-12-01T12:12:00Z-refresh",
@@ -55,7 +83,7 @@
       "fallback_did_enrichment": false,
       "error": null,
       "partial": false,
-      "notes": "Refresh phase, 7am EST Tue Dec 1 2026. DNS blocking persists; all research via WebSearch (7 queries standard mode). Searched for Dec 1 lab announcements (OpenAI, Anthropic, Google DeepMind, Meta), overnight EU/Asia cycles, Simon Willison Dec posts, Hugging Face Dec releases, Mistral ML4 follow-up, and Gemini 4 Carbon pricing. No new items surfaced from last 5 hours — search index not yet indexed Dec 1 content. Prior enrichment context confirmed: Gemini 4 Argon introductory $2/$10 pricing confirmed ended Dec 1 (Argon now $4/$20), already captured in enrichment. Gemini 4 Carbon is restricted-access (select cyber defenders / Fairwind partners only); intro pricing end date unspecified in official docs. Mistral Large 4 (1T params, 'Le Chonk') open weights shipped Oct 29 — 33 days old, predates current digest cycle. 0 items added. Final am snapshot: T1 4, T2 4, T3 1, total 9."
+      "notes": "Refresh phase, 7am EST Tue Dec 1 2026. DNS blocking persists; all research via WebSearch (7 queries standard mode). Searched for Dec 1 lab announcements (OpenAI, Anthropic, Google DeepMind, Meta), overnight EU/Asia cycles, Simon Willison Dec posts, Hugging Face Dec releases, Mistral ML4 follow-up, and Gemini 4 Carbon pricing. No new items surfaced from last 5 hours \u2014 search index not yet indexed Dec 1 content. Prior enrichment context confirmed: Gemini 4 Argon introductory $2/$10 pricing confirmed ended Dec 1 (Argon now $4/$20), already captured in enrichment. Gemini 4 Carbon is restricted-access (select cyber defenders / Fairwind partners only); intro pricing end date unspecified in official docs. Mistral Large 4 (1T params, 'Le Chonk') open weights shipped Oct 29 \u2014 33 days old, predates current digest cycle. 0 items added. Final am snapshot: T1 4, T2 4, T3 1, total 9."
     },
     {
       "run_id": "2026-12-01T07:22:00Z-enrichment",
