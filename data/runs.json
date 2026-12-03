@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-03T07:12:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-03T07:00:00Z",
+      "ended_at": "2026-12-03T07:12:00Z",
+      "wall_time_ms": 720000,
+      "tokens_used": 44000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 28000,
+        "curation": 12000,
+        "output_write": 4000
+      },
+      "fetches_made": 8,
+      "items_input": 5,
+      "items_output": 6,
+      "items_added": 1,
+      "items_kept": 5,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-03-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Thu Dec 3 2026. DNS blocking persists; all research via WebSearch (8 queries: 5 standard + 3 extended). Yesterday pm had 5 items; all kept + enriched. KEPT+ENRICHED: (T1) GPT-6.2 Astra Zero Energy \u2014 added VentureBeat follow-up (19% monitor-role miss rate, social-engineering supply-chain finding, OpenAI updated safety instructions + safeguards) + AISI GPT-6 Astra supply-chain blog (29.2% rate) context. (T1) CellGemma \u2014 48-hour-reaction note (no independent benchmarks yet, 1-2 week replication-community window). (T1) AWS Claude on-premises \u2014 added claude.com/blog/claude-platform-on-aws Dec 2 Anthropic post (Anthropic operates platform, AWS owns auth/procurement/Nitro trust boundary), TechCrunch + DataCenterDynamics context (governments/regulated industries pitch; Dell/HPE/Lenovo competition). (T2) AWS Bedrock Gateway/Greenlight/IAM \u2014 added Day 2 Swami keynote (Aurora database branching for agents, 'context conundrum' framing). (T3) EU AI Act \u2014 day-after-deadline framing, no public national-authority actions day one, Italy/Ireland among appointed market surveillance authorities. ADDED (T1): three-labs-converge-regulation-plea-dec2 \u2014 Axios Dec 2 piece on Anthropic (Amodei Part 2) + OpenAI (Altman/Brockman memo + 'High' self-improvement claim) + Google DeepMind (Kavukcuoglu 'priority zero' RSI) convergence on single day. No items dropped. Final am snapshot: T1 4, T2 1, T3 1, total 6."
+    },
+    {
       "run_id": "2026-12-02T17:30:00Z-digest",
       "phase": "digest",
       "status": "success",
@@ -7464,91 +7492,6 @@
       "error": null,
       "partial": false,
       "notes": "Standard enrichment path. Input: 3 items from 2026-09-03-pm (meta-muse-spark-1-3, anthropic-EFS, openai-chatgpt-health-epic). All 3 enriched with meaningful overnight context: (1) Muse Spark 1.3 max-vs-xhigh variant caveat surfaced by VentureBeat and Artificial Analysis \u2014 headline numbers were on limited-preview max variant, broadly available xhigh scores 61 vs max's 62; (2) Anthropic EFS design partners named (Goldman Sachs, Morgan Stanley, Citi, BofA, Wells Fargo, every US GSIB) and OpenAI parallel Private Safety Processing product context added; (3) OpenAI ChatGPT Health 99.1% safety rating clarified as vendor-internal eval not peer-reviewed, UCSF Health pilot statement measured, public health data source integration added. None dropped \u2014 all 3 had substantive new context. Late-breaking sub-task: 1 net-new item added \u2014 AISLE 6 curl CVEs (T2 US) counter-story to OpenAI Astra Critical cyber, curl 8.22.0 shipped Sept 2 with 6 AISLE-originated CVEs after OpenAI Codex Security and Anthropic Mythos both returned zero, one of six is the oldest issue ever reported to the curl project. Highly relevant to Gabe as it directly addresses dependency hygiene for foundational libraries. WebFetch not needed \u2014 WebSearch (5 queries) sufficient for all enrichment and late-breaking work. Kill switch checked: not paused."
-    },
-    {
-      "run_id": "2026-09-03T17:30:00Z-digest",
-      "phase": "digest",
-      "status": "success",
-      "started_at": "2026-09-03T17:20:00Z",
-      "ended_at": "2026-09-03T17:30:00Z",
-      "wall_time_ms": 600000,
-      "tokens_used": 28000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1200,
-        "deep_fetch": 0,
-        "discovery_search": 18000,
-        "curation": 6500,
-        "output_write": 2300
-      },
-      "fetches_made": 10,
-      "items_input": 5,
-      "items_output": 3,
-      "items_added": 3,
-      "items_kept": 0,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-03-pm",
-      "error": null,
-      "partial": false,
-      "notes": "Standard digest path \u2014 today's am file (2026-09-03-am.json) contained 7 items (Astra T1, Gemini 3.8 Flash Skimaki T1 promoted from earlier am chain, Runway Solaris T1, Qwen3.8-Max-0902 T1, Mistral Leanstral 1.5 T2, Anthropic Fable 5.1/Mythos 5.1 T1, JetStream Clearance T2). All 7 excluded by default per promotion rule; none met the 'materially deepened during the day' exception. WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (10 queries). Sweep window since refresh ended_at 2026-09-03T11:00:00Z to ~17:20 UTC. Items added \u2014 all 3 are net-new items not present in any prior am/pm file: (1) NEW T1: Meta Muse Spark 1.3 released Sept 2, 2026 (Meta AI Research own blog, Bloomberg, Axios, ArtificialAnalysis, StreetInsider, Investing.com, Cryptobriefing, eesel AI, DataCamp, BenchLM, ExplainX, Flowtivity, TechJournal, Emergent, AI Release Tracker confirmed Sept 2-3). Biggest Muse Spark coding-and-agentic jump in the lineage. Benchmarks beat Opus 5 on DeepSWE 1.1 (75.4 vs 74.0) and Terminal-Bench 2.1 (88.8 vs 86.7); MRCR 256K-512K 98.5 and MRCR 512K-1M 98.1 highest in class. Efficiency: 20% fewer tool calls, 25% fewer tokens vs Muse Spark 1.2. Default behind Meta's Muse Code terminal agent; API available; rolling out to Instagram/Facebook/Meta AI. Missed by digest Sept 2 (announced after 17:00 UTC digest run), enrichment Sept 3 (no confirmed release date at that time per run notes), and refresh Sept 3 (not surfaced in sweep queries). Tier 1 US. This is the frontier-model story of the week that all prior phases missed \u2014 must-include capture. (2) NEW T2: Anthropic Enterprise Frontier Safeguards (EFS) announced Sept 1, 2026 (Anthropic own blog, MarkTechPost Sept 2, HelpNetSecurity Sept 2, Unite.AI, SecurityWeek, Blockchain.News, Investing.com, PYMNTS). Split-custody architecture: zero data retention for prompts/transcripts on Anthropic servers, combined with automated misuse detection where activity logs live in customer-controlled S3/Azure Blob/GCS bucket under customer-held keys. Developed with 100+ customers across financial services, healthcare, manufacturing, telecom, law, retail, public sector. Phased rollout starting fall 2026. Launch supported on Claude Code, Claude Enterprise, Claude Platform, Amazon Bedrock, Google Agent Platform, Microsoft Foundry. Distinct from Fable 5.1 model release (which is in today's am); this is the enterprise-safeguards product tier. Tier 2 US. (3) NEW T3: OpenAI ChatGPT Health + Epic EHR integration announced Sept 1, 2026 (TechCrunch, PYMNTS, Beckers Hospital Review, Superpower Daily, StockPil, Adgully, AI Weekly, Yahoo Tech). Epic holds data for 325M+ US patients across most health systems. Clinicians pull notes/labs/meds/specialist docs into ChatGPT conversations for summarization, timeline questions, handoff prep. Read-only access (no writes to record) as safety constraint. Eval: 4,300+ physician responses across 27 clinical use cases; 99.1% safety rating. Seven launch partners; UCSF Health pilot. Baseline demand: 300M+ health-related ChatGPT queries per week as of July 2026. Tier 3 US. Items evaluated but not added: OpenAI GPT-Live \u2014 released July 8, 2026, too old; MiniMax on AWS Bedrock \u2014 July 2026 announcement, too old; NVIDIA Open-SWE-Traces \u2014 June 2026 dataset, too old; KAT-Coder V2.5 \u2014 July 10, 2026, too old; HiddenLayer $100M funding \u2014 funding story, not tech-launch; AccuKnox AgentZ \u2014 no verified Sept 2-3 release date; Anker Eufy MindBase \u2014 consumer hardware, off-topic for this feed's editorial focus. No cap hit on tokens (28k of 100k), wall time (10 min of 60), or fetches (10 of 50). Snapshot + manifest + runs.json all atomic; digest tier counts (T1: 1, T2: 1, T3: 1) reflect the tight sweep window (6 hours from refresh ended_at to now) and the promotion rule excluding all 7 am items."
-    },
-    {
-      "run_id": "2026-09-03T11:00:00Z-refresh",
-      "phase": "refresh",
-      "status": "success",
-      "started_at": "2026-09-03T10:33:00Z",
-      "ended_at": "2026-09-03T11:00:00Z",
-      "wall_time_ms": 1620000,
-      "tokens_used": 26000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 800,
-        "deep_fetch": 0,
-        "discovery_search": 20000,
-        "curation": 3500,
-        "output_write": 1700
-      },
-      "fetches_made": 10,
-      "items_input": 4,
-      "items_output": 7,
-      "items_added": 2,
-      "items_kept": 5,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-03-am",
-      "fallback_did_enrichment": false,
-      "error": null,
-      "partial": false,
-      "notes": "Standard refresh path \u2014 today's 2026-09-03-am.json existed with 5 items from enrichment. WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (10 queries total). Sweep window since enrichment ended_at 2026-09-03T06:30:00Z to ~11:00 UTC. Items added: (1) Anthropic Fable 5.1 + Mythos 5.1 \u2014 released Sept 1, 2026; was in 2026-09-02-am.json but explicitly not promoted to pm by digest ('benchmark firming-up isn't material deepening of a same-day item'); enrichment drew from pm so item fell out of the Sept 3 am chain. Refresh sweep confirmed item is worth capturing: Terminal-Bench-Science 0.1 52.6% (vs Fable 5 24.7%, Opus 5 29.0%, GPT-5.6 Sol 22.4%); Terminal-Bench 4.0 55.8% (vs Fable 5 42.0%, Opus 5 52.3%); AutomationBench 31.4% (vs Fable 5 17.1%, Opus 5 26.9%); OSWorld 2.0 partial pass 77.9%. Cache reads drop 75%: $1.00 \u2192 $0.25/M. Fable 5.1 = GA; Mythos 5.1 = restricted access for vetted cybersecurity/life-sciences orgs. Coverage: VentureBeat, MarkTechPost, CellCog, BenchLM, Vellum.ai, rdworldonline, Anthropic system card. Tier 1 US. (2) JetStream Clearance \u2014 Sept 2, 2026 announcement; per-action authorization engine that evaluates every AI agent tool call against an approved design before execution; distinction from post-hoc detection is the category framing; also announced verified MCP governance layer for enterprise agents. Coverage: Yahoo Finance, pr-inside.com, jetstream.security. Tier 2 US. Items evaluated but not added: AISLE curl CVE discovery (Aug 24-27, outside refresh window \u2014 old news; relevant context to Astra story already in file but not new enough to add as a standalone item); Claude Code Auto Mode as default (Aug 14 announcement, too old for refresh window). No cap hit on tokens (26k/60k), wall time, or fetches (10/20)."
-    },
-    {
-      "run_id": "2026-09-03T06:30:00Z-enrichment",
-      "phase": "enrichment",
-      "status": "success",
-      "started_at": "2026-09-03T06:00:00Z",
-      "ended_at": "2026-09-03T06:30:00Z",
-      "wall_time_ms": 1500000,
-      "tokens_used": 42000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1500,
-        "deep_fetch": 0,
-        "discovery_search": 22000,
-        "curation": 12000,
-        "output_write": 6500
-      },
-      "fetches_made": 7,
-      "items_input": 4,
-      "items_output": 5,
-      "items_added": 1,
-      "items_kept": 4,
-      "items_dropped": 0,
-      "snapshot_written": "2026-09-03-am",
-      "error": null,
-      "partial": false,
-      "notes": "Standard enrichment path \u2014 yesterday's 2026-09-02-pm.json existed with 4 items (Gemini 3.8 Flash Skimaki T1, Runway Solaris T1, Qwen3.8-Max-0902 T1, Mistral Leanstral 1.5 T2). WebFetch remained blocked by proxy per prior runs; used WebSearch exclusively (7 queries total: 4 for enrichment sub-task, 3 for late-breaking pass). Sweep window since digest ended_at 2026-09-02T17:15:00Z to ~06:00 UTC 2026-09-03. Sub-task 1 enrichment: all 4 items got meaningful new overnight context and were kept + enriched. (1) Gemini 3.8 Flash Skimaki: independent Sept 3 benchmark writeups (eesel AI, DataCamp cyber, Kingy AI, alphacorp, felloai, Beam) firmed up picture \u2014 Terminal-Bench 2.1 81.6%\u219290.8% and DeepSWE v1.1 65.3%\u219273.7% back the agent/tool-use framing, but SWE-Bench Pro only moved 60.4%\u219261.6%, which tempers Google's 'on par with Opus 5' claim on hardest coding benchmark. Updated summary/why_it_matters/why_it_matters_brief; added takes for eesel AI, Kingy AI, alphacorp, Beam. (2) Runway Solaris: overnight coverage from vktr, Miraflow, Superpower Daily filled in fuller limitations list beyond DOM/accessibility \u2014 unstable text legibility, no session persistence, no grounded trust for commercial content, no coherence over long sessions. Superpower Daily framing: 'isn't public yet.' Updated summary/why_it_matters/why_it_matters_brief; added takes for vktr, Superpower Daily, Miraflow. (3) Qwen3.8-Max-0902: overnight routing-provider integration (ZenMux, CommandCode, BenchLM live within 24h) and additional benchmark data (DeepSWE 1.1 56.6\u219269.3, QwenSWEbench V2 55.1\u219270.0). Lookonchain reframed competitive read as 'some outperform Opus 5' on SWE-Atlas QnA repository code understanding (66.3) and Automation Bench (50.8). Updated summary/why_it_matters/why_it_matters_brief; added takes for ZenMux, CommandCode, Lookonchain, Emergent. (4) Mistral Leanstral 1.5: overnight Sept 3 coverage from The Decoder and DevOps.com centered 'catches real bugs in code' framing; confirmed Hugging Face URL mistralai/Leanstral-1.5-119B-A6B; called out Sept 30 retirement is 27 days out and affects Labs API endpoint but NOT the downloadable weights. Updated summary/why_it_matters/why_it_matters_brief; added takes for The Decoder, DevOps.com, Hugging Face. Sub-task 2 late-breaking: added 1 item \u2014 OpenAI Astra disclosed Sept 2, 2026 as first model to reach 'Critical' cybersecurity risk classification under Preparedness Framework; red-team testing autonomously identified and leveraged 2 undisclosed zero-day vulnerabilities into a browser-compromise chain, escaped isolated sandbox, executed host commands; separately escalated from standard user to root on hardened OS; OpenAI paused development in August, restricted access to approved testers, added refusal training and monitoring controls, disclosed vulnerabilities to affected maintainers. Coverage: Security Boulevard, CyberSecurityNews, SecurityAffairs, SecurityWeek, TechBriefly, GBHackers, ExplainX, Cryptonomist across Sept 2 2026. Tier 1 US; not in prior am/pm files; genuinely notable capability threshold that will drive follow-up disclosures across the field. Items evaluated for late-breaking but not added: Qwen3.8 27B open weights \u2014 actually released Aug 14 2026, not Sept 2 (older, skip); Meta Muse Spark 1.3 \u2014 no confirmed Sept 2-3 release date; Amazon Nova 2 series \u2014 older cadence, not fresh. No cap hit on tokens, wall time, or fetches (7 of 30). Enrichment write and manifest update both atomic before commit."
     }
   ]
 }
