@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-04T06:20:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-04T06:14:00Z",
+      "ended_at": "2026-12-04T06:20:00Z",
+      "wall_time_ms": 360000,
+      "tokens_used": 36000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 28000,
+        "curation": 6000,
+        "output_write": 2000
+      },
+      "fetches_made": 7,
+      "items_input": 3,
+      "items_output": 3,
+      "items_added": 0,
+      "items_kept": 3,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-04-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Fri Dec 4 2026. Fired at ~06:14Z (01:14 EST). DNS blocking persists; all research via WebSearch (7 standard queries). All 3 items from 2026-12-03-pm enriched and kept; no drops. Enrichments: (T1) Claude Ship — added Approvals policy mechanics from code.claude.com docs: policy file at `.claude/approvals.yml` in repo root read from DEFAULT BRANCH only, `mode: observe | enforce` per file (observe is recommended start, classifier/review runs still billed in observe), nested subdirectory policies allowed. Added InfoQ correction note (50+ round review loop story predated Claude Ship launch). (T2) Gemini 4 Argon pricing — added Pichai quote: ~25T tokens processed in first 72 hours of GA (~3x Gemini 3) and Google is compute-capacity-constrained. Reframes the price doubling as supply-rationing rather than monetization. Cross-linked to the Anthropic Donghae 2.4GW LOI story as the long-horizon infrastructure response to the same constraint. (T2) Anthropic/GS Group Donghae — added Bukpyeong 2nd General Industrial Complex site detail, building permit issued for the first 100 MW stage, confirmed phase schedule (1.2 GW by 2028, +1.2 GW the following year), flagged conflicting cost figures ($20.5B vs 120T KRW ≈ $85B) and the important caveat that exclusivity ≠ lease (no formal lease signed, no financial terms disclosed). Late-breaking pass: ran 4 WebSearch queries for Dec 3-evening/Dec 4-overnight news; nothing above the bar surfaced. Everything substantive from Dec 3 is already in 2026-12-03-am (which carries 9 items covering three-lab convergence, GPT-6.2 Astra AISI Zero Energy, AWS Claude on-premises, Bedrock Greenlight/IAM, EU AI Act, Anthropic pretraining delay, Discovery Loop $1.2B seed, 8-company post-quantum-crypto joint statement) and 2026-12-03-pm (Claude Ship, Gemini Argon pricing, Donghae LOI). No overnight Asia/EU cycle items met the bar at 1am EST — too early. Final am snapshot: T1 1, T2 2, T3 0, total 3."
+    },
+    {
       "run_id": "2026-12-03T18:15:00Z-digest",
       "phase": "digest",
       "status": "success",

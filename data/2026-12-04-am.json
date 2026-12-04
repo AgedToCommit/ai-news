@@ -1,0 +1,222 @@
+{
+  "snapshot_id": "2026-12-04-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-04",
+  "generated_at": "2026-12-04T06:20:00Z",
+  "generated_at_local": "2026-12-04T01:20:00-05:00",
+  "phase_history": [
+    {
+      "phase": "digest",
+      "ran_at": "2026-12-03T18:00:00Z",
+      "duration_ms": 900000
+    },
+    {
+      "phase": "enrichment",
+      "ran_at": "2026-12-04T06:14:00Z",
+      "duration_ms": 360000
+    }
+  ],
+  "tier_counts": {
+    "1": 1,
+    "2": 2,
+    "3": 0
+  },
+  "items": [
+    {
+      "id": "anthropic-claude-ship-code-review-ga-pr-steward-approvals-beta",
+      "tier": 1,
+      "title": "Anthropic Claude Ship — Code Review generally available (Quick, Standard, Deep modes per repo), PR Steward in beta (works failing CI, merge conflicts, review feedback; explicitly can't approve or merge), Claude Approvals in beta (reads a policy file in the repo and can post approving reviews only when policy allows); Team and Enterprise plans on GitHub.com and GitHub Enterprise Cloud (PR Steward also GitHub Enterprise Server); costs run on usage credits with per-feature spending limits",
+      "summary": "Anthropic bundled three GitHub pull-request agents under the 'Claude Ship' umbrella in the last two weeks of November 2026, with ongoing documentation updates continuing into early December. Code Review is now generally available: admins pick Quick, Standard, or Deep mode per repository, and the agent inspects PRs, verifies its findings, and posts them as review comments. PR Steward is in beta: it handles failing CI checks, merge conflicts, and review feedback, but is explicitly designed not to approve or merge — Anthropic recommends starting in Manual mode, where PR Steward runs only when a write-access reviewer types `@claude steward` in a comment. Claude Approvals is also in beta: Anthropic describes it as 'a smarter CODEOWNERS file' — it reads a policy file at `.claude/approvals.yml` in the repository root (read from the default branch, so a PR editing the file is judged by the already-merged rules), and reports whether a PR still needs human sign-off. Each policy has a `mode: observe | enforce`; in observe mode, the Approvals check posts what the policy WOULD decide but Claude never actually approves, while classifier and review runs are still billed. Observe is the recommended starting point. Nested policy files are allowed under subdirectories with their own modes. Claude Approvals can post an approving review when policy and mode allow, but branch protection rules still decide what merges. All three run on Claude usage credits. Owners configure features and spending limits per repo; PR Steward has no default spending limit, so Anthropic recommends starting with manual invocations. Availability: Claude Team and Enterprise plans with GitHub repos. Claude Approvals targets GitHub.com and GitHub Enterprise Cloud. PR Steward additionally supports GitHub Enterprise Server over port 443. Note: an earlier InfoQ framing tied a 50+ round review loop to Claude Ship; that article was corrected — the incident occurred during Anthropic's internal development of Code Review, before Claude Ship shipped.",
+      "link": "https://code.claude.com/docs/en/code-review",
+      "why_it_matters": "This is the first time an AI vendor has shipped a code-review workflow that covers the full PR loop — read the diff, fix the problems, and (within a policy a human wrote) approve the result — rather than just the first step. The design is worth reading carefully, because it hard-codes an opinion about where humans must stay in the loop and where they don't need to be. Three details to notice. First, PR Steward and Claude Approvals are deliberately separated: PR Steward can change code but cannot approve or merge, Claude Approvals can approve but cannot write code, and neither one can do both. That split is the piece preventing the 'agent writes the code, then approves its own code' loop that most prompt-engineered PR agents still fall into. Second, Claude Approvals reads a policy file in the repo at a fixed path (`.claude/approvals.yml`), and only from the default branch — so changing the policy requires actually merging the change, which means the policy itself gets code-reviewed like any other diff. The `observe` mode lets you run it alongside your real workflow without it ever actually approving anything, which is how you build calibration before trusting it; worth noting that observe mode still costs money — classifier runs are billed even when the decision is only shown, not posted. Third, both beta agents sit above GitHub's existing branch-protection rules: the branch rule, not the agent, decides what merges. That is the correct ordering — the agent augments branch rules rather than replacing them — and it is the same pattern AWS Greenlight uses (external policy enforced outside the agent's own code), which is now showing up across the ecosystem. For Gabe specifically: you already use Claude Code, so this is directly in your stack. The practical move today is to turn on Code Review for one of your personal GitHub repos in Standard mode and see what it catches. Set a dollar cap per month in the owner settings so it can't run away on usage. If you have a Python project where test and lint failures are mechanical, turn on PR Steward in Manual mode — the `@claude steward` invocation means it only runs when you ask for it, so there's no surprise credit burn. For Claude Approvals, commit an `.claude/approvals.yml` with `mode: observe` first and watch it for a week before switching to enforce; the whole point of that feature is to externalize the review policy, and until the policy exists it would be approving based on defaults. Broader pattern: this release, AWS Greenlight at re:Invent, and the Managed Agents launch together are converging on the same architectural idea — agents cannot be trusted to follow their own prompts, so the policy lives outside the agent, enforced by infrastructure the agent cannot modify. That is a much more defensible deployment pattern than 'tell the agent what it can't do in the system prompt'. If you ever build an agent that touches a repo you care about, use this split.",
+      "why_it_matters_brief": "Anthropic shipped the first AI code-review loop that covers read-diff, fix-code, and approve-within-policy as three separated agents — the policy lives at `.claude/approvals.yml` on the default branch, so your review rules get code-reviewed too.",
+      "source": {
+        "name": "code.claude.com docs ('Code Review', 'PR Steward security', 'Approvals policy'); InfoQ ('Anthropic Claude Ship'); The New Stack ('Anthropic Claude Ship Approvals', 'Claude Ship automated approvals'); vktr.com; XenoSpectrum; ComputingForGeeks; Developers Digest; AgentPedia; explainx.ai; Let's Data Science; eweek.com ('Anthropic Introduces Code Review to Catch Coding Mistakes Early')",
+        "type": "scrape",
+        "url": "https://code.claude.com/docs/en/code-review"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-03T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-03T18:00:00Z",
+          "by": "digest",
+          "change": "created — Anthropic Claude Ship: Code Review GA (Quick/Standard/Deep modes), PR Steward beta (failing CI, merge conflicts, review feedback; designed not to approve or merge; Manual mode default via @claude steward invocation), Claude Approvals beta (policy-file-driven, can post approving reviews when policy allows; branch rules still decide what merges). Claude Team/Enterprise plans on GitHub.com and GHE Cloud; PR Steward also supports GHE Server. No default spending limit on PR Steward. Usage-credit billed. hero_image null — Anthropic docs don't ship with a distinctive lead image for this feature."
+        },
+        {
+          "at": "2026-12-04T06:14:00Z",
+          "by": "enrichment",
+          "change": "enriched — added Approvals policy mechanics from code.claude.com/docs/en/approvals-policy and approvals-setup: policy lives at `.claude/approvals.yml` in repo root, read from the DEFAULT BRANCH only (so a PR editing the file is judged by already-merged rules), `mode: observe | enforce` per file, `observe` is the recommended start, classifier/review runs are billed even in observe mode, nested policies allowed under subdirectories with their own modes. Added InfoQ correction note (the 50+ round review loop story predated Claude Ship and was internal to Anthropic's development of Code Review). Updated why_it_matters and why_it_matters_brief to reflect the default-branch-only policy detail and the billed-in-observe nuance."
+        }
+      ],
+      "takes": [
+        {
+          "source": "code.claude.com — 'Code Review' documentation",
+          "url": "https://code.claude.com/docs/en/code-review",
+          "take": "Anthropic's own primary documentation. Confirms Quick/Standard/Deep modes and GA status for Code Review."
+        },
+        {
+          "source": "code.claude.com — 'PR Steward security'",
+          "url": "https://code.claude.com/docs/en/pr-steward-security",
+          "take": "Primary security-posture doc for PR Steward. Documents the Manual-mode invocation pattern (@claude steward) and the explicit no-approve-or-merge design constraint."
+        },
+        {
+          "source": "code.claude.com — 'Approvals policy'",
+          "url": "https://code.claude.com/docs/en/approvals-policy",
+          "take": "Primary reference for the `.claude/approvals.yml` schema — `mode: observe | enforce`, default-branch-only read semantics, nested subdirectory policies, and the billed-in-observe pricing detail."
+        },
+        {
+          "source": "InfoQ — 'Anthropic Claude Ship'",
+          "url": "https://infoq.com/news/2026/11/anthropic-claude-ship",
+          "take": "Independent-press framing. Positions Claude Ship as the first vendor-shipped PR workflow covering the full loop. (Note: an earlier version attributed a 50+ round review loop to Claude Ship; corrected to clarify that loop occurred during Anthropic's internal development of Code Review, before Claude Ship launched.)"
+        },
+        {
+          "source": "The New Stack — 'Anthropic Claude Ship Approvals'",
+          "url": "https://thenewstack.io/anthropic-claude-ship-approvals/",
+          "take": "Most detailed write-up on Claude Approvals specifically. Source for the 'smarter CODEOWNERS' framing and the branch-rule-still-decides-merges detail."
+        },
+        {
+          "source": "Developers Digest — 'Claude Ship: How PR Steward and Claude Approvals Change Code Review'",
+          "url": "https://www.developersdigest.tech/blog/claude-ship-pr-steward-claude-approvals-policy-2026",
+          "take": "Practitioner-oriented walkthrough. Useful for the policy-file-in-repo pattern that Claude Approvals uses."
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-4-argon-carbon-api-pricing-doubles-dec1-2026",
+      "tier": 2,
+      "title": "Google Gemini 4 Argon API pricing doubles on December 1, 2026 — $2/$10 per 1M input/output tokens rises to $4/$20; cached-input and Batch rates also double; Gemini 4 Carbon reportedly doubles under the same schedule; Flash model prices (3.8 Flash, 3.6 Flash) scheduled for a separate January 1, 2027 increase. Sundar Pichai confirmed Argon processed ~25 trillion tokens in its first 72 hours of GA (~3x Gemini 3 at the same point), and Google is compute-capacity-constrained.",
+      "summary": "Introductory pricing on Google's Gemini 4 Argon API ended on December 1, 2026 and standard rates doubled: input rose from $2 to $4 per million tokens, output from $10 to $20. Cached input doubled from $0.10 to $0.20 per 1M tokens. Batch pricing doubled from $1/$5 to $2/$10 per million input/output. Reporting indicates Gemini 4 Carbon — Google's larger model in the family — is subject to the same schedule, though only one source stated this explicitly and the others cover Argon only. A separate price change for Gemini 3.8 Flash and 3.6 Flash is scheduled for January 1, 2027; 3.7 Flash reportedly dropped 50% under the same reshuffle. The reason for the increase has now been stated by Google: Sundar Pichai, speaking after Argon's GA, said the model processed 'almost up to 25 trillion tokens' in its first 72 hours of general availability — about 3x the token volume Gemini 3 saw at the same point — and that Google is currently compute-capacity-constrained serving the traffic. Thinking tokens count toward the output bill, and vendor analyses note that reasoning effort, caching and tool use determine the final cost of a completed task (newer models can quote lower per-token rates but still cost more at a task level). Simon Willison flagged the Carbon and Argon change in a November 23 post. The published rates on Google's Gemini API pricing page (last updated October 19, 2026) carried the December 1 effective date before it went live.",
+      "link": "https://ai.google.dev/gemini-api/docs/pricing",
+      "why_it_matters": "Two things make this worth filing even though 'company doubles API price' is normally a Tier-3 item. First, the direction. For the last ~two years frontier-model API pricing has been monotonically going down (the Gemini 3.7 Flash 50% cut in the same reshuffle is the usual pattern). Argon doubling, two days after re:Invent announcements about pre-request budget caps, is the first clear datapoint that the frontier-model price curve is no longer straightforwardly downward — at least not at the top of the family. Second, the structural signal. Argon is Google's cybersecurity-and-long-horizon model, the one DeepMind initially released to a limited set of partners; Carbon is the heavier Pro-tier model. The price increases are concentrated at the top of the family, and Flash — the mid-tier model most developers actually use — is going down (3.7 Flash) or holding flat until January. That is a shape: Google is willing to subsidize the mass-market tier and charge more for the frontier capabilities. Pichai's 25-trillion-tokens-in-72-hours number, and his explicit statement that Google is capacity-constrained, is the mechanism — Google doesn't have enough compute to serve Argon at the intro rate, so the price doubles to ration demand to the capacity actually available. That is a different reason to raise a price than 'we're monetizing a captive user base': it's a supply-side signal, and it says more about data-center build-out timelines than about Google's strategy. Expect the other labs to follow this pattern over 2027 rather than reversing it — the Anthropic Donghae 2.4GW LOI story this week is the long-horizon version of the same constraint showing up as infrastructure investment. For Gabe: if you've been using the Gemini API for anything personal, the practical move is to check your current cost on a representative prompt and compare the model picker options. Hydrogen and Flash remain the cheap paths. If a project currently runs on Argon or Carbon and costs under a dollar a day, the doubling won't change anything material. If it's higher than that, the January 1 Flash price change is probably the more important near-term datapoint to watch — a Flash model that comes down in price while Argon doubles is a strong signal to reach for Flash on most workloads. One concrete tip: watch cached-input rates. Argon's cached-input doubled ($0.10 → $0.20), but it's still the cheapest token on the model — if you're building something that re-queries the same system prompt a lot, enabling prompt caching is worth more now than it was three days ago.",
+      "why_it_matters_brief": "Gemini 4 Argon API pricing doubled Dec 1 — Pichai says the model burned 25T tokens in 72 hours (~3x Gemini 3) and Google is compute-constrained, so this is supply-rationing, not just monetization.",
+      "source": {
+        "name": "Google AI Developer docs — Gemini API pricing page; aionx.co ('Gemini API Price Increase on December 1, 2026'); forkast.news ('Google schedules Gemini 3.8 and 3.6 Flash API price increases for January 1, 2027'); AI Tool Ranked ('Gemini API price increase December 1 Argon Carbon double'); ibtimes.sg ('Google's Gemini 3.7 Flash Just Dropped 50%'); Simon Willison's Weblog (November 23 post flagging Carbon and Argon change); CryptoBriefing ('Google's Gemini 4 Argon processes nearly 25 trillion tokens in its first 72 hours'); T2 Online (Reuters wire — 'Gemini 4 Argon hits nearly 25 trillion tokens in 72 hours, Google is short of compute, says Sundar Pichai'); Optimixed ('Google's Gemini 4 Argon strains compute capacity in early launch')",
+        "type": "scrape",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-03T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-03T18:00:00Z",
+          "by": "digest",
+          "change": "created — Gemini 4 Argon API pricing doubles on Dec 1 2026: standard rates $2/$10 → $4/$20 per 1M input/output tokens; cached input $0.10 → $0.20; Batch $1/$5 → $2/$10. Gemini 4 Carbon reportedly doubles under same schedule (single source confirms; others cover Argon only). Flash price changes (3.8 Flash, 3.6 Flash) scheduled Jan 1 2027. 3.7 Flash reportedly dropped 50% in same reshuffle. Simon Willison flagged on Nov 23. hero_image null."
+        },
+        {
+          "at": "2026-12-04T06:14:00Z",
+          "by": "enrichment",
+          "change": "enriched — added Pichai quote confirming Argon processed ~25 trillion tokens in first 72 hours of GA (~3x Gemini 3 at same point) and Google is compute-capacity-constrained. This reframes the pricing hike as supply-rationing, not purely monetization. Added the 'thinking tokens count toward output' billing nuance and the reasoning-effort/caching/tool-use factor that determines per-task (vs per-token) cost. Linked to the Anthropic Donghae 2.4GW LOI story as the long-horizon infrastructure response to the same constraint. Updated why_it_matters and why_it_matters_brief."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Google AI Developer docs — Gemini API pricing page",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "take": "Primary official pricing page. Last updated October 19, 2026 per third-party summaries; carried the December 1 effective date before it went live."
+        },
+        {
+          "source": "CryptoBriefing — 'Google's Gemini 4 Argon processes nearly 25 trillion tokens in its first 72 hours'",
+          "url": "https://cryptobriefing.com/google-gemini-4-argon-25-trillion-tokens/",
+          "take": "Source for the 25T-tokens-in-72-hours figure attributed to Sundar Pichai. Confirms Google is capacity-constrained serving the traffic."
+        },
+        {
+          "source": "T2 Online (Reuters wire)",
+          "url": "https://t2online.in/tech/tech-news/gemini-4-argon-hits-nearly-25-trillion-tokens-in-72-hours--google-is-short-of-compute--says-sundar-pichai/2008801",
+          "take": "Pichai's direct quote: 'almost up to 25 trillion tokens used, which is about 3x what Gemini 3.0 had in the first 72 hours.' Primary source for the ~3x framing."
+        },
+        {
+          "source": "aionx.co — 'Gemini API Price Increase on December 1, 2026'",
+          "url": "https://aionx.co/gemini-advanced-reviews/gemini-api-price-increase-december-2026/",
+          "take": "Detailed walkthrough of the Argon rate changes including cached-input and Batch rates."
+        },
+        {
+          "source": "forkast.news — 'Google schedules Gemini 3.8 and 3.6 Flash API price increases for January 1, 2027'",
+          "url": "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+          "take": "Source for the separately scheduled January 1, 2027 Flash price changes."
+        },
+        {
+          "source": "AI Tool Ranked — 'Gemini API price increase December 1 Argon Carbon double'",
+          "url": "https://aitoolranked.com/news/gemini-api-price-increase-december-1-argon-carbon-double",
+          "take": "The one source that explicitly states Carbon doubles alongside Argon on December 1; the others cover Argon only."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-gs-group-donghae-korea-2-4gw-ai-data-center-loi-nov30",
+      "tier": 2,
+      "title": "Anthropic signs letter of intent to anchor South Korea's GS Group 2.4 GW Donghae AI data-center campus — Hankyung reports Anthropic as leading candidate on November 30, GS began phase-one construction of the $20.5B project on November 28; first 100 MW not due until 2028 (phase 1 completes 1.2 GW by 2028, phase 2 adds another 1.2 GW the following year, at Bukpyeong 2nd General Industrial Complex); GS Group (Korean conglomerate) not Goldman Sachs; LOI gives Anthropic exclusive negotiating rights but no formal lease has been signed",
+      "summary": "Reporting from November 28–30, 2026 describes an advanced-stage, letter-of-intent-level agreement between Anthropic and South Korea's GS Group (a Korean industrial conglomerate, not Goldman Sachs the bank) to anchor a planned 2.4 GW AI data-center campus in Donghae. The campus is planned in two phases of 1.2 GW each at the Bukpyeong 2nd General Industrial Complex, with a total budget variously reported as $20.5 billion (approximately 30 trillion won) and, in Korean press, as high as 120 trillion won — the gap likely reflects whether GPUs/memory are included, but neither GS nor Anthropic has confirmed. GS Group broke ground on phase one on November 28, 2026; a building permit has been issued for the first 100 MW stage of that phase. Phase one (1.2 GW) is targeted for completion by 2028, and phase two adds another 1.2 GW the following year. Hankyung reported on November 30 that Anthropic had emerged as the leading candidate to anchor the facility because it needs large-scale power and fast access to capacity, and Donghae reportedly offers surplus electricity and faces less community opposition than competing Korean locations. The LOI reportedly gives Anthropic exclusive negotiating rights, but updated reporting now explicitly notes exclusivity does NOT mean a lease has been signed — no formal lease has been confirmed and neither company has disclosed financial terms. 'Asia's largest AI campus' positioning appears in Hankyung's framing but is not independently verified — there are competing claims from PRC and Japanese operators of similar scale. Most non-Korean coverage is secondhand, citing unnamed investment-banking sources. Separately, Goldman Sachs (the US bank) appears in a different Anthropic story from May 2026 as a participant alongside Blackstone and Hellman & Friedman in a planned Anthropic AI joint venture; these should not be conflated.",
+      "link": "https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus",
+      "why_it_matters": "This is Anthropic's largest-scale publicly reported infrastructure commitment outside the US, and it slots directly next to this week's internal-pretraining-delay story (in the am digest) and the three-lab convergence on frontier-AI limits. A few things worth reading from the shape of the deal. First, the LOI-with-exclusive-negotiating-rights structure — and the important follow-up detail that an LOI is not a lease. Anthropic is not purchasing the facility or signing a traditional multi-year lease; it is locking up a 2.4 GW site that will not begin producing even 100 MW of capacity for another two years, under an exclusivity window where the financial structure is still open. Final terms have not been disclosed by either side. That is a long-horizon bet, in a currency (future electricity in a different country) that Anthropic does not normally transact in. The fact that the company is willing to commit at LOI stage despite this morning's news of its own pretraining delay tells you Anthropic expects to be training on substantially more compute than it has access to today by 2028–2029, regardless of how the short-term training schedule shakes out — and today's Gemini-Argon capacity story (Pichai confirming Google is compute-constrained at frontier) is the other half of why the big labs are locking up power now rather than next year. Second, the Korea choice. Donghae is on Korea's east coast at the Bukpyeong 2nd General Industrial Complex, with grid access to surplus electricity and (per analyst framing) less community opposition than Seoul-adjacent sites. That is the same calculus that drove hyperscaler build-outs in rural Virginia, Ireland's power-constrained decisions in 2023, and the Nordic data-center cluster growth. Korea is the first Asian jurisdiction where Anthropic has made a public infrastructure commitment of this scale; the previous public Anthropic-in-Asia story was the Seoul office partnerships in mid-2026. Third, the Goldman-Sachs-vs-GS-Group naming collision is worth flagging explicitly because the reporting ambiguity has produced bad summaries elsewhere. GS Group is a Korean industrial conglomerate (energy, retail, construction); Goldman Sachs is the US investment bank. Both appear in different Anthropic stories and are not the same entity. Fourth caveat worth internalizing: the dollar figures conflict ($20.5B vs 120T KRW ≈ $85B at current rates), and the two could be describing different scopes (building vs building + silicon). Don't anchor on either number until GS or Anthropic publish an official structure. For Gabe: nothing to do here operationally. The thing to notice is the direction: frontier-lab infrastructure commitments are becoming geographically distributed, long-horizon, and sized in gigawatts rather than megawatts. That has implications for which companies can even plausibly compete at the frontier over the next decade — the capital requirements are no longer just 'raise enough to buy an H200 cluster', they are 'anchor a $20B+ multi-year industrial build' — and it continues the pattern of the US and Korea moving closer on AI infrastructure while Chinese and European options stay more constrained.",
+      "why_it_matters_brief": "Anthropic locked in exclusive LOI rights (not yet a lease) on a 2.4 GW, $20.5B+ Korean AI campus while confirming a pretraining delay at home — a long-horizon bet that frontier training compute keeps scaling past today's supply, which Pichai this week confirmed is already short.",
+      "source": {
+        "name": "AIWeekly ('Anthropic Signs LOI to Anchor GS's 2.4 GW Donghae AI Campus'); DealRoom ('Anthropic nears deal to anchor Asia's largest AI data center in Korea'); FourWeekMBA ('Anthropic in Advanced Talks for GS's 2.4GW Korea Data Center'); CryptoBriefing ('Anthropic GS Group Korea AI data center'); TFTC ('Anthropic GS Group Donghae 2.4 GW AI data center LOI South Korea'); Construction Review Online ('Donghae Data Center: $20.5bn Construction Targets Asia's Largest Campus as Anthropic Talks Advance'); Hankyung (Korean primary source — Nov 30 report); Remio.ai (German-language report, Nov 28 construction start); w.media ('Gangwon and GS sign agreement for 2.4 GW AI data center campus in Donghae'); Herald Corp (biz.heraldcorp.com — Bukpyeong 2nd General Industrial Complex detail)",
+        "type": "scrape",
+        "url": "https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus"
+      },
+      "region": "Asia",
+      "hero_image": null,
+      "added_at": "2026-12-03T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-03T18:00:00Z",
+          "by": "digest",
+          "change": "created — Anthropic/GS Group (Korean conglomerate, NOT Goldman Sachs) Donghae 2.4GW AI data-center LOI. Reporting Nov 28–30 2026. Two phases of 1.2GW, $20.5B budget. Construction phase-one started Nov 28. First 100MW capacity not until 2028. Hankyung names Anthropic as leading candidate with exclusive negotiating rights per LOI. Chose Donghae for surplus electricity and lower community opposition than Seoul-adjacent sites. 'Asia's largest' claim from Hankyung not independently verified. Goldman Sachs appears in a different (May 2026) Anthropic story alongside Blackstone + Hellman & Friedman; the two should not be conflated — common reporting error. hero_image null."
+        },
+        {
+          "at": "2026-12-04T06:14:00Z",
+          "by": "enrichment",
+          "change": "enriched — added site-specific detail (Bukpyeong 2nd General Industrial Complex, building permit issued for the first 100 MW stage), confirmed phase schedule (phase 1: 1.2 GW by 2028; phase 2: additional 1.2 GW the following year), added the conflicting cost figures ($20.5B vs 120T KRW ≈ $85B depending on scope — building vs building+silicon), and the important caveat that exclusivity ≠ lease: no formal lease has been signed and no financial terms have been disclosed by either side. Cross-linked to today's Gemini-Argon capacity-constrained story as the supply-side pair to this long-horizon demand bet. Updated why_it_matters and why_it_matters_brief."
+        }
+      ],
+      "takes": [
+        {
+          "source": "AIWeekly — 'Anthropic Signs LOI to Anchor GS's 2.4 GW Donghae AI Campus'",
+          "url": "https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus",
+          "take": "Concise alert version. Carries the LOI framing and the 2.4 GW / $20.5B figures."
+        },
+        {
+          "source": "DealRoom — 'Anthropic nears deal to anchor Asia's largest AI data center in Korea'",
+          "url": "https://dealroom.co/news/176988-anthropic-nears-deal-to-anchor-asia-s-largest-ai-data-center-in-korea/",
+          "take": "Advanced-talks framing, letter-of-intent-stage per investment-banking sources. Now explicitly notes exclusivity does not mean a lease has been signed."
+        },
+        {
+          "source": "FourWeekMBA — 'Anthropic in Advanced Talks for GS's 2.4GW Korea Data Center'",
+          "url": "https://fourweekmba.com/ai-anthropic-in-advanced-talks-for-gs-2-4gw-korea-data-center/",
+          "take": "Business-analysis framing. Source for the Donghae power-and-community rationale."
+        },
+        {
+          "source": "Construction Review Online — 'Donghae Data Center: $20.5bn Construction Targets Asia's Largest Campus as Anthropic Talks Advance'",
+          "url": "https://constructionreviewonline.com/donghae-data-center-20-5bn-construction-targets-asias-largest-campus-as-anthropic-talks-advance/",
+          "take": "Infrastructure-press detail. Confirms the two-phase 1.2 GW + 1.2 GW structure and the 2028 first-100-MW milestone."
+        },
+        {
+          "source": "w.media — 'Gangwon and GS sign agreement for 2.4 GW AI data center campus in Donghae'",
+          "url": "https://w.media/?p=41399",
+          "take": "Confirms the Gangwon Province × GS Group signing and the 2.4 GW campus scope. Independent of Hankyung."
+        },
+        {
+          "source": "Herald Corp biz — Bukpyeong 2nd General Industrial Complex detail",
+          "url": "https://biz.heraldcorp.com/article/10891678",
+          "take": "Primary-ish Korean business press on the site location — 35,000-square-meter complex at Bukpyeong 2nd General Industrial Complex. Source for the specific industrial-complex designation."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}
