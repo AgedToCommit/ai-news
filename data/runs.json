@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-05T06:20:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-05T06:15:00Z",
+      "ended_at": "2026-12-05T06:20:00Z",
+      "wall_time_ms": 300000,
+      "tokens_used": 52000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 1500,
+        "deep_fetch": 0,
+        "discovery_search": 32000,
+        "curation": 16500,
+        "output_write": 2000
+      },
+      "fetches_made": 10,
+      "items_input": 5,
+      "items_output": 6,
+      "items_added": 1,
+      "items_kept": 5,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-05-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Fri Dec 5 2026. Fired at ~06:15Z. DNS blocking persists; all research via WebSearch (10 queries: 6 standard discovery + 4 standard follow-up). Window: last_run_ended_at 2026-12-04T18:15:00Z through fire time. Yesterday's pm (2026-12-04-pm) had 5 items. Enrichment pass: 5 items KEPT and ENRICHED (0 dropped). Enrichment note: most items were <12h old at pm-publish, so overnight independent reception was thin across the board — adjustments focused on surfacing context trajectories (Mistral physics-AI sequence, OpenAI Dots data-residency/EKM day-one, Anthropic Terraform registry uniqueness) and setting expectations (Qwen4 verbose/benchmark gap retrospective, Gemini 4 continuity with LiveLingo baseline). ENRICHED items: (1) alibaba-qwen4-35b-a3b — added Qwen Medium line catalog note + Qwen3.6 retrospective eval gap (10-15pts below official on coding); (2) google-gemini-4-live-translate — added LiveLingo-2026 baseline linkage, framing as continuity not reset; (3) mistral-crashtral — added full Mistral physics-AI sequence (Emmi AI May acquisition + NVIDIA Oct collab + CERN Flare Oct LOI), reframed as first shipped product on in-house physics stack; (4) anthropic-terraform-provider — added registry-uniqueness note (community terraform-mars project pre-dated and Admin-API only); (5) openai-dots — added full trajectory (opt-in-beta Sep → GA-with-admin-preview-Nov-18 → default-on Dec 2) and day-one data residency + Enterprise Key Management confirmation from Enterprise/Edu release notes, plus 72h quiet-signal observation. ADDED (T2): minimax-m4-huawei-ascend — late-breaking. MiniMax M4 Dec 4 Reuters/Star wire. Reported ~2.7T parameters, lead product message is efficient Huawei Ascend 950DT inference. First MiniMax release framed Ascend-native from the start (vs M2/M2.5/M3 after-the-fact Ascend ports). CometAPI and pricepertoken.com treat parameters as reporter-sourced, not vendor-confirmed; no HF listing yet. Positioned as large-end bookend to Qwen4-35B-A3B in a week of China open-weight sweep. Tier 2 pending model-card verification — could move T1 if weights ship open. hero_image null."
+    },
+    {
       "run_id": "2026-12-04T18:15:00Z-digest",
       "phase": "digest",
       "status": "success",

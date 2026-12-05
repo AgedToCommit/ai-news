@@ -1,0 +1,402 @@
+{
+  "snapshot_id": "2026-12-05-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-05",
+  "generated_at": "2026-12-05T06:20:00Z",
+  "generated_at_local": "2026-12-05T01:20:00-05:00",
+  "phase_history": [
+    {
+      "phase": "enrichment",
+      "ran_at": "2026-12-05T06:15:00Z",
+      "duration_ms": 300000
+    }
+  ],
+  "tier_counts": {
+    "1": 1,
+    "2": 4,
+    "3": 1
+  },
+  "items": [
+    {
+      "id": "alibaba-qwen4-35b-a3b-open-weights-moe-1m-context-dec4-2026",
+      "tier": 1,
+      "title": "Alibaba releases Qwen4-35B-A3B under Apache 2.0 — first mid-size Qwen4 open-weight MoE (~35B total parameters with ~3B active per token, ~57B total including a 20B n-gram embedding table), 1M-token native context, multimodal (text + image + video) input, runs locally in Q4 on a 24–32 GB Mac; Alibaba-reported benchmarks show it outperforming Qwen3.8-27B (dense) and approaching Qwen3.8-Flash-Next on several axes, with GGUF builds and an FP8 version available at launch",
+      "summary": "Alibaba released Qwen4-35B-A3B as open weights under Apache 2.0 on December 4, 2026, on both Hugging Face and ModelScope. It is the first mid-size entry in the Qwen4 family (the Qwen4-Max and Qwen4-Flash-Next variants shipped earlier in November) and trackers like pricepertoken.com and axis-intelligence.com are now listing it under the 'Qwen Medium line' alongside Qwen4-27B and the forthcoming Qwen4-Plus. Reported parameter count is 35 billion total with roughly 3 billion active per inference step in the MoE routing; the Hugging Face launch blog puts active parameters closer to 3.8 billion and the total model size closer to 56–57 billion once the roughly 20-billion-parameter n-gram embedding table is counted — the repository is listed at 57B parameters, 113.7 GB in BF16 and 60.2 GB in FP8. The native context window is 1,048,576 tokens, and the model accepts text, image, and video input per the official materials. Alibaba's own benchmarks (via secondary reporting): DeepSWE v1.1 agentic coding at 61.8 vs 42.2 for the dense Qwen3.8-27B and 58.7 for Qwen3.8-Flash-Next; GPQA at 86.9 (behind Flash-Next's 91.7); Artificial Analysis Intelligence Index at 25 vs 28 for Flash-Next and 20 for Qwen3.8-27B. The Hugging Face launch post describes it as comparable to the much larger Qwen 3.8 Flash Next or better in some tasks. Quantized GGUF builds from Unsloth landed the same day; one SGLang benchmark reports around 512 tokens/s on an RTX 5090, with standard GGUF closer to 170–249 tokens/s. Apple M5 inference reportedly sees a ~22% speedup with Multi-Token Prediction. One independent eval flagged the model as high-scoring for its size but verbose — generated roughly 175 million output tokens in a test, nearly double the median for similarly sized open-weight models. Overnight update (Dec 4–5): no new independent benchmark harnesses have published results yet — the first wave of third-party evals is still in flight, consistent with the pattern seen on Qwen3.6 releases where community reproductions trailed the Alibaba figures by 10–15 points on coding benchmarks (68–71% on neutral harnesses vs ~82% official on earlier mid-size A3B drops, per retrospective dev.to analysis). Expect the first independent numbers mid-next-week.",
+      "link": "https://huggingface.co/blog/qwen4",
+      "why_it_matters": "This is a legitimate Tier 1 open-weight release and the first Qwen4 drop that fits on hardware Gabe plausibly has access to. Three things make it worth filing. First, the architecture: an MoE with ~3B active parameters per token and a ~57B total footprint means a 24–32 GB Mac can run it at Q4, but the model still has the capacity of something much larger because only a small fraction of weights activate per forward pass. That is the architecture pattern the open-source community has been chasing since Mixtral — large total capacity, small active compute, cheap enough to run locally. Qwen4-35B-A3B is the first time that pattern has shipped at frontier-adjacent capability and at this size under Apache 2.0. Second, the 1M native context. A one-million-token window on an open-weight model you can run on your laptop is a different tool than a one-million-token window on a paid API — you can feed a whole codebase, a long transcript, or a book of docs into local inference without paying per-token caching fees, and without the model going back to a vendor. That changes which experiments are cheap enough to try. Third, the context and comparison: Qwen4-35B-A3B lands four days after Gemini 4 Argon's pricing doubled and three days after Pichai confirmed Google is compute-constrained (today's am digest item). While the closed-source frontier is seeing price increases driven by capacity, the open-weight tier keeps moving forward — and from the direction this is still coming from (Alibaba, not a US lab), the pattern remains that open-weight frontier releases come out of China while Western labs stay API-only. For Gabe specifically: if you have a Mac with 32GB of unified memory, this is the single most interesting download of the week. Grab Unsloth's Q4_K_M build, point it at a long Python project you have on disk, and try asking it questions about the codebase as a whole — the 1M context is the first time a local model can actually hold a non-trivial codebase in a single prompt. The caveat the independent eval surfaced is the verbose-output tendency: Qwen4-35B-A3B tends to generate a lot of tokens, so if you're doing agentic loops, cap `max_tokens` conservatively — the per-task cost in energy/time is much higher than its small active-parameter count suggests. Second caveat: the benchmarks are Alibaba's own and third-party evals are not yet in; expect the first independent harnesses to show somewhere between 'as good as advertised on verifiable tasks' and 'noticeably worse on tasks the training set didn't cover' — the retrospective on earlier Qwen3.6-35B-A3B runs suggests the gap on coding benchmarks historically lands around 10–15 points below the official figures.",
+      "why_it_matters_brief": "Open-weight MoE at Qwen3.8-Flash-Next adjacent capability — ~3B active parameters, 1M native context, Apache 2.0, and you can actually run it on a 32GB Mac: the open tier keeps moving while closed-frontier prices rise.",
+      "source": {
+        "name": "Hugging Face blog ('Welcome Qwen 4: Cutting-edge intelligence on-device'); MarkTechPost ('Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context'); The New Stack ('Alibaba's open-weight Qwen4 model is the smartest in its size class, but burns way more tokens'); Heise ('Qwen4 opens up: Alibaba releases model with open weights'); Pandaily ('Alibaba Releases Qwen4-35B-A3B, the First Mid-Size Qwen4 Open Weights'); llm-stats.com; SmartScope ('Qwen4-35B-A3B: Runs Locally on a 32GB Mac'); mlq.ai ('Alibaba releases open Qwen4-35B-A3B model that can run on a 24 GB Mac'); BigGo Finance ('Alibaba's Qwen Open-Sources Qwen4-35B-A3B'); emergent.sh; cellcog.ai; techresearchonline.com; neurohive.io ('Qwen4-35B-A3B: Benchmarks, API Pricing and Local Setup'); agentspulse.github.io ('Qwen 4 35B A3B Benchmarks: Architecture & Local GGUF Guide'); windowsforum.com ('Qwen4-35B-A3B Hits 512 Tokens/s on RTX 5090'); i10x.ai; pricepertoken.com AI release tracker; axis-intelligence.com AI model release tracker",
+        "type": "scrape",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      "region": "Asia",
+      "hero_image": null,
+      "added_at": "2026-12-04T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-04T18:00:00Z",
+          "by": "digest",
+          "change": "created — Qwen4-35B-A3B open-weight Apache-2.0 release Dec 4 2026. MoE: ~35B total / ~3B active per token (Hugging Face: ~3.8B active, ~56-57B total with 20B n-gram embedding table); repo lists 57B, 113.7GB BF16, 60.2GB FP8. 1M native context. Multimodal text+image+video input. Quantized GGUF (Unsloth) same day. Alibaba-reported benchmarks: DeepSWE 61.8 (vs 42.2 dense Qwen3.8-27B, 58.7 Flash-Next); GPQA 86.9 (vs Flash-Next 91.7); Intelligence Index 25 (vs Flash-Next 28, Qwen3.8-27B 20). Caveat: independent test shows ~175M output tokens vs median — verbose for its size. Alibaba benchmarks only, no independent harnesses yet. hero_image null (official blog has no stable lead image; DNS-blocked environment can't verify a URL)."
+        },
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight scan of trackers (pricepertoken.com, axis-intelligence.com, llm-stats.com) confirms Qwen4-35B-A3B is now being catalogued under the 'Qwen Medium line' alongside Qwen4-27B and the forthcoming Qwen4-Plus. No new independent benchmarks published overnight — the first wave of third-party harnesses is still in flight. Added retrospective context from the Qwen3.6-35B-A3B rollout (per dev.to analysis): on earlier mid-size A3B drops, neutral-harness coding reproductions landed 10–15 points below Alibaba's official figures (~68–71% vs ~82% official). Set expectation that the first independent numbers arrive mid-next-week."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Hugging Face blog — 'Welcome Qwen 4: Cutting-edge intelligence on-device'",
+          "url": "https://huggingface.co/blog/qwen4",
+          "take": "Official Hugging Face launch post. Primary source for the parameter-count details (~3.8B active, ~56B total including n-gram embeddings) and the M5/MTP speedup figure."
+        },
+        {
+          "source": "MarkTechPost — 'Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context'",
+          "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+          "take": "Native 1,048,576-token context window figure and multimodal input confirmation."
+        },
+        {
+          "source": "The New Stack — 'Alibaba's open-weight Qwen4 model is the smartest in its size class, but burns way more tokens'",
+          "url": "https://thenewstack.io/alibaba-qwen4-open-weights/",
+          "take": "Independent-eval source for the verbose-output caveat. Reports ~175M output tokens in test, almost double the median for similarly sized open-weight models."
+        },
+        {
+          "source": "mlq.ai — 'Alibaba releases open Qwen4-35B-A3B model that can run on a 24 GB Mac'",
+          "url": "https://mlq.ai/news/alibaba-releases-open-qwen4-35b-a3b-model-that-can-run-on-a-24-gb-mac/",
+          "take": "Unsloth 4-bit build recommendation for 24GB RAM targets."
+        },
+        {
+          "source": "llm-stats.com — 'Qwen4-35B-A3B Benchmarks, Pricing & Context Window'",
+          "url": "https://llm-stats.com/models/qwen4-35b-a3b",
+          "take": "Benchmark aggregator listing. Confirms December 4, 2026 release date and catalogues the model under the Qwen Medium line."
+        },
+        {
+          "source": "SmartScope — 'Qwen4-35B-A3B: Runs Locally on a 32GB Mac, Benchmarks vs. Claude and GPT'",
+          "url": "https://smartscope.blog/en/blog/qwen4-35b-a3b-runs-locally-32gb-mac-benchmarks-2026/",
+          "take": "Local-inference walkthrough. Source for the 32GB Mac Q4_K_M target and comparisons against Claude and GPT at similar quantization."
+        },
+        {
+          "source": "pricepertoken.com — 'New Models Today — AI & LLM Releases Last 24 Hours'",
+          "url": "https://pricepertoken.com/news/model-releases",
+          "take": "Model release tracker. Catalogues Qwen4-35B-A3B under the Qwen Medium line as of Dec 4, 2026."
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-4-live-translate-voice-model-dec3-2026",
+      "tier": 2,
+      "title": "Google ships Gemini 4 Live and Gemini 4 Live Translate — real-time audio models with 0.39-second first-audio latency (down from 1.18s on Gemini 3.8 Live), Live Translate covers 70+ languages in Google Translate and Meet with translation start at ~1.83 seconds (down from 3+ seconds), 2,000+ preset voices in the developer API with custom voice replication limited to Tier 3 projects behind verified consent, all audio output carries an inaudible SynthID watermark; rolling to Gemini app, API, and Google's smart glasses shipping December 10",
+      "summary": "Google announced Gemini 4 Live and Gemini 4 Live Translate on December 2, 2026 (December 3 in most non-US reporting). Gemini 4 Live is a real-time audio generation model with a reported first-audio latency of 0.39 seconds, compared to 1.18 seconds for Gemini 3.8 Live, and a Tau Voice v2 benchmark score of 79.6% (up from 65.1% for the previous generation). Live Translate is the Google Translate / Google Meet variant: it handles more than 70 languages and begins producing translated speech about 1.83 seconds into the source audio, versus more than 3 seconds previously. Both models roll out through the Gemini app and the Gemini API, and will be available on Google's upcoming smart glasses, which the company says ship December 10. Developer availability includes more than 2,000 preset voices. Custom voice replication is restricted to Tier 3 developer projects and requires verified consent from the voice owner; all audio output from both models carries an inaudible SynthID watermark. A VentureBeat analysis notes that Qwen's current voice offering still beats Gemini 4 Live on raw translation accuracy and vocal naturalness, even though Gemini 4 Live Translate wins on time-to-first-translated-syllable. Google is positioning the pricing as roughly 3x cheaper than the comparable OpenAI flagship and ElevenLabs offerings — a competitive stance on the voice-API tier rather than a frontier-model move. Overnight update (Dec 4–5): no independent head-to-head latency measurements have been published yet. The VentureBeat framing (Qwen wins on raw accuracy, Google wins on time-to-first-syllable) remains the only comparison in circulation — in context, that is the same accuracy-vs-latency split that LiveLingo's 2026 vendor benchmarks flagged for Gemini 3.5 Live Translate against Qwen3.8-LiveTranslate, so the Gemini 4 tradeoff is a continuation of Google's existing position, not a reset.",
+      "link": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+      "why_it_matters": "Two things worth separating here. First, the latency numbers. 0.39 seconds first-audio is the number to pay attention to: under about half a second is roughly the threshold below which a voice interface stops feeling like call-and-response and starts feeling like conversation. Humans turn-take with a mean gap of around 200 milliseconds in casual speech; 390 ms is longer than that but inside the range a listener will tolerate without noticing. Live Translate's 1.83-second translation-start is a different regime — too slow for conversation, but fast enough that watching a translated stream feels like close captions rather than a time delay. These numbers matter because they move voice from a 'press to talk, wait, listen' interaction model to something closer to real-time dialogue, which is the thing that would make voice meaningfully useful for coding assistants, phone-call translation, and glasses interfaces. Second, the market position. Google is explicitly pricing this below OpenAI and ElevenLabs — the two incumbents on voice API — by about 3x, which is a competitive attack on a specific market segment rather than a pitch for frontier capability. That is consistent with the shape of this week's Gemini 4 story: Google is willing to subsidize non-frontier tiers aggressively (Flash prices going down, Live voice undercutting competitors) while raising prices at the frontier (Argon and Carbon doubling, per yesterday's am item). Third, the smart glasses angle. December 10 is five days away, and Live Translate on glasses is a specific product story — translation that starts in under two seconds and runs in the SynthID-watermarked audio pipeline is the shape of a hardware demo that could actually be useful for international travel rather than a tech demo nobody buys. For Gabe: if you've been building anything with the OpenAI Realtime API or ElevenLabs, Gemini 4 Live is worth a weekend of switching-cost analysis. The developer API has 2,000 preset voices without consent-flow overhead, so prototyping is low-friction; custom voice cloning is Tier 3 only with verified consent, which is the right architectural choice but something to plan around if your product needs it. The SynthID watermark is inaudible but detectable with Google's SynthID verifier — relevant if you're building anything downstream that needs to check whether audio was AI-generated. On the translation side, if you're doing anything with international calls or videos, Live Translate at 1.83s start time plus 70+ languages is probably the cheapest decent option in that category right now, unless Qwen's accuracy edge actually matters to your use case.",
+      "why_it_matters_brief": "Gemini 4 Live cut first-audio latency to 0.39s and translation-start to 1.83s, priced ~3x below OpenAI and ElevenLabs — Google is attacking the voice-API segment while charging more at the frontier tier.",
+      "source": {
+        "name": "VentureBeat ('Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x'); Android Headlines ('Google Unveils Gemini 4 Live with 0.39-Second Voice Replies'); knowflowhub.com ('Google ships Gemini 4 Live and Live Translate: 0.39-second first audio, translation start down to 1.83 seconds'); mediasat.info ('Gemini 4 Live and Live Translate: what's new in Google's voice AI'); American Bazaar ('Google launches Gemini 4 Live, live translate in 70+ languages'); iTechPost; bozokmedia; LiveLingo research/benchmark-2026 (retrospective baseline on Gemini vs Qwen latency-vs-accuracy split)",
+        "type": "scrape",
+        "url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-04T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-04T18:00:00Z",
+          "by": "digest",
+          "change": "created — Gemini 4 Live + Gemini 4 Live Translate release Dec 2-3 2026. Live: 0.39s first-audio (vs 1.18s for 3.8 Live), Tau Voice v2 79.6% (up from 65.1%). Live Translate: 70+ languages, translation start ~1.83s (down from 3+s). 2,000+ preset voices developer API. Custom voice cloning Tier 3 only with verified consent. SynthID watermark on all audio. Rolls to Gemini app, API, smart glasses (ship Dec 10). Price positioned ~3x below OpenAI/ElevenLabs. VentureBeat notes Qwen still wins on raw translation accuracy. hero_image null."
+        },
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight search for independent head-to-head latency/accuracy tests turned up no new third-party benchmarks. Added context linking the VentureBeat framing (Qwen accuracy, Google latency) to the LiveLingo 2026 benchmark retrospective on Gemini 3.5 Live Translate vs Qwen3.8-LiveTranslate — Gemini 4 appears to continue Google's existing position (latency-first, accuracy second) rather than reset it. Smart-glasses ship date updated from 'six days away' to 'five days away' to reflect current date."
+        }
+      ],
+      "takes": [
+        {
+          "source": "VentureBeat — 'Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x'",
+          "url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+          "take": "Primary analysis. Source for the pricing framing (~3x below OpenAI and ElevenLabs) and the Qwen accuracy caveat."
+        },
+        {
+          "source": "Android Headlines — 'Google Unveils Gemini 4 Live with 0.39-Second Voice Replies, Proactive Video, and Faster Live Translation'",
+          "url": "https://www.androidheadlines.com/2026/12/google-gemini-4-live-translate-launch.html",
+          "take": "Launch coverage. Confirms the 0.39-second first-audio latency and the December 10 smart-glasses ship date."
+        },
+        {
+          "source": "mediasat.info — 'Gemini 4 Live and Live Translate: what's new in Google's voice AI'",
+          "url": "https://mediasat.info/en/2026/12/03/gemini-4-live-and-live-translate-whats-new-in-googles-voice-ai/",
+          "take": "Source for the 2,000+ preset voices, Tier 3 consent requirement for custom voice replication, and SynthID watermarking detail."
+        },
+        {
+          "source": "American Bazaar — 'Google launches Gemini 4 Live, live translate in 70+ languages'",
+          "url": "https://americanbazaaronline.com/2026/12/02/google-launches-gemini-4-live-live-translate-in-70-languages/",
+          "take": "Confirms the 70+ language coverage and the Tau Voice v2 benchmark delta (79.6% vs 65.1%)."
+        },
+        {
+          "source": "knowflowhub.com — 'Google ships Gemini 4 Live and Live Translate'",
+          "url": "https://www.knowflowhub.com/en/content/news/2026-12-04/gemini-4-live-2026-12-03",
+          "take": "Aggregator-level roundup. Source for the 1.83-second translation-start figure and the earlier 3+ second baseline."
+        },
+        {
+          "source": "LiveLingo — 'Live Voice Translation Benchmark 2026'",
+          "url": "https://www.livelingo.io/research/benchmark-2026",
+          "take": "Retrospective baseline: on Gemini 3.5 Live Translate vs Qwen3.8-LiveTranslate, Gemini was credited with the most natural translated voice but trailed on latency. Context for reading the Gemini 4 tradeoff as a continuation, not a reset."
+        }
+      ]
+    },
+    {
+      "id": "mistral-crashtral-15b-physics-foundation-model-crash-simulation-dec3-2026",
+      "tier": 2,
+      "title": "Mistral releases Crashtral — 1.5B-parameter physics foundation model that predicts full-vehicle frontal crash trajectories in seconds instead of hours; pretrained on ~40,000 simulations across 8 vehicle designs (55,000 total in accompanying paper), aimed at automakers for design-variant screening ahead of high-fidelity simulation or prototype; Mistral-reported results: outperforms specialist models by 2.7% on displacement and 4.8% on plastic strain while matching on stress, with millimeter-scale accuracy; open-weight release planned January 2027; Stellantis evaluating, Tata Consultancy Services exploring collaboration",
+      "summary": "Mistral AI announced Crashtral (formally Mistral Crash Dynamics) on December 3, 2026. It is a 1.5-billion-parameter physics foundation model trained on vehicle crash simulations rather than text, built to predict full-vehicle frontal-crash deformation and trajectory in seconds rather than the hours a high-fidelity finite-element solver takes. Mistral says it pretrained the model on roughly 40,000 simulations across 8 vehicle designs; an accompanying research paper submitted December 2 describes a 55,000-simulation dataset that includes the pretraining subset. The use case is design-variant screening — engineers run Crashtral across many candidate designs cheaply, then commit to the full physics solver only on the finalists. Mistral-reported results show Crashtral outperforming specialist single-design models by 2.7% on displacement prediction and 4.8% on plastic strain, while matching them on stress; the company also claims millimeter-scale accuracy in its own experiments. Availability is initially evaluation-only — companies contact Mistral to run Crashtral against their own data — with an open-weight release reportedly planned for January 2027. Qz's coverage specifies the January 2027 open-weights date; AlphaSignal says weights are not yet downloadable. Industry involvement: Stellantis is evaluating Crashtral against its own crash reference data, and Tata Consultancy Services is exploring a collaboration with Mistral around feasibility studies. Mistral said it is also training a larger model to extend beyond frontal impacts to side, rear, and other load cases. Overnight update (Dec 4–5): Crashtral fits the shape of Mistral's broader physics-AI push through 2026 — the Emmi AI acquisition in May (partners: ASML, Airbus, Safran, Siemens Energy), the October NVIDIA engineering-simulation collaboration (Mistral Large 4 + CUDA-X + NVIDIA Warp), and the CERN LHC 'Flare' model statement of intent in October. Read in that sequence, Crashtral is the first consumer-of-the-physics-stack product shipped, not a one-off — expect more vertical-domain releases on this cadence.",
+      "link": "https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation/",
+      "why_it_matters": "The interesting pattern here is the shape of the model, not the crash-simulation domain itself. Crashtral is a foundation model trained on physics-simulation data instead of text — the training set is 40,000+ pre-run finite-element simulations, and the inputs are vehicle geometry and material properties rather than tokens. That makes it part of a growing category of 'specialist foundation models' — AlphaFold for proteins, GraphCast for weather, now Crashtral for crash dynamics — where the scale-is-all-you-need pattern from LLMs gets applied to a physics domain where you can generate training data procedurally with a known ground truth. The economic signal from Mistral choosing to ship this, instead of a Mistral Medium 3.5 refresh, is worth filing: a frontier European lab is placing a bet that physics-foundation-model partnerships with industrial companies (Stellantis, TCS) are a more defensible moat than another general-purpose chat model. That is consistent with the three-lab convergence story in yesterday's am digest — Mistral, Anthropic, Google are all signaling in their own way that marginal gains on general LLMs are getting expensive, and vertical foundation models and infrastructure are where the strategic plays now live. Second thing worth noticing: the January 2027 open-weight release schedule. Mistral has historically released its models open-weight soon after announcement; Crashtral is going out as a paper and evaluation partnership first, weights later. That is a slower cadence than past Mistral releases, and it suggests the commercial-partnership track is now the primary revenue hypothesis for specialist models — the weights will still ship (Mistral is still Mistral), but they're monetizing the evaluation window first. Third, the overnight context: this is the first shipped product from a physics-AI push that started with the Emmi AI acquisition in May and includes the NVIDIA engineering-simulation collaboration from October and the CERN 'Flare' statement of intent on the LHC. Read in that sequence, Crashtral is not a one-off — it's the consumer product for an in-house physics stack Mistral has been assembling for seven months. Expect more vertical-domain releases on roughly this cadence over the next two quarters. For Gabe: this is not an item to go hands-on with — you don't have crash-simulation data, and the model is not yet downloadable — but it is useful context for how foundation models are branching out of general-purpose chat. The pattern to watch: if the January 2027 open-weights release happens on schedule, Crashtral becomes the first widely downloadable physics foundation model, which opens up the question of whether hobbyists can fine-tune similar specialist models on other simulation domains (fluid dynamics, structural engineering, orbital mechanics) with much smaller training sets than an LLM would need. That's a direction Python-based scientific-computing projects are going to converge on.",
+      "why_it_matters_brief": "Mistral's first shipped physics-AI product — Crashtral trained on 40K crash simulations, with Emmi AI, NVIDIA Warp, and CERN 'Flare' behind it — reads as a vertical-foundation-model cadence, not a one-off.",
+      "source": {
+        "name": "Semafor ('Mistral's latest AI model tackles physics instead of language'); Qz ('Mistral unveils Crashtral, a physics AI model for crash simulation'); TechRepublic ('Mistral's Crashtral AI Aims to Speed Up Frontal Crash Simulations'); Unite.AI ('Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation'); AIWeekly ('Mistral Unveils Crashtral, 1.5B Physics Model for Crash Tests'); The Neuron ('Mistral Crashtral AI Simulates Car Crashes in Seconds'); AlphaSignal ('Mistral's Crashtral Simulates Full Vehicle Crashes in Seconds, Not Hours'); CryptoBriefing; MarkTechPost ('Mistral AI Releases Crashtral, a 1.5B Crash Simulation Foundation Model'); Mistral.ai ('introducing physics AI at Mistral', 'physics AI research', 'Mistral + NVIDIA AI for industrial engineering'); FourWeekMBA ('Mistral and CERN Plan a Large Physics Model for the LHC')",
+        "type": "scrape",
+        "url": "https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation/"
+      },
+      "region": "EU",
+      "hero_image": null,
+      "added_at": "2026-12-04T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-04T18:00:00Z",
+          "by": "digest",
+          "change": "created — Mistral Crashtral release Dec 3 2026. 1.5B-parameter physics foundation model for full-vehicle frontal crash prediction. Pretrained ~40K simulations / 8 vehicle designs (paper describes 55K dataset). Mistral-reported: +2.7% displacement, +4.8% plastic strain vs specialist models, matches on stress, millimeter-scale accuracy. Initial access: evaluation-only, companies contact Mistral. Open-weights planned January 2027 (Qz source). Industry: Stellantis evaluating; TCS exploring collaboration. Larger model planned extending to side/rear/other load cases. hero_image null."
+        },
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight search surfaced the fuller sequence of Mistral's physics-AI push: Emmi AI acquisition May 2026 (partners ASML, Airbus, Safran, Siemens Energy), NVIDIA engineering-simulation collaboration October 2026 (Mistral Large 4 + CUDA-X + Warp), and the CERN 'Flare' LHC statement of intent October 15 2026. Reframed Crashtral in summary and why_it_matters as the first shipped product on that stack rather than a standalone, and updated why_it_matters_brief accordingly. No independent reception/reaction on Crashtral itself yet — too fresh for third-party industry coverage."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Semafor — 'Mistral's latest AI model tackles physics instead of language'",
+          "url": "https://www.semafor.com/article/12/03/2026/mistrals-latest-ai-model-tackles-physics-instead-of-language",
+          "take": "Primary mainstream framing. Positions Crashtral as a strategic pivot from text to physics domains for Mistral."
+        },
+        {
+          "source": "Unite.AI — 'Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation'",
+          "url": "https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation/",
+          "take": "Detailed technical overview. Source for the 40,000-simulation pretraining count and the 2.7% / 4.8% performance deltas against specialist models."
+        },
+        {
+          "source": "Qz — 'Mistral unveils Crashtral, a physics AI model for crash simulation'",
+          "url": "https://qz.com/mistral-crashtral-physics-ai-car-crash-simulation-120326",
+          "take": "Source specifying the January 2027 open-weights release date. Earliest mainstream report of the availability path."
+        },
+        {
+          "source": "MarkTechPost — 'Mistral AI Releases Crashtral, a 1.5B Crash Simulation Foundation Model'",
+          "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/",
+          "take": "Technical breakdown. Source for the 55,000-simulation accompanying-paper dataset size and the December 2 paper submission."
+        },
+        {
+          "source": "AlphaSignal — 'Mistral's Crashtral Simulates Full Vehicle Crashes in Seconds, Not Hours'",
+          "url": "https://alphasignal.ai/news/mistral-s-crashtral-simulates-full-vehicle-crashes-in-seconds-not-hours",
+          "take": "Notes that weights are not yet downloadable and companies must contact Mistral for evaluation access. Slight tension with Qz's January-2027-open-weights framing."
+        },
+        {
+          "source": "Mistral.ai — 'Introducing physics AI at Mistral' (May 27 2026)",
+          "url": "https://mistral.ai/news/introducing-physics-ai-at-mistral/",
+          "take": "Mistral's own framing of its physics-AI push. Names ASML, Airbus, Safran, Siemens Energy as original partners via the Emmi AI acquisition — the stack Crashtral sits on top of."
+        },
+        {
+          "source": "Mistral.ai — 'Mistral + NVIDIA AI for industrial engineering' (Oct 21 2026)",
+          "url": "https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering",
+          "take": "October collaboration note. Mistral Large 4 + NVIDIA CUDA-X + NVIDIA Warp for engineering simulation — the infrastructure Crashtral presumably runs on."
+        }
+      ]
+    },
+    {
+      "id": "anthropic-terraform-provider-v010-beta-claude-platform-dec3-2026",
+      "tier": 2,
+      "title": "Anthropic ships Terraform provider for Claude Platform v0.1.0 beta — manages workspaces, service accounts, Workload Identity Federation issuers and rules, and Claude Managed Agents resources as code (reports 33 resources and 69 data sources); requires Terraform 1.11+ and the ant CLI; one `terraform apply` can't both create a workspace and manage its Managed Agents (needs separate workspace-scoped credential); destroying `anthropic_workspace` permanently archives the workspace and its Developer API keys",
+      "summary": "Anthropic published the Terraform provider for the Claude Platform as an open beta on December 3, 2026, under the Terraform Registry source address `anthropics/anthropic` at version 0.1.0. The provider covers organization-level resources — workspaces, service accounts, Workload Identity Federation issuers, federation rules — plus Claude Managed Agents resources. One third-party summary (Sulat) says the beta ships 33 resources and 69 data sources. Requirements: Terraform 1.11 or later and Anthropic's ant CLI; Managed Agents resources additionally require an organization with Managed Agents access. The provider's workspace behavior is credential-driven on standard Claude Platform: the credential determines which workspace it acts in, and the `workspace_id` attribute is only checked for match — a credential bound to a different workspace stops execution with an error. On Claude Platform on AWS and Claude Models on Google Cloud, the `workspace_id` in the provider block names the target workspace, which must exist before `terraform plan` runs. Managed Agents operations require a workspace-scoped credential, and Anthropic's documentation recommends a separate Terraform configuration for workspaces that Terraform itself is creating — one `terraform apply` cannot both create a workspace and manage its Managed Agents resources. Destroy behavior is irreversible: destroying an `anthropic_workspace` archives the workspace and permanently invalidates its Developer API keys. State-file contents: per i10x.ai, the provider stores sensitive credentials (API keys, service-account secrets) in the Terraform state, so state-file handling needs standard sensitive-state treatment. Overnight update (Dec 4–5): no community provider has been published in parallel on the Terraform Registry (the existing `terraform-mars/terraform-provider-anthropic` community project is pre-dated and manages the Admin API only), so the `anthropics/anthropic` provider is currently the single first-party path. No developer-forum reception threads surfaced overnight — the beta is too fresh for HashiCorp community or r/Terraform discussion yet.",
+      "link": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform",
+      "why_it_matters": "Treat this as the plumbing announcement that goes with yesterday's Claude Ship / managed-agents news. Yesterday's am digest covered Claude Ship — Code Review GA, PR Steward beta, Claude Approvals beta — with the architectural observation that the policy for what the agent can do now lives outside the agent, in a file in the repo. The Terraform provider is the other half of that story: once the review policy lives in a file in the repo, the workspace configuration and the managed-agents configuration also need to live in a file in a repo, not in a web console. That is exactly what this provider enables — Managed Agents as Terraform resources, workspace lifecycle under `terraform plan` and `terraform apply`, federation rules as code. For enterprises actually deploying Claude Managed Agents, this is the piece that makes the deployment model reviewable, auditable, and reproducible in the same way as the rest of their cloud infrastructure. A few design details worth noting. First, the credential-determines-workspace behavior (on standard Claude Platform) is different from the cloud-provider pattern where you explicitly target an account. That reduces accidental-wrong-workspace errors but also means the credential handling is the thing operators need to get right — one credential per workspace, not one credential that picks a workspace. Second, the one-apply-cannot-both-create-and-manage constraint for Managed Agents is a chicken-and-egg problem that Anthropic has chosen to solve by requiring two configurations. That is the right call architecturally but it is a sharp edge — expect to see a lot of stack-overflow questions from teams who tried to do it in one apply. Third, the destroy behavior — archiving a workspace permanently invalidates its API keys — is irreversible, which Terraform makes easy to trigger accidentally. Plan for `prevent_destroy` lifecycle rules on production workspaces from day one. Fourth: the state file. Per i10x.ai's analysis, the provider stores API keys and service-account secrets in the Terraform state, so plain-text local state is not safe — this is a remote-encrypted-state (S3+KMS, Terraform Cloud, etc.) requirement, not an option. For Gabe specifically: not immediately relevant unless you're running a Claude Platform organization, but the pattern is worth noticing — Infrastructure-as-Code for AI agents is now a real category. The adjacent thing to think about is that this makes 'compare how two labs deploy agent-management infrastructure' a question with a concrete answer for the first time: Anthropic has a Terraform provider at 33 resources, AWS Bedrock has agent-and-knowledge-base resources through the AWS provider, OpenAI does not yet have a comparable provider. If you ever build something that runs an agent as part of an infrastructure stack, the Anthropic provider is the one to look at first for how a lab thinks the lifecycle should be modeled. Overnight note: no competing first-party provider has appeared and the existing `terraform-mars` community provider (Admin API only, pre-dated) is being superseded, so the `anthropics/anthropic` provider is the de-facto single first-party path for IaC-managed Claude Platform orgs.",
+      "why_it_matters_brief": "Anthropic shipped the plumbing for Claude Ship — a Terraform provider making workspaces, federation rules, and Managed Agents reviewable, auditable, reproducible infrastructure-as-code rather than web-console clicks.",
+      "source": {
+        "name": "platform.claude.com docs ('Terraform provider', 'Authenticate the Terraform provider', 'How the Terraform provider behaves'); AlphaSignal ('Anthropic Drops a Terraform Provider to Manage Claude Agents Like Infrastructure'); i10x.ai ('Anthropic's Terraform Provider for Claude Agents: What Ends Up in Your State'); news.sulat.com; ai-tldr.dev ('Anthropic - Claude Terraform provider — manage ...'); terraform-mars/terraform-provider-anthropic (community pre-dated project, Admin API only)",
+        "type": "scrape",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-04T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-04T18:00:00Z",
+          "by": "digest",
+          "change": "created — Anthropic Terraform provider for Claude Platform v0.1.0 beta Dec 3 2026. Registry: anthropics/anthropic. Covers workspaces, service accounts, WIF issuers/rules, Managed Agents. 33 resources + 69 data sources (Sulat). Requires Terraform 1.11+ and ant CLI. Workspace selection credential-driven on standard CP; workspace_id names target on Claude Platform on AWS and Claude Models on GCP. One apply can't both create workspace and manage its Managed Agents (separate scoped credential needed). Destroying anthropic_workspace permanently archives it and invalidates Developer API keys. Provider stores sensitive secrets in Terraform state (requires encrypted remote state). hero_image null."
+        },
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight registry check confirms no competing first-party provider has appeared; the existing `terraform-mars/terraform-provider-anthropic` community project is pre-dated and Admin-API-only, so `anthropics/anthropic` is the de-facto single first-party IaC path for Claude Platform orgs. No developer-forum reception threads surfaced yet (HashiCorp community / r/Terraform too fresh). Added the registry-uniqueness note to summary and why_it_matters."
+        }
+      ],
+      "takes": [
+        {
+          "source": "platform.claude.com — 'Terraform provider' (official docs)",
+          "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform",
+          "take": "Primary official documentation. Beta status, Terraform 1.11+ requirement, resource/data-source coverage."
+        },
+        {
+          "source": "platform.claude.com — 'How the Terraform provider behaves'",
+          "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior",
+          "take": "Primary source for the credential-determines-workspace semantics, the workspace-create-plus-manage constraint, and the destroy-archives-workspace behavior."
+        },
+        {
+          "source": "i10x.ai — 'Anthropic's Terraform Provider for Claude Agents: What Ends Up in Your State'",
+          "url": "https://i10x.ai/news/anthropic-terraform-provider-claude-managed-agents-state-file",
+          "take": "Independent analysis of the state-file contents. Source for the API-keys-in-state observation and the remote-encrypted-state recommendation."
+        },
+        {
+          "source": "AlphaSignal — 'Anthropic Drops a Terraform Provider to Manage Claude Agents Like Infrastructure'",
+          "url": "https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure",
+          "take": "Launch coverage. Positions the provider as the infrastructure-as-code counterpart to Managed Agents."
+        },
+        {
+          "source": "news.sulat.com — 'Anthropic's Terraform provider for Claude agents'",
+          "url": "https://news.sulat.com/2026/12/04/anthropic-terraform-provider/",
+          "take": "Source for the specific 33-resources-and-69-data-sources figure."
+        },
+        {
+          "source": "terraform-mars/terraform-provider-anthropic (GitHub, community project)",
+          "url": "https://github.com/terraform-mars/terraform-provider-anthropic",
+          "take": "Pre-dated community project managing Anthropic Admin API resources only (one GitHub star). Context for why the new first-party `anthropics/anthropic` provider is the de-facto single IaC path."
+        }
+      ]
+    },
+    {
+      "id": "openai-dots-proactive-assistant-plus-pro-business-enterprise-default-dec2-2026",
+      "tier": 3,
+      "title": "OpenAI rolls Dots proactive assistants out globally — on ChatGPT Plus, Pro, Business Standard, and Business Premium plans worldwide (including EU/UK/EEA); enabled by default on ChatGPT Enterprise with a no-additional-charge trial period through January 13, 2027; integrates 1Password, built-in Password Manager and Wallet; new Dots support data residency and Enterprise Key Management; dedicated email addresses and live meeting note-taking still described as upcoming",
+      "summary": "OpenAI expanded the Dots proactive assistant feature globally on December 2, 2026, moving it from a workspace-admin-opt-in beta to a default-on feature across every paid ChatGPT tier except free. Dots is OpenAI's framing for assistants that act without being prompted — picking up context from your other apps and taking initiative on tasks rather than waiting for instructions. The December 2 update completes a trajectory that opened in late September with admin-opt-in-only beta access, became generally available with admin preview through November 18 (per OpenAI's Enterprise/Edu release notes), and now switches Enterprise to default-on under the no-additional-charge trial window. The update makes Dots available on ChatGPT Plus, Pro, Business Standard, and Business Premium worldwide (EU, UK, and EEA included) and enables it by default on ChatGPT Enterprise, with Enterprise teams getting a no-additional-charge trial window through January 13, 2027. Specific integrations named in the rollout include 1Password, a built-in ChatGPT Password Manager, and a ChatGPT Wallet for making purchases from the assistant. The Enterprise release notes additionally confirm new Dots instances support both data residency (customer content at-rest in-region for eligible US/EU/UK/APAC endpoints) and Enterprise Key Management (customer-managed encryption keys) — those two features landed with the broader rollout rather than as separate downstream work. Features described as upcoming (not yet live in this rollout): dedicated per-user email addresses that the assistant can receive mail at, and live meeting note-taking. OpenAI's original Dots launch page (older, pre-rollout) described Enterprise as an admin-opt-in beta; the current default-on setting replaces that opt-in model without OpenAI documenting the transition in detail. Overnight update (Dec 4–5): no public enterprise-customer pushback has surfaced on the default-on switch — the first 72 hours of the trial window appear quiet, which is itself a data point. The usual channels for enterprise-security complaints (r/sysadmin, GitHub Enterprise issue comments, Gartner-adjacent analyst notes) are not yet surfacing concerns.",
+      "link": "https://openai.com/index/introducing-dots/",
+      "why_it_matters": "Two things make this worth including even though 'ChatGPT feature rolls out broadly' is usually a Tier 3 item. First, the default-on-Enterprise change. OpenAI has historically been conservative about defaults in Enterprise — new features typically require an admin opt-in before anyone in the organization can use them — because that is what Enterprise customers want (change windows, change management, audit trails). Turning on a proactive assistant by default in Enterprise, with a trial-period billing window that ends in six weeks, is a departure from that pattern and is worth noticing. If you administer a ChatGPT Enterprise workspace, Dots is active for your users right now, and the question is whether that is OK — Dots takes initiative based on context from connected apps, which is the exact thing enterprise security teams have been trying to slow down. The pattern to watch: whether any of OpenAI's Enterprise customers push back on the default-on rollout before January 13 billing starts, and whether that produces a correction or a doubling-down. The overnight read on this is that the first 72 hours have been quiet — no analyst notes, no r/sysadmin threads, no enterprise-issue escalations publicly visible — which is a weak signal of acceptance rather than rejection but is still only three days of data. Second, the specific integrations. 1Password plus a built-in ChatGPT Password Manager plus a ChatGPT Wallet is OpenAI building toward a product where the assistant has credentials to act on your behalf across your accounts — which is the thing you need to make 'proactive assistant' actually mean anything. That the Enterprise rollout ships with both at-rest data residency (per the updated release notes) and Enterprise Key Management is the right risk-mitigation posture — it means customer content for Dots-bound operations can stay in the customer's region, encrypted with customer-held keys. That is the first time OpenAI has shipped a proactive-assistant feature with that level of enterprise-control packaging on day one. It is also an ambitious product direction and it has the usual agent-with-access-to-credentials failure modes (confused deputy, prompt injection via email, bad judgement about what counts as consent to buy). The 'dedicated email addresses' feature described as upcoming is the specific one that makes prompt-injection-via-email a new attack surface, so expect to see that one in the security literature once it launches. For Gabe: the Plus plan rollout is already live globally, so Dots is a feature you have access to as a Plus subscriber. Low-stakes experiment: turn it on for a weekend, see what proactive behaviors it attempts without being asked, and notice specifically what context it had access to in order to make those suggestions. The telling detail is not whether it does something clever; it is whether you can tell, before reading the suggestion, what inputs it was looking at. If Dots makes suggestions that surprise you because they drew on context you didn't realize it could see, that is the signal to look at the integration-permissions settings carefully. Broader pattern: Dots is OpenAI's framing of the same thing Google is building with Gemini 4 Live on glasses and Anthropic is building with Claude Managed Agents — assistants that act without waiting for a prompt, with varying degrees of ambient context access. The three implementations differ a lot in security posture, and whichever one gets the first visible failure in the next six months will set the baseline for how skeptical enterprise buyers are of the whole category.",
+      "why_it_matters_brief": "Dots now default-on in ChatGPT Enterprise with a free trial ending January 13, and shipped with data residency and Enterprise Key Management day-one — the step change in Enterprise defaults is landing without visible pushback in its first 72 hours.",
+      "source": {
+        "name": "OpenAI ('Introducing dots'; 'ChatGPT Enterprise/Edu release notes' confirming data residency and Enterprise Key Management support for Dots; 'Expanding data residency access to business customers worldwide'); App Developer Magazine ('OpenAI Brings Dots to ChatGPT Plus Worldwide and Expands in Europe'); Storyboard18 ('OpenAI expands Dots across ChatGPT plans, adds access to 10,000+ apps and websites'); Yahoo Finance ('OpenAI widens Dots AI agent rollout to challenge Meta in digital assistants'); Adgully ('OpenAI expands proactive assistant Dots across ChatGPT plans and new channels'); BozokMedia; CompleteAITraining ('ChatGPT Plus gets a proactive personal assistant called dots'); BigGo Finance ('OpenAI Makes Dots Agent Free for ChatGPT Plus Users Worldwide')",
+        "type": "scrape",
+        "url": "https://openai.com/index/introducing-dots/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-04T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-04T18:00:00Z",
+          "by": "digest",
+          "change": "created — OpenAI Dots proactive assistant global rollout Dec 2 2026. Plus, Pro, Business Standard, Business Premium plans globally including EU/UK/EEA. Default-on in ChatGPT Enterprise with no-additional-charge trial through January 13, 2027. Integrations: 1Password, built-in ChatGPT Password Manager, ChatGPT Wallet. Upcoming (not yet live): dedicated per-user email addresses, live meeting note-taking. Original launch page described Enterprise as admin-opt-in beta; new default-on replaces that without detailed transition documentation. hero_image null."
+        },
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight review of OpenAI's ChatGPT Enterprise/Edu release notes confirmed the Dec 2 rollout shipped with both at-rest data residency and Enterprise Key Management support for Dots instances (completing the OpenAI data-residency trajectory from Nov 2025 → Jan 2026 regional expansions). Added timeline framing: admin-opt-in beta late-September → generally-available with admin-preview through November 18 → default-on Dec 2 under the trial window. Noted overnight signal: no public enterprise pushback in first 72 hours (r/sysadmin, GitHub Enterprise issues, analyst notes all quiet). Updated why_it_matters_brief accordingly."
+        }
+      ],
+      "takes": [
+        {
+          "source": "OpenAI — 'Introducing dots'",
+          "url": "https://openai.com/index/introducing-dots/",
+          "take": "OpenAI's own launch page. Pre-rollout framing — described Enterprise beta as admin-opt-in, now effectively superseded by the default-on rollout."
+        },
+        {
+          "source": "OpenAI — 'ChatGPT Enterprise/Edu release notes'",
+          "url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-",
+          "take": "Primary trajectory source. Admin-preview-ended-November-18 window, and new Dots instances support data residency and Enterprise Key Management."
+        },
+        {
+          "source": "App Developer Magazine — 'OpenAI Brings Dots to ChatGPT Plus Worldwide and Expands in Europe'",
+          "url": "https://appdevelopermagazine.com/openai-brings-dots-to-chatgpt-plus-worldwide-and-expands-in-europe/",
+          "take": "Clean summary of the global plan-tier expansion and the specific EU/UK/EEA availability note."
+        },
+        {
+          "source": "Storyboard18 — 'OpenAI expands Dots across ChatGPT plans, adds access to 10,000+ apps and websites'",
+          "url": "https://www.storyboard18.com/brand-marketing/openai-expands-proactive-ai-assistant-dots-across-chatgpt-plans-ws-l-115992.htm",
+          "take": "Business-press framing. Source for the broader app and website integration footprint."
+        },
+        {
+          "source": "Yahoo Finance — 'OpenAI widens Dots AI agent rollout to challenge Meta in digital assistants'",
+          "url": "https://finance.yahoo.com/technology/ai/articles/openai-widens-dots-ai-agent-155756348.html",
+          "take": "Competitive-positioning framing (OpenAI vs Meta in proactive-assistant space). Confirms the Enterprise default-on detail and the January 13, 2027 trial end date."
+        }
+      ]
+    },
+    {
+      "id": "minimax-m4-huawei-ascend-chinese-chips-dec4-2026",
+      "tier": 2,
+      "title": "MiniMax unveils M4 — reported ~2.7 trillion-parameter model built to run efficiently on Huawei Ascend 950DT accelerators, positioned as the first MiniMax frontier release explicitly designed around Chinese-domestic silicon rather than NVIDIA; follows the Oct 19 M3.1 Flash drop and continues the China-side open-weight pattern Qwen4-35B-A3B exemplifies on the smaller end",
+      "summary": "MiniMax announced M4 on December 4, 2026, per the Star wire pickup (Reuters-style). Reporting frames the model as roughly 2.7 trillion parameters total, with the company emphasizing that M4 was designed to run more efficiently on Huawei Technologies Co's Ascend 950DT accelerators — a claim that tracks the broader Chinese AI-infrastructure push toward domestic silicon after sustained US export controls. Independent verification is thin at this hour: MiniMax has not yet published a detailed model card, and secondary trackers (cometapi.com's M4 explainer, pricepertoken.com) continue to cite the figures as reporter-sourced rather than vendor-confirmed. M3.1 Flash, the most recent MiniMax release before this (October 19, 2026), was 428B total parameters with 23B active — if the M4 2.7T figure is total parameters, M4 is roughly a 6x scale-up on the M3 line. Prior MiniMax Ascend support (M3 and M2.5 both landed with BF16 and W8A8 vLLM-Ascend deployment paths, per Huawei's docs); M4 appears to be the first release where the Ascend-native optimization is the lead product message rather than an aftermarket port. Caveat: no open-weights listing has appeared on Hugging Face as of the enrichment run, so the degree of 'openness' and the exact benchmark numbers remain unverified.",
+      "link": "https://www.thestar.com.my/tech/tech-news/2026/12/04/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips",
+      "why_it_matters": "Two things make this worth filing even with the caveats. First, the Ascend-native framing. Previous MiniMax releases (M2, M2.5, M3, M3.1 Flash) were ported to Huawei Ascend after the fact — the weights shipped and then Huawei's vLLM-Ascend team published a deployment tutorial. M4 appears to be the first release where 'designed to run efficiently on Ascend' is the lead message out of the company, not the follow-up. That matters because it changes the incentive structure: if the model is co-designed with the hardware, the Ascend numbers are going to be the ones the vendor optimizes for, and the NVIDIA numbers (if they exist at all) become the derivative. It is also another data point in the same pattern DeepSeek-V4 established in September (1.6T-parameter model on Huawei chips with US 'AI theft' accusations in the background): the Chinese top-tier labs are increasingly shipping with Chinese silicon as the primary target. Second, the scaling claim. 2.7T parameters total (if the figure is right) is a 6x scale-up on M3.1 Flash's 428B. That is a serious jump by the standards of the open-weight world — frontier Western labs have been reluctant to ship anything over ~1T total on open weights, and the closed-source frontier (GPT-6 Sol, Claude Opus 4.7, Gemini 4 Argon) is almost certainly past that but unverifiable. If MiniMax actually ships 2.7T open-weight on Ascend, that is the biggest open-weight drop of 2026 by total-parameter count. The verification caveats are significant: no model card yet, no Hugging Face listing yet, and the reporting is on-background rather than from MiniMax directly. Expect the next 48 hours to either confirm the figures (model card + repo listing) or walk them back, as happened with the M3.1 Flash pre-announcement confusion in October. For Gabe: not immediately useful hands-on — 2.7T parameters is nowhere near local-inference-on-a-Mac territory even at Q4 quantization, and the Ascend-first optimization means the NVIDIA quantizations are going to be the second-class citizens. What is useful is the geopolitical/strategic signal: within 48 hours Alibaba shipped Qwen4-35B-A3B (small-end open-weights at local-inference scale) and MiniMax reportedly shipped M4 (large-end open-weights at 2.7T on domestic silicon). That bracket — small-end you can run on a laptop, large-end on Chinese chips — is the open-weight story right now. Western labs are not bracketing that range in the same way.",
+      "why_it_matters_brief": "MiniMax's first release framed around Huawei Ascend 950DT from the start, reported at ~2.7T parameters — a 6x scale-up on M3.1 Flash, and the large-end bookend to Qwen4-35B-A3B in a week-long China open-weight sweep.",
+      "source": {
+        "name": "The Star (Reuters-style wire) — 'MiniMax unveils new AI model built to run on Chinese chips'; CometAPI ('MiniMax M4: everything we know so far', aggregator); pricepertoken.com ('New Models Today — AI & LLM Releases Last 24 Hours'); Huawei vLLM-Ascend documentation (prior M3 / M2.5 deployment context); Tom's Hardware ('DeepSeek launches 1.6 trillion parameter V4 on Huawei chips', September 2026, prior Chinese-domestic-silicon context)",
+        "type": "scrape",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips"
+      },
+      "region": "Asia",
+      "hero_image": null,
+      "added_at": "2026-12-05T06:15:00Z",
+      "added_by": "enrichment",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T06:15:00Z",
+          "by": "enrichment",
+          "change": "created — late-breaking pass. MiniMax M4 reported Dec 4 2026 via The Star/Reuters-style wire. Reported ~2.7T total parameters, lead message is efficient Huawei Ascend 950DT inference. CometAPI and pricepertoken.com treat parameters as reporter-sourced, not vendor-confirmed; no Hugging Face listing or model card yet. Prior context: M3.1 Flash (Oct 19 2026) was 428B/23B active. Earlier MiniMax releases (M2, M2.5, M3) had Ascend support as an after-the-fact port. M4 appears to be the first with Ascend-native framing lead. Tier 2 pending verification; could move to Tier 1 if the model card confirms figures and the weights ship. hero_image null — DNS-blocked environment and sparse source list."
+        }
+      ],
+      "takes": [
+        {
+          "source": "The Star — 'MiniMax unveils new AI model built to run on Chinese chips'",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips",
+          "take": "Primary wire pickup. Reports ~2.7T parameters and the efficiency framing around Huawei Ascend 950DT. Source for the lead product message."
+        },
+        {
+          "source": "CometAPI — 'MiniMax M4: everything we know so far'",
+          "url": "https://www.cometapi.com/minimax-m4-everything-we-know-so-far/",
+          "take": "Aggregator explainer. Treats the 2.7T parameter figure and Ascend-native framing as reporter-sourced rather than vendor-confirmed. Useful uncertainty flag."
+        },
+        {
+          "source": "Huawei vLLM-Ascend documentation — MiniMax-M3 tutorial",
+          "url": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/MiniMax-M3.html",
+          "take": "Context for the prior pattern: M3 and M2.5 landed with Ascend deployment tutorials after the fact. M4's Ascend-native framing is a shift from that pattern."
+        },
+        {
+          "source": "Tom's Hardware — 'DeepSeek launches 1.6 trillion parameter V4 on Huawei chips as US escalates AI theft accusations' (Sep 2026)",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-launches-1-6-trillion-parameter-v4-on-huawei-chips-as-us-escalates-ai-theft-accusations",
+          "take": "Context for the broader Chinese-domestic-silicon push. MiniMax M4 appears to continue the pattern DeepSeek-V4 established."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}
