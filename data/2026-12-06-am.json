@@ -2,21 +2,77 @@
   "snapshot_id": "2026-12-06-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-06",
-  "generated_at": "2026-12-06T07:00:00Z",
-  "generated_at_local": "2026-12-06T02:00:00-05:00",
+  "generated_at": "2026-12-06T12:15:00Z",
+  "generated_at_local": "2026-12-06T07:15:00-05:00",
   "phase_history": [
     {
       "phase": "enrichment",
       "ran_at": "2026-12-06T07:00:00Z",
       "duration_ms": 420000
+    },
+    {
+      "phase": "refresh",
+      "ran_at": "2026-12-06T12:15:00Z",
+      "duration_ms": 900000
     }
   ],
-  "tier_counts": {
-    "1": 1,
-    "2": 3,
-    "3": 2
-  },
+  "tier_counts": { "1": 2, "2": 3, "3": 2 },
   "items": [
+    {
+      "id": "openai-anthropic-ai-cryptography-weaknesses-joint-statement-dec2026",
+      "tier": 1,
+      "title": "OpenAI and Anthropic issue joint statement disclosing AI-discovered cryptographic weaknesses in widely-used internet security — findings from unreleased models, 'not an immediate threat', both labs moving internal infrastructure to post-quantum cryptography by H1 2027; NSA reportedly asked them to suspend cryptography research; additional safeguards added to commercial models",
+      "summary": "OpenAI and Anthropic published a joint statement on December 5–6, 2026, disclosing that their unreleased AI models separately found weaknesses in some of the mathematical underpinnings of widely-used internet cryptography. The companies declined to identify which specific algorithms are affected. Both confirmed the findings are not an immediate public threat and said the discoveries do not affect NIST's post-quantum cryptography standards. As a direct response, both companies accelerated their internal infrastructure transitions to post-quantum cryptography, targeting the first half of 2027 instead of 'several years out.' Both are also adding additional safeguards around commercial and internal models to prevent them from being used to help develop further attacks on widely-used cryptography. One report states the National Security Agency asked OpenAI and Anthropic to suspend their cryptography research; the companies appear to have continued their testing while adding safeguards. The joint statement is notable for its format: OpenAI and Anthropic have coordinated on AI safety policy before, but this is the first time the two companies have issued a joint public disclosure about an offensive capability their models discovered.",
+      "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "why_it_matters": "This is a Tier 1 story because it marks the first time two major AI labs have jointly disclosed that their models found weaknesses in real-world, widely-used cryptography — not in a sandboxed research exercise but while testing unreleased production-class models. That is a qualitatively different kind of announcement from 'AI can help with cryptography research' or 'AI wrote a paper on lattice problems.' The models found something new in the math that secures internet traffic, and both companies agreed the finding was significant enough to warrant an unprecedented joint disclosure rather than separate press releases. Three things to notice. First, the format. OpenAI and Anthropic are direct competitors. A joint public statement disclosing a capability their models have is unusual — it implies a deliberate decision that this finding was too significant to handle unilaterally, or that there was external pressure (possibly from the NSA, per one report) to disclose together. Either way, both companies voluntarily restricting what their commercial models can help with in the cryptography domain is a signal about how they think about dual-use capability disclosure. Second, the specific mitigations. Both companies are (a) moving their own systems to post-quantum encryption by H1 2027 and (b) adding safeguards to commercial models to prevent helping develop further attacks. The first action says they believe these findings are real enough to accelerate their own infrastructure timeline. The second says their commercial models already have enough cryptographic capability that unrestricted access is a risk they are not comfortable with — a more concrete capability-restriction decision than most AI safety commitments, because it has a verifiable operational form. Third, the NSA angle. If confirmed, the NSA asking them to suspend research is a signal that U.S. intelligence views what these models can do in this domain as serious. The companies continuing while adding safeguards reflects a judgment that responsible disclosure serves the defensive cryptography community better than keeping the findings entirely private. The 'not an immediate threat' framing is important: it says the weaknesses exist in the math but converting them into a practical attack would require significant additional work. That is consistent with how post-quantum vulnerabilities typically work — Shor's algorithm has theoretically threatened RSA since 1994, but the practical threat depends on hardware, algorithms, and timescale. For Gabe: the main practical takeaway is the same thing IT teams have been told for three years — if you haven't evaluated your systems for post-quantum readiness, now is a good time to understand what that means. NIST's post-quantum standards (CRYSTALS-Kyber for key exchange, CRYSTALS-Dilithium for signatures) are the place to start. TLS 1.3 can run them today; most popular libraries have support. The OpenAI/Anthropic H1 2027 timelines give a rough reference for what a well-resourced organization thinks is the right urgency.",
+      "why_it_matters_brief": "Two competing AI labs issued an unprecedented joint disclosure: their unreleased models separately found weaknesses in the math behind widely-used internet cryptography — 'not an immediate threat' but real enough that both are moving internal systems to post-quantum by H1 2027.",
+      "source": {
+        "name": "openai.com ('Joint statement from OpenAI and Anthropic on recent advances in cryptography'); TechCrunch; CNBC; BleepingComputer; Japan Times; US News; Notebookcheck; KBTX (NSA angle)",
+        "type": "scrape",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-06T12:15:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-06T12:15:00Z",
+          "by": "refresh",
+          "change": "created — OpenAI and Anthropic joint statement Dec 5-6 2026: unreleased models from both labs independently found weaknesses in widely-used internet cryptography. Not an immediate threat, does not affect NIST post-quantum standards. Both moving internal infrastructure to post-quantum by H1 2027 (accelerated from 'several years out'). Adding safeguards to commercial models to prevent cryptographic-attack assistance. NSA reportedly asked them to suspend research; companies appear to be continuing with added safeguards. First joint public disclosure of a model capability finding between the two labs. Sources: joint statement on openai.com, TechCrunch, CNBC, BleepingComputer, Japan Times, Notebookcheck, KBTX. hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "openai.com — 'Joint statement from OpenAI and Anthropic on recent advances in cryptography'",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "take": "Primary joint statement. Source for the 'not an immediate threat' framing, the NIST post-quantum standards clarification, the H1 2027 infrastructure timeline, and the commercial-model safeguards."
+        },
+        {
+          "source": "TechCrunch — 'OpenAI and Anthropic say newfound cryptography vulnerabilities aren't an immediate threat'",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "take": "Mainstream tech press. Source for the finding-came-from-unreleased-models framing."
+        },
+        {
+          "source": "CNBC — 'OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks'",
+          "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "take": "Source for the accelerated H1 2027 post-quantum transition timeline."
+        },
+        {
+          "source": "BleepingComputer — 'Anthropic, OpenAI confirm flaws in cryptography securing the internet'",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+          "take": "Security-press coverage. Source for the specific framing that the weaknesses are in the underlying math and have always existed."
+        },
+        {
+          "source": "KBTX — 'AI firms reveal what prompted NSA warning about cybersecurity upgrades'",
+          "url": "https://www.kbtx.com/2026/12/06/ai-firms-reveal-what-prompted-nsa-warning-about-cybersecurity-upgrades/",
+          "take": "Source for the NSA-asked-them-to-suspend-research angle."
+        }
+      ]
+    },
     {
       "id": "anthropic-claude-managed-agents-amazon-bedrock-preview-dec1-2026",
       "tier": 1,
@@ -180,7 +236,7 @@
     {
       "id": "amazon-sagemaker-ai-optimizer-agent-guided-model-selection-nov29-2026",
       "tier": 2,
-      "title": "Amazon SageMaker AI Optimizer launches — agent-guided workflow that helps teams find or build a model fitting quality, latency, and cost targets, keeps monitoring the selected model in production, and can be loaded as an Agent Skill into Claude, Codex, or Kiro coding agents via the SageMaker Python SDK; asks for human approval before starting any paid resource (training, deployment); candidates include Bedrock-hosted Claude, OpenAI GPT, open-weight models (Llama, Qwen, Gemma); sits inside the broader AWS re:Invent 2026 shift from per-token agent cost to per-task agent cost; regions US East (N. Virginia) and US West (Oregon)",
+      "title": "Amazon SageMaker AI Optimizer launches — agent-guided workflow that helps teams find or build a model fitting quality, latency, and cost targets, keeps monitoring the selected model in production, and can be loaded as an Agent Skill into Claude, Codex, or Kiro coding agents via the SageMaker Python SDK; asks for human approval before starting any paid resource (training, deployment); candidates include Bedrock-hosted Claude, OpenAI GPT, open-weight models (Llama, Qwen, Gemma); sits inside the broader AWS re:Invent 2026 shift from per-token to per-task agent cost; regions US East (N. Virginia) and US West (Oregon)",
       "summary": "Amazon announced SageMaker AI Optimizer on November 29, 2026, ahead of re:Invent. It is an agent-guided experience inside SageMaker AI that connects data prep, evaluation, model customization, deployment, and monitoring into one workflow, with the goal of helping teams pick (or build) a model that hits a specified quality / latency / cost target — then keep monitoring that model in production afterwards. Access paths: SageMaker Studio directly, or by loading SageMaker Agent Skills into a coding agent such as Claude, Codex, or Kiro, where the skills call the SageMaker Python SDK on the user's behalf. A key design choice: the Optimizer asks for human approval before creating any resource that costs money (training job, deployment endpoint). Candidate-model coverage includes Bedrock-hosted Amazon and partner models (Claude, OpenAI GPT) and open-weight models (Meta Llama, Qwen, Google Gemma). AWS highlighted an example customer, Karini AI, which used the Optimizer to build an email-routing classifier that sorts inbound mail into expense, GL, vendor, and other classes — the Optimizer compared Claude Haiku 5.5, Strands Decider v2, and Strands Decider 2B as candidate models for that task. Regions at launch: US East (N. Virginia) and US West (Oregon). Industry framing added overnight: Constellation Research's December 1 analysis of the AWS re:Invent agent-economics announcements positions SageMaker AI Optimizer as part of a broader shift where 'AI agent optimization will move to cost per task over tokens' — Smart Router in Bedrock, Optimizer, and AgentCore pricing updates all point the same direction. No independent benchmarks or review of the Optimizer's selection-accuracy have been published yet. This is positioned as a direct answer to the problem that model-selection has become — with 20+ viable models across Bedrock and the open-weight tier, picking the right one for a given task is expensive and manual, and the Optimizer tries to make that choice an agent-assisted rather than manual process.",
       "link": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
       "why_it_matters": "The specific problem this is aimed at is one every team shipping AI features is now stuck on: 'which model should we actually use for this task?' A year ago the answer was almost always GPT-4 or Claude. Today the answer could be Claude Haiku 5.5, GPT-5 nano, Gemini 4 Flash, Qwen4-35B-A3B (from this week's am item), Amazon Nova, or Amazon Ergo 1.0 (also in this week's am), among many others — the model-selection matrix exploded in 2026 and most teams don't have the eval infrastructure to answer it rigorously. SageMaker AI Optimizer tries to make that question answerable by an agent: specify quality / latency / cost targets, let the agent run the evals, and get a recommendation with reasoning. The broader industry framing worth noting: the Optimizer is one piece of what Constellation Research (Dec 1) called the re:Invent 2026 shift from per-token agent pricing to per-task agent pricing. Smart Router in Bedrock, AgentCore pricing updates, and the Optimizer itself all target the same question — 'what does this specific task actually cost to get done well?' — and the shift matters because it's the pricing frame enterprise finance teams actually understand. Specific design details worth noting. First, the approval gate. The Optimizer asks before it starts training or deploys an endpoint — that is the right default because 'agent spends $800 on a training job without checking' is exactly the failure mode that makes finance teams veto agent adoption. Second, the Agent Skills integration. Loading SageMaker Agent Skills into Claude, Codex, or Kiro means the Optimizer is accessible from inside a developer's existing coding workflow, not just the SageMaker Studio UI — which matters because developers are increasingly living in their coding agent rather than the cloud console. Third, the candidate-model coverage. The fact that Bedrock Claude, OpenAI GPT, and open-weight models (Llama, Qwen, Gemma) are all first-class candidates tells you AWS is not trying to steer customers toward its own Nova models — this is explicitly a multi-model evaluator, not a Nova sales funnel. That is a credible positioning if AWS wants to be the neutral platform rather than the closed-source model vendor. Fourth, the Karini AI example — email classifier comparing Claude Haiku 5.5 against Strands Decider v2 and Strands Decider 2B — is a concrete, non-heroic use case, which is the right example for this kind of product: nobody needs an AI agent to tell them GPT-5 is better than GPT-5 nano on frontier tasks, but almost everyone could use help picking between three plausible options for a specific classification job. For Gabe: directly relevant if you're building anything that has to pick between multiple candidate models. The pattern to learn from — even without an AWS account — is the structure of the decision: specify a target (quality threshold, latency budget, cost cap), define the evaluation harness, run each candidate against it, and let the harness pick. That is the right way to do model selection generally, and it's the same pattern you can replicate in a Python eval script with something like inspect-ai or promptfoo, without any cloud infrastructure at all. The AWS version is the full managed-service shape of that pattern; the Python-script version is what you can run on your laptop against the same model APIs. Either way, knowing that the structured evaluation approach is now the industry-default way to answer 'which model for this task' is the useful takeaway. Independent eval numbers for the Optimizer itself have not yet been published — expect the first ones in January as early-access customers run it against their own workloads.",
