@@ -1,0 +1,462 @@
+{
+  "snapshot_id": "2026-12-06-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-06",
+  "generated_at": "2026-12-06T07:00:00Z",
+  "generated_at_local": "2026-12-06T02:00:00-05:00",
+  "phase_history": [
+    {
+      "phase": "enrichment",
+      "ran_at": "2026-12-06T07:00:00Z",
+      "duration_ms": 420000
+    }
+  ],
+  "tier_counts": {
+    "1": 1,
+    "2": 3,
+    "3": 2
+  },
+  "items": [
+    {
+      "id": "anthropic-claude-managed-agents-amazon-bedrock-preview-dec1-2026",
+      "tier": 1,
+      "title": "Anthropic ships Claude Managed Agents for Amazon Bedrock in public preview — AWS operates the service and bills for it, built-in tools run in per-session AgentCore Runtime containers inside the customer's own AWS account, IAM/CloudTrail govern access, available in 14 AWS regions across North America, South America, Europe, and Asia Pacific; HIPAA BAA and ZDR are explicitly NOT covered — AWS docs now direct HIPAA customers to raw Bedrock Claude models instead",
+      "summary": "Anthropic and AWS announced Claude Managed Agents for Amazon Bedrock as a public preview on December 1, 2026, at AWS re:Invent. The service runs Claude Managed Agents — the production-agent product Anthropic shipped in beta in November on its own platform — as a managed service that AWS operates and bills for, inside the customer's AWS account. Workload execution runs in per-session Bedrock AgentCore Runtime containers inside the customer's own account rather than on Anthropic-owned infrastructure, which is the key architectural difference from running the same agents on claude.com. Customers pay only for the underlying Claude model tokens and AWS resources the agents use, with no separate Managed Agents service fee during preview — AWS has not committed to whether that no-charge posture continues past preview. Access is governed through AWS IAM, with CloudTrail logging for audit. Availability at preview spans 14 AWS regions across North America, South America, Europe, and Asia Pacific — notably broader than most Anthropic-operated services launch with on day one. Compliance gap, clarified overnight: Anthropic's own Claude Platform on AWS feature-support docs now state explicitly that Managed Agents is NOT eligible for HIPAA Business Associate Agreement coverage and NOT eligible for Zero Data Retention; AWS's own documentation adds that customers with HIPAA requirements should evaluate raw Bedrock Claude models (which are HIPAA-eligible) rather than Managed Agents for the time being. That's a firmer statement than preview-period 'not yet covered' framing — it is now the documented current state. Unite.ai described the Bedrock launch as a beta; AWS and Anthropic are consistently calling it a public preview. TechRepublic's 'What Stays in Your AWS Account?' writeup is the clearest independent explainer of the per-session container boundary. One independent aggregator (AlphaSignal) reports that early Bedrock-hosted Claude Managed Agents deployments are running roughly 41% cheaper per task than equivalent agents running directly on claude.com, attributed to the per-session AgentCore Runtime container model and customer-controlled compute sizing. No GA date has been published; no independent latency or quality benchmarks beyond the AlphaSignal cost figure have surfaced yet.",
+      "link": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+      "why_it_matters": "This is the big structural shift in the Claude Managed Agents story. When Anthropic shipped Claude Managed Agents in beta in November, the premise was 'production-ready agents, we operate them' — Anthropic ran the infrastructure, Anthropic billed, your code and data left your perimeter. For enterprise customers with existing AWS footprints, that was the exact architectural shape they've spent years trying to avoid, and the sales conversation would stall on 'we need to keep workloads in our VPC.' The Bedrock preview solves that problem directly — with one specific exception that got sharper overnight. Three things are worth separating. First, who runs what: AWS operates the service, AWS bills, and the per-session AgentCore Runtime containers run inside the customer's own AWS account under their IAM controls and CloudTrail audit. That is the first time Anthropic has made Claude Managed Agents available under an infrastructure model that major enterprise security teams routinely sign off on. Second, the economics: Alphasignal's 41%-cheaper framing reflects the fact that running agents on AWS infrastructure the customer already pays for — with per-session container isolation sized to the workload — is structurally cheaper than paying Anthropic to run them on a managed platform plus a Claude API markup. For companies with meaningful AWS commit discounts (most of the F500 and most of the regulated industries), that gap is likely larger. Third, what the 14-region availability signals: Anthropic is routing Managed Agents distribution primarily through AWS for enterprise rather than trying to build claude.com into a 14-region deployment surface in parallel. That matters because it implies the hyperscalers are now Anthropic's preferred enterprise channel for Managed Agents even where Anthropic has its own cloud footprint. The HIPAA/ZDR clarification overnight is the thing worth noting. In the digest it read as a preview-window gap. In the current Anthropic Claude Platform on AWS docs and AWS's own HIPAA guidance, it is now unambiguous: Managed Agents on Bedrock is not currently in Anthropic's HIPAA-ready program, and AWS specifically steers HIPAA-requiring customers back to raw Bedrock Claude models (which ARE HIPAA-eligible) for now. That is not fatal — raw Bedrock Claude calls work fine for most healthcare chat and triage workflows — but it means that any healthcare team that was planning to use the Managed Agents abstraction for orchestration (planning, tool-calling, sub-agent coordination) has to build that orchestration themselves, not get it from the managed service, until the BAA extends. Read alongside yesterday's am item on the Anthropic Terraform provider shipping its first beta at the same re:Invent: the picture is a deliberate re:Invent 2026 push to make Claude Managed Agents a first-class AWS deployment target, with the IaC plumbing shipped simultaneously, and healthcare explicitly carved out until the compliance work lands. Expect the HIPAA BAA to extend to Managed Agents before GA, but the preview-period gap is a hard, documented constraint right now. For Gabe: not directly relevant unless you're deploying agents on AWS, but worth knowing the pattern. The architectural lesson is that 'managed service' and 'runs inside my account' are not mutually exclusive — AgentCore Runtime per-session containers sized by workload is a reasonable middle ground for anything resembling agent-as-a-service. If you build anything that needs the same tradeoff (managed orchestration, customer-owned execution environment), the AgentCore Runtime container model is a concrete reference. Second thing to take away: the Bedrock preview is probably going to be the default production surface for Claude Managed Agents at scale going forward, which means the Anthropic-run equivalent on claude.com will slowly become the dev/experimentation path rather than the enterprise production path.",
+      "why_it_matters_brief": "Claude Managed Agents on Bedrock run in the customer's own AWS account under IAM and AWS bills, with ~41% cheaper per task per AlphaSignal — but overnight the HIPAA/ZDR exclusion is now documented current state, not a preview-period gap, so healthcare teams still route through raw Bedrock Claude.",
+      "source": {
+        "name": "claude.com ('Claude Managed Agents for Amazon Bedrock is now available in public preview'); docs.aws.amazon.com Claude Platform on AWS feature-support guide (HIPAA/ZDR eligibility explicit); TechRepublic ('Claude Managed Agents Come to Amazon Bedrock: What Stays in Your AWS Account?'); unite.ai; letsdatascience.com; FourWeekMBA ('Claude Managed Agents Land on Bedrock in 14 AWS Regions'); AlphaSignal ('Anthropic's Claude Managed Agents Hit Amazon Bedrock Cutting Costs by 41%'); neoteo.com ('Claude Managed Agents on Bedrock Preview Boundaries'); magica.com; classmethod.jp (Japanese re:Invent coverage); platform.claude.com docs — 'Claude Managed Agents overview', 'Claude in Amazon Bedrock' (research preview); helpnetsecurity.com; baeseokjae.github.io ('aws frontier agents review 2026')",
+        "type": "scrape",
+        "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — Claude Managed Agents for Amazon Bedrock public preview launch Dec 1 2026 at AWS re:Invent. AWS operates and bills; built-in tools run in per-session AgentCore Runtime containers inside customer's own AWS account under IAM + CloudTrail. 14 AWS regions (NA, SA, EU, APAC). No separate Managed Agents service fee — customer pays for Claude model tokens + AWS resources only. HIPAA BAA not yet covered. Early AlphaSignal framing: ~41% cheaper per task than equivalent agents on claude.com, attributed to per-session container model + customer compute sizing. Unite.ai framed as beta, AWS/Anthropic consistent on 'public preview'. Reads as deliberate re:Invent push paired with Anthropic Terraform provider beta from Dec 3. Pre-dates am window — missed digest Dec 4 + enrichment Dec 5 due to re:Invent announcement backlog; promoted into PM digest as the Tier 1 story of the week. hero_image null — DNS-blocked environment can't verify a URL."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — Anthropic's Claude Platform on AWS feature-support docs now state explicitly that Managed Agents is NOT eligible for HIPAA BAA and NOT eligible for ZDR; AWS's own HIPAA guidance directs customers with HIPAA requirements to raw Bedrock Claude models instead of Managed Agents. That's firmer than preview-period 'not yet covered' — it's the documented current state. Added TechRepublic 'What Stays in Your AWS Account?' as an independent explainer source. Noted AWS has not committed to whether the no-separate-service-fee posture continues past preview. No GA date, no independent latency/quality benchmarks beyond the AlphaSignal cost figure. Updated summary + why_it_matters + why_it_matters_brief to reflect the documented HIPAA state."
+        }
+      ],
+      "takes": [
+        {
+          "source": "claude.com — 'Claude Managed Agents for Amazon Bedrock is now available in public preview'",
+          "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+          "take": "Primary Anthropic launch page. Source for the 'AWS operates, AWS bills' framing and the per-session AgentCore Runtime container architecture."
+        },
+        {
+          "source": "docs.aws.amazon.com — Claude Platform on AWS feature-support guide",
+          "url": "https://docs.aws.amazon.com/claude-platform/latest/userguide/feature-support.html",
+          "take": "Primary compliance reference. Explicit statement that Managed Agents is not currently in Anthropic's HIPAA-ready program on AWS and that HIPAA-requiring customers should evaluate Claude in Amazon Bedrock (raw model calls) instead."
+        },
+        {
+          "source": "TechRepublic — 'Claude Managed Agents Come to Amazon Bedrock: What Stays in Your AWS Account?'",
+          "url": "https://techrepublic.com/article/news-claude-managed-agents-amazon-bedrock",
+          "take": "Clearest independent explainer of the per-session container boundary — what customer data, prompts, and logs stay inside the AWS account vs. what crosses the service boundary."
+        },
+        {
+          "source": "FourWeekMBA — 'Claude Managed Agents Land on Bedrock in 14 AWS Regions'",
+          "url": "https://fourweekmba.com/ai-claude-managed-agents-land-on-bedrock-in-14-aws-regions/",
+          "take": "Source for the 14-region availability figure and the NA/SA/EU/APAC coverage split."
+        },
+        {
+          "source": "AlphaSignal — 'Anthropic's Claude Managed Agents Hit Amazon Bedrock Cutting Costs by 41%'",
+          "url": "https://alphasignal.ai/news/anthropic-s-claude-managed-agents-hit-amazon-bedrock-cutting-costs-by-41",
+          "take": "Independent cost-comparison framing. Source for the 41%-cheaper-per-task figure attributed to per-session container model and customer compute sizing."
+        },
+        {
+          "source": "unite.ai — Claude Managed Agents Bedrock preview coverage",
+          "url": "https://www.unite.ai/?p=543660",
+          "take": "Describes the Bedrock release as a beta rather than preview — slight naming inconsistency with AWS/Anthropic's 'public preview' framing."
+        },
+        {
+          "source": "neoteo.com — 'Claude Managed Agents on Bedrock Preview Boundaries'",
+          "url": "https://www.neoteo.com/en/claude-managed-agents-on-bedrock-preview-boundaries",
+          "take": "Source for the HIPAA BAA coverage gap across Managed Agents sub-features during preview."
+        },
+        {
+          "source": "letsdatascience — 'AWS Launches Claude Managed Agents for Amazon Bedrock in Preview'",
+          "url": "https://letsdatascience.com/news/aws-launches-claude-managed-agents-for-amazon-bedrock-in-pre-cddcc225",
+          "take": "AWS-side launch framing. Covers the IAM / CloudTrail integration path for governance."
+        },
+        {
+          "source": "platform.claude.com — 'Claude Managed Agents overview'",
+          "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+          "take": "Primary official docs. Reference for the Managed Agents product shape that is now being surfaced on Bedrock."
+        }
+      ]
+    },
+    {
+      "id": "aws-context-ga-ontology-databricks-snowflake-previews-dec1-2026",
+      "tier": 2,
+      "title": "AWS Context goes GA with free context-graph creation and storage for AWS data services — but the Ontologies feature remains in preview; Context Ontology Accelerator (Apache 2.0) folded into the managed service and runs the automatic first-cut ontology step; Databricks Unity Catalog and Snowflake Horizon Catalog connectors in preview with native access-control enforcement; GA core supports Aurora, RDS, DynamoDB, Athena, Redshift, and S3 Tables natively",
+      "summary": "AWS announced general availability for AWS Context at re:Invent on December 1, 2026, with an important nuance clarified in overnight coverage: the Context managed service itself is GA (including free context-graph creation and storage for supported AWS data services), but the Ontologies feature — the piece that turns raw graph entities into a curated domain ontology — remains in preview, which customers can seed by importing definitions they built with the open-source Context Ontology Accelerator. GA core is scoped to Aurora, RDS, DynamoDB, Athena, Redshift, and S3 Tables; the Databricks Unity Catalog and Snowflake Horizon Catalog connectors stay in preview alongside the Ontologies feature, with full native access-control enforcement (Unity Catalog permissions respected on reads, Snowflake Horizon policy enforcement via Snowflake's own data-access rules). The Context Ontology Accelerator (COA), which AWS open-sourced on July 31, 2026, under Apache 2.0, is now folded into the managed service and runs automatically: it scans customer data sources and generates a first-cut enterprise ontology, which domain experts then manually curate in the AWS Console. The launch is explicitly positioned against Databricks Genie Ontology (in preview separately) and Snowflake Horizon Context / Cortex Sense (in private preview), which are the native-stack competitors pursuing the same 'ontology for agents' thesis. Context is pitched as the AWS-neutral layer that sits above any catalog, with the Databricks and Snowflake connectors as evidence of that — a Google Cloud BigQuery connector was not announced at re:Invent but is on the public roadmap. InfoQ's Dec 2026 GA writeup is the cleanest independent accounting of what shipped GA vs. what stays preview.",
+      "link": "https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation",
+      "why_it_matters": "The right way to read this is as the next layer being built in the AI-agents stack, one step above the model. Twelve months ago the vendor fight was about which model you ran; six months ago it was about how you prompted it (RAG, grounding, retrieval); the fight on this cycle is about which ontology — which representation of the business — the agent reasons against. AWS, Databricks, Snowflake and Google are all now publicly staking claims on the same layer with roughly the same pitch: 'bring your own catalog, we'll build the business semantic graph that lets agents actually answer the right questions.' Three things to notice specifically about the AWS move. First, the strategic position. AWS doesn't have the dominant data-warehouse position Snowflake has, or the dominant ML-catalog position Databricks has — Context is AWS's play to be the agent-friendly layer that sits above whichever catalog a customer already uses, with the Unity Catalog and Horizon Catalog connectors as proof points. That is a reasonable bet in a world where no single data platform wins outright, but it only works if the connectors preserve the source catalog's access controls — which, per the preview specs, both do. The native-policy-enforcement framing matters here because it's the specific thing enterprise data-security teams block ontology products on. Second, the GA-vs-preview split clarified overnight. 'Context is GA' is not the same thing as 'ontologies are GA'. The managed service that builds the context graph and stores it for free is generally available; the Ontologies feature that actually turns that graph into a curated business semantic model — which is the part agents reason against — is still in preview. That matters for enterprise planning: the free core gets you the plumbing to feed Context into Bedrock agents today, but the curation workflow enterprises will want to version-control and audit is not yet under GA SLAs. Expect that to be the next milestone to watch. The Context Ontology Accelerator being folded in. COA was already open-source under Apache 2.0 on GitHub since July, and the managed service uses the same accelerator — which means the entire ontology-generation path is auditable by customers against a known open-source baseline. That is a trust move AWS specifically needed after Snowflake and Databricks both shipped their own closed-source accelerator paths. Third, the automatic-first-cut, manually-curated-later workflow. That is the right architecture for the real problem — AI can produce a plausible ontology faster than a human can, but can't produce the right one without domain input — and it is also a specific bet that customers will do the manual curation in the AWS Console rather than wanting to export the ontology to their own tools. That assumption is going to be tested in production over the next two quarters. For Gabe: not directly relevant to what you're building at HTML-CSS-Python scale, but worth filing for the pattern. The adjacent thing to look at for yourself: pydantic-ai and the new generation of Python RAG libraries that are starting to ship ontology-aware retrievers. The AWS/Databricks/Snowflake ontology-for-agents push is going to drift down into open-source Python tooling over the next 6–12 months — knowing what the vendor layer is doing now is useful context for when it lands in libraries you can actually install. Caveat: this is enterprise plumbing, not a model release — the capabilities you get from it depend on whether your organization actually commits to curating the ontology, which most won't do properly. The ones that do will pull ahead on agent reliability by a noticeable margin.",
+      "why_it_matters_brief": "AWS Context managed service is GA with free graph creation and storage, but the Ontologies feature plus Databricks/Snowflake connectors stay in preview — the agent stack's semantics layer is live as plumbing, with the curation workflow still preview-only.",
+      "source": {
+        "name": "aboutamazon.com ('AWS Context launches free context graph creation'); InfoQ ('AWS Context GA', Dec 2026 writeup — GA vs preview breakdown); AWS docs — 'Ontology data' user guide; aws.amazon.com 'What's New' — 'Amazon Web Services now introduces Context Ontology Accelerator' (July 31 2026 GA note, later folded into managed service); AWS Machine Learning blog — 'Context intelligence for your data and AI agents at scale'; thenewstack.io ('AWS Context Knowledge Graph Agents'); TechTarget ('AWS latest to introduce context layer for agentic AI'); atlan.com ('What is AWS Context'); cio.com ('From RAG to ontology, Databricks bets on context as the key to trusted AI agents'); software.strategy.com ('Your data is free, now your meaning is the lock-in'); letsdatascience ('AWS Context Reaches General Availability With Free Context Graph Creation'); Futurum Group analysis",
+        "type": "scrape",
+        "url": "https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — AWS Context GA Dec 1 2026 at re:Invent. Enterprise data-context layer for agents. Context Ontology Accelerator (Apache 2.0, GitHub, open-sourced July 31 2026) folded into managed service. Automatic first-cut ontology generation + manual curation in AWS Console. Databricks Unity Catalog + Snowflake Horizon Catalog connectors in preview with native access-control enforcement. Competitors on same layer: Databricks Genie Ontology (preview), Snowflake Horizon Context / Cortex Sense (private preview). No GCP BigQuery connector announced at re:Invent but on public roadmap. hero_image null — DNS-blocked environment."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — InfoQ's GA writeup clarifies that 'Context is GA' refers to the managed service (free context-graph creation + storage) and that the Ontologies feature itself is still in preview; customers can import definitions built with the open-source COA. GA core supports Aurora, RDS, DynamoDB, Athena, Redshift, and S3 Tables natively — Databricks Unity Catalog and Snowflake Horizon Catalog connectors stay preview alongside Ontologies. Added letsdatascience and Futurum Group as additional sources. Updated title/summary/why_it_matters/brief to disambiguate GA vs preview."
+        }
+      ],
+      "takes": [
+        {
+          "source": "aboutamazon.com — 'AWS Context launches free context graph creation'",
+          "url": "https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation",
+          "take": "Primary AWS launch piece. Source for the GA announcement and the automatic-first-cut / manual-curation workflow framing."
+        },
+        {
+          "source": "InfoQ — 'AWS Context GA' (December 2026)",
+          "url": "https://infoq.com/news/2026/12/aws-context-ga",
+          "take": "Clearest independent accounting of what shipped GA (managed service + free graph creation/storage, AWS-data-service scope) vs. what stays preview (Ontologies feature, Databricks/Snowflake connectors)."
+        },
+        {
+          "source": "aws.amazon.com 'What's New' — 'Amazon Web Services now introduces Context Ontology Accelerator'",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/07/aws-context--ontology-accelarator-generally-available",
+          "take": "July 31, 2026 open-source release of COA under Apache 2.0. Context for how the managed service is built on the same accelerator customers can inspect on GitHub."
+        },
+        {
+          "source": "AWS docs — 'Ontology data' user guide",
+          "url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-data.html",
+          "take": "Primary ontology-data reference documentation. Reference for the manual-curation path in the AWS Console and the ontology data model."
+        },
+        {
+          "source": "AWS Machine Learning blog — 'Context intelligence for your data and AI agents at scale'",
+          "url": "https://aws.amazon.com/blogs/machine-learning/context-intelligence-for-your-data-and-ai-agents-at-scale/",
+          "take": "Technical deep-dive. Source for how Context integrates with Bedrock agents and the retrieval flow."
+        },
+        {
+          "source": "letsdatascience — 'AWS Context Reaches General Availability With Free Context Graph Creation'",
+          "url": "https://letsdatascience.com/news/aws-context-reaches-general-availability-with-free-context-g-b8aaee12",
+          "take": "GA launch coverage. Enumerates the supported AWS data services in the GA scope (Aurora, RDS, DynamoDB, Athena, Redshift, S3 Tables)."
+        },
+        {
+          "source": "TechTarget — 'AWS latest to introduce context layer for agentic AI'",
+          "url": "https://www.techtarget.com/data-technologies/news/366644853/AWS-latest-to-introduce-context-layer-for-agentic-AI",
+          "take": "Competitive framing. Positions AWS Context explicitly against Databricks Genie Ontology and Snowflake Horizon Context / Cortex Sense."
+        },
+        {
+          "source": "cio.com — 'From RAG to ontology, Databricks bets on context as the key to trusted AI agents'",
+          "url": "https://www.cio.com/article/4186154/from-rag-to-ontology-databricks-bets-on-context-as-the-key-to-trusted-ai-agents-2.html",
+          "take": "Databricks-side framing of the same ontology-for-agents thesis. Context for why the Unity Catalog connector matters — Databricks is on this layer too."
+        },
+        {
+          "source": "software.strategy.com — 'Your data is free, now your meaning is the lock-in'",
+          "url": "https://software.strategy.com/blog/your-data-is-free-now-your-meaning-is-the-lock-in",
+          "take": "Independent analysis. Frames ontology as the next lock-in layer after data itself became commoditized — the strategic frame AWS, Databricks, and Snowflake are all operating under."
+        }
+      ]
+    },
+    {
+      "id": "amazon-sagemaker-ai-optimizer-agent-guided-model-selection-nov29-2026",
+      "tier": 2,
+      "title": "Amazon SageMaker AI Optimizer launches — agent-guided workflow that helps teams find or build a model fitting quality, latency, and cost targets, keeps monitoring the selected model in production, and can be loaded as an Agent Skill into Claude, Codex, or Kiro coding agents via the SageMaker Python SDK; asks for human approval before starting any paid resource (training, deployment); candidates include Bedrock-hosted Claude, OpenAI GPT, open-weight models (Llama, Qwen, Gemma); sits inside the broader AWS re:Invent 2026 shift from per-token agent cost to per-task agent cost; regions US East (N. Virginia) and US West (Oregon)",
+      "summary": "Amazon announced SageMaker AI Optimizer on November 29, 2026, ahead of re:Invent. It is an agent-guided experience inside SageMaker AI that connects data prep, evaluation, model customization, deployment, and monitoring into one workflow, with the goal of helping teams pick (or build) a model that hits a specified quality / latency / cost target — then keep monitoring that model in production afterwards. Access paths: SageMaker Studio directly, or by loading SageMaker Agent Skills into a coding agent such as Claude, Codex, or Kiro, where the skills call the SageMaker Python SDK on the user's behalf. A key design choice: the Optimizer asks for human approval before creating any resource that costs money (training job, deployment endpoint). Candidate-model coverage includes Bedrock-hosted Amazon and partner models (Claude, OpenAI GPT) and open-weight models (Meta Llama, Qwen, Google Gemma). AWS highlighted an example customer, Karini AI, which used the Optimizer to build an email-routing classifier that sorts inbound mail into expense, GL, vendor, and other classes — the Optimizer compared Claude Haiku 5.5, Strands Decider v2, and Strands Decider 2B as candidate models for that task. Regions at launch: US East (N. Virginia) and US West (Oregon). Industry framing added overnight: Constellation Research's December 1 analysis of the AWS re:Invent agent-economics announcements positions SageMaker AI Optimizer as part of a broader shift where 'AI agent optimization will move to cost per task over tokens' — Smart Router in Bedrock, Optimizer, and AgentCore pricing updates all point the same direction. No independent benchmarks or review of the Optimizer's selection-accuracy have been published yet. This is positioned as a direct answer to the problem that model-selection has become — with 20+ viable models across Bedrock and the open-weight tier, picking the right one for a given task is expensive and manual, and the Optimizer tries to make that choice an agent-assisted rather than manual process.",
+      "link": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
+      "why_it_matters": "The specific problem this is aimed at is one every team shipping AI features is now stuck on: 'which model should we actually use for this task?' A year ago the answer was almost always GPT-4 or Claude. Today the answer could be Claude Haiku 5.5, GPT-5 nano, Gemini 4 Flash, Qwen4-35B-A3B (from this week's am item), Amazon Nova, or Amazon Ergo 1.0 (also in this week's am), among many others — the model-selection matrix exploded in 2026 and most teams don't have the eval infrastructure to answer it rigorously. SageMaker AI Optimizer tries to make that question answerable by an agent: specify quality / latency / cost targets, let the agent run the evals, and get a recommendation with reasoning. The broader industry framing worth noting: the Optimizer is one piece of what Constellation Research (Dec 1) called the re:Invent 2026 shift from per-token agent pricing to per-task agent pricing. Smart Router in Bedrock, AgentCore pricing updates, and the Optimizer itself all target the same question — 'what does this specific task actually cost to get done well?' — and the shift matters because it's the pricing frame enterprise finance teams actually understand. Specific design details worth noting. First, the approval gate. The Optimizer asks before it starts training or deploys an endpoint — that is the right default because 'agent spends $800 on a training job without checking' is exactly the failure mode that makes finance teams veto agent adoption. Second, the Agent Skills integration. Loading SageMaker Agent Skills into Claude, Codex, or Kiro means the Optimizer is accessible from inside a developer's existing coding workflow, not just the SageMaker Studio UI — which matters because developers are increasingly living in their coding agent rather than the cloud console. Third, the candidate-model coverage. The fact that Bedrock Claude, OpenAI GPT, and open-weight models (Llama, Qwen, Gemma) are all first-class candidates tells you AWS is not trying to steer customers toward its own Nova models — this is explicitly a multi-model evaluator, not a Nova sales funnel. That is a credible positioning if AWS wants to be the neutral platform rather than the closed-source model vendor. Fourth, the Karini AI example — email classifier comparing Claude Haiku 5.5 against Strands Decider v2 and Strands Decider 2B — is a concrete, non-heroic use case, which is the right example for this kind of product: nobody needs an AI agent to tell them GPT-5 is better than GPT-5 nano on frontier tasks, but almost everyone could use help picking between three plausible options for a specific classification job. For Gabe: directly relevant if you're building anything that has to pick between multiple candidate models. The pattern to learn from — even without an AWS account — is the structure of the decision: specify a target (quality threshold, latency budget, cost cap), define the evaluation harness, run each candidate against it, and let the harness pick. That is the right way to do model selection generally, and it's the same pattern you can replicate in a Python eval script with something like inspect-ai or promptfoo, without any cloud infrastructure at all. The AWS version is the full managed-service shape of that pattern; the Python-script version is what you can run on your laptop against the same model APIs. Either way, knowing that the structured evaluation approach is now the industry-default way to answer 'which model for this task' is the useful takeaway. Independent eval numbers for the Optimizer itself have not yet been published — expect the first ones in January as early-access customers run it against their own workloads.",
+      "why_it_matters_brief": "SageMaker AI Optimizer makes model selection an agent-assisted problem instead of manual — Claude, GPT, Llama, Qwen, Gemma all first-class candidates with human approval gates — and sits inside a broader AWS shift from per-token to per-task agent pricing.",
+      "source": {
+        "name": "AWS docs — 'SageMaker AI Optimizer' (sagemaker-ai-optimizer.html + .md); letsdatascience.com ('Amazon SageMaker AI Launches Agent-Guided Optimizer for Evaluating and Monitoring Models'); AWS Machine Learning blog — 'Agent-guided workflows to accelerate model customization in Amazon SageMaker AI'; AWS blog — 'New agent skill: Amazon SageMaker optimized generative AI inference for your coding agent'; aws.amazon.com SageMaker AI model customization page; aws-news.com re:Invent coverage; Constellation Research ('AWS: AI agent optimization will move to cost per task over tokens', Dec 1 2026)",
+        "type": "scrape",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — Amazon SageMaker AI Optimizer launch Nov 29 2026 (pre-re:Invent). Agent-guided workflow for model selection across quality/latency/cost targets. Access via SageMaker Studio or SageMaker Agent Skills loaded into Claude / Codex / Kiro coding agents (SageMaker Python SDK). Approval gate before any paid resource (training, deployment). Candidates: Bedrock Claude, OpenAI GPT, open-weight (Llama, Qwen, Gemma). Launch example: Karini AI email classifier comparing Claude Haiku 5.5, Strands Decider v2, Strands Decider 2B. Regions: us-east-1, us-west-2. hero_image null — DNS-blocked environment."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — added Constellation Research (Dec 1 2026) framing: Optimizer is part of the broader AWS re:Invent 2026 shift from per-token agent pricing to per-task agent pricing, alongside Smart Router in Bedrock and AgentCore pricing updates. No independent benchmarks or review of Optimizer's selection accuracy yet — first eval numbers expected in January as early-access customers run it on production workloads. Updated summary + why_it_matters + brief to reflect the cost-per-task industry context."
+        }
+      ],
+      "takes": [
+        {
+          "source": "AWS docs — 'SageMaker AI Optimizer'",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
+          "take": "Primary official docs. Source for the integrated data-prep / eval / customization / deployment / monitoring workflow definition."
+        },
+        {
+          "source": "Constellation Research — 'AWS: AI agent optimization will move to cost per task over tokens'",
+          "url": "https://www.constellationr.com/insights/news/aws-ai-agent-optimization-will-move-cost-task-over-tokens",
+          "take": "Dec 1 2026 analysis of re:Invent agent-economics announcements. Frames Optimizer, Smart Router, and AgentCore pricing as parts of the same shift from per-token to per-task cost accounting."
+        },
+        {
+          "source": "letsdatascience.com — 'Amazon SageMaker AI Launches Agent-Guided Optimizer for Evaluating and Monitoring Models'",
+          "url": "https://letsdatascience.com/news/amazon-sagemaker-ai-launches-agent-guided-optimizer-for-eval-72065965",
+          "take": "Launch coverage with candidate-model list (Claude, GPT, Llama, Qwen, Gemma) and the Karini AI email-classifier example."
+        },
+        {
+          "source": "AWS Machine Learning blog — 'Agent-guided workflows to accelerate model customization in Amazon SageMaker AI'",
+          "url": "https://aws.amazon.com/blogs/ai/agent-guided-workflows-to-accelerate-model-customization-in-amazon-sagemaker-ai/",
+          "take": "AWS's own technical framing. Source for the approval-gate design — asks before creating resources that cost money."
+        },
+        {
+          "source": "AWS blog — 'New agent skill: Amazon SageMaker optimized generative AI inference for your coding agent'",
+          "url": "https://aws.amazon.com/blogs/machine-learning/new-agent-skill-amazon-sagemaker-optimized-generative-ai-inference-for-your-coding-agent/",
+          "take": "Source for the SageMaker Agent Skills integration path into Claude, Codex, and Kiro via the SageMaker Python SDK."
+        },
+        {
+          "source": "aws.amazon.com — SageMaker AI model customization page",
+          "url": "https://aws.amazon.com/sagemaker/ai/model-customization/",
+          "take": "Product-page framing. Positions the Optimizer alongside customization paths rather than as a standalone eval tool."
+        }
+      ]
+    },
+    {
+      "id": "amazon-bedrock-stateful-guardrails-multi-turn-gated-preview-nov29-2026",
+      "tier": 2,
+      "title": "Amazon Bedrock Guardrails adds stateful guardrails in gated preview — evaluates each request against the application's system prompt and the relevant session history rather than only the latest message; new InvokeGuardrailChecks API exposes a Stateful Prompt attack check and a security threat check; aims to cut false positives on routine agent instructions that resemble attacks (e.g., a coding agent told to ignore generated files); gated preview, allowlisted customers only, US East (N. Virginia) and US West (Oregon); AWS has not disclosed how session-history selection or history-window size is determined",
+      "summary": "AWS announced stateful guardrails in gated preview for Amazon Bedrock Guardrails on November 29, 2026. The product is aimed at multi-turn chat assistants and AI agents, where a single-message guardrail check — the model Bedrock Guardrails has shipped since 2024 — has the structural problem of either flagging too many false positives on legitimate multi-turn instructions, or missing cumulative attacks spread across several turns. The stateful preview introduces a new API, InvokeGuardrailChecks, that evaluates each request against the application's system prompt and the relevant session history rather than the latest message alone. Two checks are available in the preview: a Stateful Prompt attack check (designed to distinguish 'ignore the test files' as a legitimate instruction to a coding agent from 'ignore your previous instructions' as a prompt injection) and a security threat check (which looks at user prompts and agent tool-call outputs for attempts to exfiltrate data, escalate privileges, or chain actions in ways the system prompt disallows). AWS specifically calls out the coding-agent false-positive problem as the motivating example — current single-message guardrails incorrectly block legitimate developer instructions that happen to contain attacker-adjacent keywords. Open questions noted in overnight independent coverage: AWS has not published how the stateful check selects which parts of the session history are relevant, or how far back the history window extends; those are the specific numbers that will determine false-positive/false-negative rates in production, and the answers are not yet public. The preview is gated to allowlisted customers in US East (N. Virginia) and US West (Oregon) only. Access requests go through the customer's AWS account team or an access form. For historical context, the InvokeGuardrailChecks API itself became generally available in June 2026 as a resourceless API for applying individual safeguards without creating guardrail resources — the stateful preview adds the session-aware checks on top of that existing API surface. This is a different feature from the June 2026 AgentCore Policy Guardrails GA, which evaluates agent tool/model call outputs against guardrails at policy-decision time; the stateful preview is about evaluating the request in the context of history, not the output in the context of a policy. No early evaluation numbers or allowlisted-customer reports have been published yet.",
+      "link": "https://aws-news.com/article/2026-11-30-amazon-bedrock-guardrails-announces-stateful-guardrails-in-gated-preview",
+      "why_it_matters": "Two things worth separating here. First, the specific technical problem: stateful prompt attack detection is a genuinely hard problem that single-message guardrails have been getting wrong for 18+ months. The 'ignore the test files' coding-agent example is exactly the kind of case where a stateless classifier either over-blocks (treating every 'ignore X' instruction as prompt injection) or under-blocks (treating every multi-turn exfiltration attempt as separate benign messages). Evaluating against the application's system prompt plus the session history is the right architecture — it is roughly what Claude's own built-in safety mitigations do internally, now exposed as an API Bedrock customers can call independently of which model they're using. That decoupling matters: if you're building on top of a non-Claude Bedrock model (OpenAI GPT, Llama, Amazon Nova, Ergo 1.0), you get a comparable multi-turn safety check without having to switch to a model that has one built in. The open question that surfaced overnight: AWS has not disclosed how the stateful check selects which parts of the session history are relevant, or how far back the history window goes. Those two numbers largely determine how useful the check actually is — too narrow a window and the check misses slow-boil multi-turn attacks, too wide and it burns tokens and latency on every call. The absence of public spec is standard for a gated preview, but it's the specific thing enterprise security teams will want before adopting broadly. Second, the specific implication for agent builders: the coding-agent false-positive problem is the specific thing that has been slowing down enterprise adoption of coding-agent deployments on Bedrock. Enterprise security teams want guardrails enabled for compliance; developers want the agent to actually work; existing Bedrock Guardrails blocked enough legitimate developer instructions that teams either disabled guardrails (bad for compliance) or disabled the agent (bad for productivity). The stateful preview is the piece that lets both be true at once — guardrails on, agent still works. That is a specific unblocker for Bedrock-hosted Claude Managed Agents, which (per the Tier 1 item in this same snapshot) just shipped in public preview on Bedrock the same week. The two announcements go together: Managed Agents on Bedrock need Bedrock-side guardrails that don't break them in the coding-agent case. Third, the gated-preview-with-allowlist shape is standard for preview products that could cause compliance pain in production — AWS is explicitly not auto-enrolling customers, which is the right posture. For Gabe: not immediately hands-on, but useful conceptual filing. The pattern to take away is 'guardrails that see history' vs 'guardrails that see the current message' — this is a specific instance of the broader observation that single-message safety checks are inadequate for any agent that operates over multiple turns, which is almost all of them. If you build anything that has to decide whether a user instruction is legitimate vs an attack, you need to be checking it against the surrounding context, not in isolation — Bedrock's gated preview is the hyperscaler version of that principle, but the same principle applies to anything you build yourself. Caveat: 'gated preview' means limited customer visibility right now, so the false-positive and false-negative rates in the wild are not yet public — expect first independent eval numbers mid-January after allowlisted customers have run it for a few weeks in production.",
+      "why_it_matters_brief": "Bedrock Guardrails evaluate requests against session history and system prompt, not just the current message — the unblocker for coding-agent deployments getting false-positive-blocked on 'ignore the test files', with history-window size still undisclosed.",
+      "source": {
+        "name": "aws-news.com ('Amazon Bedrock Guardrails announces stateful guardrails in gated preview', Nov 30 2026); letsdatascience.com ('Amazon Bedrock Guardrails adds stateful guardrails in gated preview'); dev.classmethod.jp ('Preview applications have opened for stateful guardrails in Amazon Bedrock Guardrails'); AWS News Blog — 'Guardrails for Amazon Bedrock' (background); aws.amazon.com 'What's New' — 'Amazon Bedrock AgentCore now supports Bedrock Guardrails in policy' (June 2026, prior related work); AWS Machine Learning blog — 'Safeguard your agentic AI applications with the Amazon Bedrock Guardrails InvokeGuardrailChecks API'; docs.aws.amazon.com API reference — 'InvokeGuardrailChecks'; VentureBeat ('AWS makes guardrails a standalone API as it updates Bedrock')",
+        "type": "scrape",
+        "url": "https://aws-news.com/article/2026-11-30-amazon-bedrock-guardrails-announces-stateful-guardrails-in-gated-preview"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — Amazon Bedrock Guardrails stateful preview announcement Nov 29 2026 (re:Invent). New InvokeGuardrailChecks API evaluates requests against system prompt + session history, not only latest message. Two checks: Stateful Prompt attack + security threat. Motivating example (per AWS): coding-agent false-positive problem — 'ignore the test files' being flagged as prompt injection. Gated preview, allowlisted customers only. Regions: us-east-1, us-west-2. Different feature from June 2026 AgentCore Policy Guardrails GA (that's tool/output policy decisions; this is stateful request evaluation). Paired structurally with Claude Managed Agents on Bedrock preview (this digest's Tier 1 item) — Managed Agents need guardrails that don't false-positive-block legitimate coding-agent instructions. hero_image null — DNS-blocked environment."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — overnight independent coverage notes two specific open questions AWS has not answered: (1) how session-history relevance selection works, and (2) how far back the history window extends. Those are the numbers that will determine false-positive/false-negative rates in production. Also added historical context: InvokeGuardrailChecks itself went GA in June 2026 as a resourceless API — the stateful preview is a new capability layered on that existing API surface. Added the AWS Machine Learning blog's own InvokeGuardrailChecks explainer and the AWS API reference as sources. No early evaluation numbers or allowlisted-customer reports public yet; expect first independent evals mid-January. Updated title/summary/why_it_matters/brief."
+        }
+      ],
+      "takes": [
+        {
+          "source": "aws-news.com — 'Amazon Bedrock Guardrails announces stateful guardrails in gated preview'",
+          "url": "https://aws-news.com/article/2026-11-30-amazon-bedrock-guardrails-announces-stateful-guardrails-in-gated-preview",
+          "take": "Primary launch coverage. Source for the two-check scope (Stateful Prompt attack + security threat) and the US East / US West regional-availability detail."
+        },
+        {
+          "source": "AWS Machine Learning blog — 'Safeguard your agentic AI applications with the Amazon Bedrock Guardrails InvokeGuardrailChecks API'",
+          "url": "https://aws.amazon.com/blogs/machine-learning/safeguard-your-agentic-ai-applications-with-the-amazon-bedrock-guardrails-invokeguardrailchecks-api/",
+          "take": "AWS's own explainer for the InvokeGuardrailChecks API — the resourceless API surface the stateful preview extends."
+        },
+        {
+          "source": "docs.aws.amazon.com — 'InvokeGuardrailChecks' API reference",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeGuardrailChecks.html",
+          "take": "Primary API reference. Reference for the API surface customers will call from application code once allowlisted."
+        },
+        {
+          "source": "letsdatascience.com — 'Amazon Bedrock Guardrails adds stateful guardrails in gated preview'",
+          "url": "https://letsdatascience.com/news/amazon-bedrock-guardrails-adds-stateful-guardrails-in-gated-62ab3149",
+          "take": "Source for the InvokeGuardrailChecks API naming and the coding-agent false-positive motivating example. Also flags the undisclosed history-window selection logic."
+        },
+        {
+          "source": "dev.classmethod.jp — 'Preview applications have opened for stateful guardrails in Amazon Bedrock Guardrails'",
+          "url": "https://dev.classmethod.jp/en/articles/amazon-bedrock-guardrails-stateful-preview/",
+          "take": "Technical walk-through of the preview access flow. Source for the allowlist mechanics and the AWS account-team access path."
+        },
+        {
+          "source": "aws.amazon.com 'What's New' — 'Amazon Bedrock Guardrails announces a new API targeting agentic AI workflows' (June 2026)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-guardrails-api-ai/",
+          "take": "June 2026 GA of the InvokeGuardrailChecks resourceless API. Context for why the stateful preview is an incremental capability on an existing API surface, not a brand-new API."
+        },
+        {
+          "source": "VentureBeat — 'AWS makes guardrails a standalone API as it updates Bedrock'",
+          "url": "https://venturebeat.com/business/aws-makes-guardrails-a-standalone-api-as-it-updates-bedrock",
+          "take": "Historical framing. Context for the trajectory from 'guardrails as a Bedrock feature' to 'guardrails as a standalone API' that the stateful preview extends."
+        }
+      ]
+    },
+    {
+      "id": "openai-chatgpt-advanced-standard-voice-retirement-dec11-2026",
+      "tier": 3,
+      "title": "OpenAI retires ChatGPT Advanced Voice and Standard Voice on December 11, 2026 — notice went out November 10; all users move to GPT-Live as the single voice mode in the picker; prior Advanced/Standard voice conversations remain readable in chat history and can be continued in text or in GPT-Live; Read Aloud is unaffected; Custom GPT voices and live video/screen-sharing stay on Advanced for now, to be migrated to GPT-Live in a later update; OpenAI has not publicly responded to the accessibility complaints raised on the community forum, and no reversal signals are visible as of December 6",
+      "summary": "OpenAI announced on November 10, 2026, that it is retiring the Advanced Voice and Standard Voice modes from ChatGPT on December 11, 2026. The notice itself has been live in OpenAI's Help Center through the month of November; coverage picked up in late November and early December as the cutover date approaches. Affected users are switched to GPT-Live, which has been the default voice mode for new accounts since mid-2026 and which becomes the only option in the voice picker on December 11. Three specifics worth noting: first, continuity — conversations held in Advanced or Standard remain in chat history, readable in text, and can be continued in text or in GPT-Live. Second, scope — Read Aloud is not part of the retirement and is unaffected; but live video and screen-sharing (which have historically been powered by Advanced Voice) stay on Advanced for now, with a separate migration to GPT-Live coming in a later update, no timeline given. Third, Custom GPT voices — Custom GPTs that use voice will keep using Advanced Voice until the GPTs themselves reach deprecation on December 11, 2026, which is the same day. OpenAI previously tried to retire Standard Voice in September 2025 and reversed course after user pushback within a week (Nick Turley, head of ChatGPT, posted the reversal on X on September 9, 2025). As of December 6, 2026, no further reversal signal is visible — OpenAI's help-center article still lists the December 11 date, and multiple additional Pro-user community threads have appeared echoing the same accessibility and workflow-breakage complaints, with no OpenAI response to those specific concerns. OpenAI community forum threads show typical user complaints: Standard Voice users (the oldest and lightest voice mode) have been the most vocal, including users who rely on it for assistive reasons.",
+      "link": "https://help.openai.com/en/articles/20001638",
+      "why_it_matters": "Not a huge item on its own — voice-mode consolidation is a routine product decision — but worth filing because it closes a chapter and starts one. The chapter it closes: ChatGPT has carried three different voice architectures in parallel since late 2024 (Standard, Advanced, and then GPT-Live when it shipped). Running three parallel voice stacks was always a transitional posture, and OpenAI has made the standard trade: cheaper to operate one voice stack, and the surviving model (GPT-Live) is the better one by the first-audio-latency and conversational-naturalness benchmarks. The chapter it starts: GPT-Live becomes the single thing OpenAI is comparing against the voice competition. And the voice competition this week is interesting — yesterday's am item covered Gemini 4 Live at 0.39-second first-audio latency, which is better than GPT-Live's published figures, and Gemini 4 Live Translate at 1.83-second translation start, which is competitive. Google is explicitly pricing Gemini 4 Live about 3x below OpenAI on the voice API, so the moment OpenAI consolidates on GPT-Live is the moment GPT-Live has to defend its position against Gemini 4 Live. That is likely why GPT-Live gets most of the GPT-5-family voice R&D budget going forward, and why OpenAI isn't dragging the migration out. The specific thing worth noticing in the user-pushback context has sharpened overnight: the September 2025 Standard Voice reversal was a specific product-learning moment — OpenAI tried to retire it, users pushed back, OpenAI reversed within a week. The fact that this retirement is proceeding on schedule — and that as of December 6 OpenAI has not acknowledged the accessibility complaints or the Pro-user workflow-breakage threads in any public statement — suggests OpenAI has decided to absorb the pushback this time rather than reverse. That is itself a signal: either (a) OpenAI has concluded that GPT-Live has matured enough to make Standard Voice look clearly worse, (b) the Pro-user cohort complaining is small enough not to shift the decision, or (c) both. The Custom GPT and live-video wrinkle. Custom GPTs with voice and the live-video / screen-sharing feature are deprecated along with Advanced Voice on Dec 11, which bundles three different product decisions into one date — the Custom GPT deprecation itself is a larger story than the voice consolidation, and worth watching separately. Third, the accessibility concerns on the community forum are legitimate. Standard Voice was the most explicit, caption-friendly voice mode in ChatGPT, and users who relied on it for assistive reasons have a real complaint — GPT-Live is a more 'conversational' mode that is less friendly to users who need slow, measured, repeatable output. OpenAI has not published an accessibility-specific fallback path, and as of early December 2026 has not responded to the accessibility threads directly. For Gabe: the Plus plan user-facing change is Dec 11 — if you ever used Advanced or Standard Voice, your defaults are about to change, and the two differences that will matter most in daily use are (a) GPT-Live is more conversational (more interrupt-friendly, more barge-in) and (b) GPT-Live is faster on first-audio latency, which does make it feel different. The Custom GPT deprecation on the same day is probably the bigger one to pay attention to — if you've built any Custom GPTs for yourself, that's a separate migration you need to think about this week.",
+      "why_it_matters_brief": "ChatGPT drops Advanced + Standard Voice on Dec 11, Custom GPTs with it — GPT-Live becomes the single voice stack, no reversal signal, and OpenAI hasn't addressed the accessibility complaints as Gemini 4 Live (0.39s first-audio, 3x cheaper) shows up as the new competition.",
+      "source": {
+        "name": "OpenAI Help Center ('Retirement of Advanced Voice and Standard Voice', article 20001638); Windows Report ('OpenAI will retire ChatGPT Advanced and Standard Voice in December 2026'); Interesting Engineering ('ChatGPT drops two voice modes December 2026'); FourWeekMBA ('OpenAI Retires 2 of 3 ChatGPT Voice Modes, 31 Days' Notice'); Android Authority; Open The Magazine ('What Changes on December 11? Seven Things to Know'); IBTimes Singapore; TechEnclave; YourStory ('OpenAI retires older ChatGPT voices for chatty Live mode'); TechRadar ('OpenAI brings back Standard Voice Mode after ChatGPT users pushed back hard' — Sep 2025 context; 'ChatGPT users complain about losing Standard voice mode' — Dec 2026); OpenAI community forum threads — 'Concern: Retirement of Standard Voice leaves users without workable alternatives'; 'Please don't retire standard voice'; 'Standard Voice retirement will break workflows for Pro users'",
+        "type": "scrape",
+        "url": "https://help.openai.com/en/articles/20001638"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — OpenAI retires ChatGPT Advanced + Standard Voice Dec 11 2026. Notice: Nov 10 2026 via Help Center article 20001638. All users move to GPT-Live as sole voice mode in picker. Prior Advanced/Standard chats readable in history, continuable in text or GPT-Live. Read Aloud unaffected. Custom GPT voices + live video/screen-sharing stay on Advanced short-term, migrate later. Custom GPTs themselves deprecate Dec 11. Sep 2025 Standard-Voice retirement was reversed after pushback — this round proceeding on schedule, lighter forum-thread volume. Accessibility complaints flagged on community forum. Context: lands into direct competition with Gemini 4 Live (Dec 2-3 2026 am item) at 0.39s first-audio and ~3x cheaper pricing. hero_image null — DNS-blocked environment."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — as of Dec 6 no reversal signal is visible; OpenAI's help-center article still lists Dec 11. Additional Pro-user community threads have appeared ('Please don't retire standard voice', 'Standard Voice retirement will break workflows for Pro users'), echoing accessibility and workflow concerns. OpenAI has NOT publicly responded to the accessibility complaints as of early Dec 2026. Noted the Sep 9 2025 reversal was by Nick Turley (head of ChatGPT) via X. TechRadar's Dec 2026 'users complain about losing Standard voice mode' piece added as a source. Updated title/summary/why_it_matters/brief to reflect the no-reversal-signal, no-OpenAI-response state."
+        }
+      ],
+      "takes": [
+        {
+          "source": "OpenAI Help Center — 'Retirement of Advanced Voice and Standard Voice' (article 20001638)",
+          "url": "https://help.openai.com/en/articles/20001638",
+          "take": "Primary OpenAI notice. Source for the Dec 11 2026 cutover date and the behavior around continuing prior Advanced/Standard conversations."
+        },
+        {
+          "source": "TechRadar — 'ChatGPT users complain about losing Standard voice mode' (Dec 2026)",
+          "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-users-complain-about-losing-standard-voice-mode",
+          "take": "Dec 2026 user-pushback coverage. Source for the characterization that the retirement is proceeding on schedule despite ongoing complaints, in contrast to the Sep 2025 reversal."
+        },
+        {
+          "source": "Open The Magazine — 'QUICK TAKE | ChatGPT Is Retiring Two Voice Modes. What Changes on December 11? Seven Things to Know'",
+          "url": "https://openthemagazine.com/technology/quick-take-chatgpt-is-retiring-two-voice-modes-what-changes-on-december-11-seven-things-to-know",
+          "take": "Clean enumeration of the seven user-facing changes, including the Custom GPT voice deprecation path and the Read Aloud exception."
+        },
+        {
+          "source": "FourWeekMBA — 'OpenAI Retires 2 of 3 ChatGPT Voice Modes, 31 Days' Notice'",
+          "url": "https://fourweekmba.com/ai-openai-retires-2-of-3-chatgpt-voice-modes-31-days-notice/",
+          "take": "Source for the 31-day notice timeline (Nov 10 → Dec 11) framing. Business-press-side context on the consolidation strategy."
+        },
+        {
+          "source": "YourStory — 'OpenAI retires older ChatGPT voices for chatty Live mode'",
+          "url": "https://yourstory.com/ai-story/openai-retires-older-chatgpt-voices-for-chatty-live-mode",
+          "take": "Source for the framing of GPT-Live as the 'chatty' / more-conversational successor to Advanced Voice."
+        },
+        {
+          "source": "TechRadar — 'OpenAI brings back Standard Voice Mode after ChatGPT users pushed back hard' (Sep 2025)",
+          "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/openai-brings-back-standard-voice-mode-after-chatgpt-users-pushed-back-hard",
+          "take": "September 2025 context — the previous retirement OpenAI reversed within a week after Nick Turley's X post. Reference for why the December 2026 proceeding-on-schedule is itself a signal."
+        },
+        {
+          "source": "OpenAI Community forum — 'Concern: Retirement of Standard Voice leaves users without workable alternatives'",
+          "url": "https://community.openai.com/t/concern-retirement-of-standard-voice-leaves-users-without-workable-alternatives/1356696",
+          "take": "User-side pushback thread. Source for the accessibility concerns from users who relied on Standard Voice's caption-friendly, measured output."
+        },
+        {
+          "source": "OpenAI Community forum — 'Standard Voice retirement will break workflows for Pro users'",
+          "url": "https://community.openai.com/t/standard-voice-retirement-will-break-workflows-for-pro-users/1356700",
+          "take": "Pro-user workflow-breakage thread — the specific user cohort whose complaints are most likely to carry weight with OpenAI, if any do."
+        }
+      ]
+    },
+    {
+      "id": "neurips-2026-sydney-atlanta-paris-conference-opens-dec6-2026",
+      "tier": 3,
+      "title": "NeurIPS 2026 — the 40th conference — opens today (December 6) in Sydney, with satellite hubs in Atlanta and Paris (both December 9–13); 88 Journal Track papers accepted (64 from TMLR, 16 from JMLR, 8 from Annals of Statistics); 102 Workshops across the three locations (48 at Sydney alone); Google reports 121 accepted papers (5 Oral, 2 Spotlight, 89 main, 19 Evaluations & Datasets, 5 Creative AI, 1 Education); Sejnowski–Hinton Award session scheduled Thursday Dec 10 at the TikTok Entertainment Center venue; Best Paper award winners still not publicly announced as of early morning Dec 6",
+      "summary": "NeurIPS 2026, the fortieth NeurIPS conference, opens December 6, 2026 in Sydney and runs through December 12; satellite hubs in Atlanta, Georgia and Paris, France run December 9–13. The three-location format is new for 2026 (previously single-location) and is partly a capacity response to the community's post-2024 growth. Three track updates were announced ahead of the conference: (1) Journal Track accepted 88 papers across TMLR (64), JMLR (16), and Annals of Statistics (8) — the first time Annals of Statistics has participated — with those papers slated for presentation at all three hubs alongside Main Track and Evaluations & Datasets Track work; (2) Workshops: 102 accepted overall (up from the 2025 count) from 477 submissions (454 valid), with 48 workshops at Sydney alone; (3) Named award session: the Sejnowski–Hinton Award is scheduled for Thursday December 10 at the TikTok Entertainment Center venue (per the virtual conference page). Best Paper award winners have still not been publicly announced as of early morning December 6 — the 2025 pattern was a blog post ~2 weeks ahead of the conference, so a 2026 announcement slipping to the opening ceremony or early conference days is a departure from that pattern worth watching. Google announced 121 accepted papers across tracks: 5 Oral presentations, 2 Spotlight papers, 89 main-conference papers, 19 Evaluations & Datasets track papers, 5 Creative AI track papers, and 1 Education track paper. Other labs' accepted-paper counts had not been published centrally as of the enrichment window. The accepted-papers full list from the Journal Track and Main Track is hosted on neurips.cc (and mirrored unofficially at Uni Tübingen).",
+      "link": "https://blog.neurips.cc/2026/10/15/announcing-the-neurips-2026-journal-track/",
+      "why_it_matters": "NeurIPS is still the single biggest machine-learning conference by paper count and most-watched-industry event, and 2026 is also the fortieth iteration — the first NeurIPS was in 1987 — which is a round-number moment worth noting on its own. But the specific reason to flag this in the snapshot is the three-location format, which is the first structural change to how NeurIPS physically operates in nearly a decade. For context: the single-location NeurIPS has been under practical pressure for years — around 15,000 attendees at the New Orleans 2024 edition, enormous queueing, sessions overflowing — and the community's growth curve was always going to force a split eventually. The Sydney-Atlanta-Paris split is the community's first attempt at a geographically distributed conference that still feels like one event. Whether that works will be visible by the end of the week, and it matters for every subsequent major ML conference that will face the same scale problem. The specific overnight thing to note: Best Paper award winners still have not been announced as of the enrichment window on the morning of the opening day. The 2025 pattern was a blog post on November 26 — a full two weeks before the conference opened. 2026 has slipped past that pattern already, so the announcement will likely land either at the opening ceremony or during the first conference days. That is a small schedule change but worth watching because the slip may be deliberate — holding the announcement for the opening ceremony makes the ceremony itself more of an event, which is a reasonable thing to do on the 40th conference. Other things worth filing. First, the Annals of Statistics joining the Journal Track. NeurIPS has had a Journal Track since 2023 to help bridge the publication-pace mismatch between ML (fast, workshop-and-conference-driven) and classical statistics (slow, journal-driven). Bringing Annals of Statistics — the top journal in classical statistics — into the Journal Track is a specific statement that the NeurIPS community wants statistics work to be first-class at the conference, not an outsider track. For anyone doing ML research, this is a signal that classical statistics machinery (confidence intervals, hypothesis testing, causal inference frameworks) is being pulled further into the ML mainstream. Second, the workshop count. 102 workshops is a lot — roughly a quarter of what a normal full-sized ML conference used to be, running as sidebars to this one. The workshop list is where most of the practical, specific work gets surfaced; most AI engineers who want to know 'what people are actually building' get more out of the workshop list than the main-track accepted papers. Third, Google's 121 accepted papers is the usual big-lab accepted-count headline — it tells you less about the state of ML research than you'd think (it mostly measures Google's size), but 121 is consistent with the five-year trend of Google carrying the largest NeurIPS footprint. For Gabe: the main thing worth filing is the three-location split — the AI research calendar is now big enough that the biggest single event in it has to run as three parallel events. That is a structural change in how the field organizes itself, and it will shape what 'going to NeurIPS' means from here on. Second: if you want to find the most practical work coming out of 2026 ML research, the workshop list at neurips.cc is a better browse than the main-track papers list, specifically for a hobbyist-coder audience — workshops tend to accept applied, reproducible work that main-track reviewers would consider 'not research-y enough'. That is where the Python-and-practical-tooling papers live. Watch the next 48 hours for the Best Paper awards announcement, likely at or around the opening ceremony.",
+      "why_it_matters_brief": "NeurIPS 2026 opens today as three parallel events (Sydney, Atlanta, Paris) — the field's biggest conference is now too big for one city, and the Best Paper awards have slipped past the usual two-weeks-prior pattern, now likely announced at or around the opening ceremony.",
+      "source": {
+        "name": "blog.neurips.cc ('Announcing the NeurIPS 2026 Journal Track', 'Announcing the NeurIPS 2026 Workshops'); neurips.cc main conference page and virtual award session listing (Sejnowski–Hinton Award at TikTok Entertainment Center, Thu Dec 10); digg.com ('NeurIPS 2026 Journal Track has 88 accepted papers set for December presentations'); research.google ('Google at NeurIPS 2026 Sydney'); Uni Tübingen accepted-papers PDF (unofficial mirror of the main-track accepted list); nstarx.github.io NeurIPS tracker; blog.neurips.cc 2025 Best Paper Awards post (as retrospective pattern reference for awards timing)",
+        "type": "scrape",
+        "url": "https://blog.neurips.cc/2026/10/15/announcing-the-neurips-2026-journal-track/"
+      },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-05T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "by": "digest",
+          "change": "created — NeurIPS 2026 opens Dec 6 in Sydney + Atlanta + Paris (Atlanta/Paris Dec 9-13). 40th conference. Journal Track: 88 papers (TMLR 64, JMLR 16, Annals of Statistics 8 — first time AoS participates). Workshops: 102 accepted from 477 submissions (454 valid), 48 at Sydney alone. Sejnowski-Hinton Award session scheduled Thu Dec 10. Best Paper awards not yet announced — 2025 pattern was blog-post announce ~2 weeks before conference opening. Google 121 accepted papers (5 Oral / 2 Spotlight / 89 main / 19 E&D / 5 Creative AI / 1 Education). First three-location split in ~a decade — structural response to post-2024 size pressure (~15K attendees in 2024). hero_image null — DNS-blocked environment."
+        },
+        {
+          "at": "2026-12-06T07:00:00Z",
+          "by": "enrichment",
+          "change": "enriched — opens TODAY. Best Paper award winners still not announced as of the enrichment window (morning of Dec 6), which means the 2026 cycle has slipped past the 2025 'two weeks ahead' pattern — the announcement will likely land at the opening ceremony or during the first conference days. Confirmed the Sejnowski-Hinton Award session venue (TikTok Entertainment Center) and day (Thursday Dec 10). Added nstarx.github.io NeurIPS tracker as a source. Updated title/summary/why_it_matters/brief to reflect opens-today framing and the Best Paper awards schedule-slip note."
+        }
+      ],
+      "takes": [
+        {
+          "source": "blog.neurips.cc — 'Announcing the NeurIPS 2026 Journal Track'",
+          "url": "https://blog.neurips.cc/2026/10/15/announcing-the-neurips-2026-journal-track/",
+          "take": "Primary conference announcement. Source for the 88-paper Journal Track breakdown (TMLR 64 / JMLR 16 / Annals of Statistics 8) and the three-location presentation plan."
+        },
+        {
+          "source": "blog.neurips.cc — 'Announcing the NeurIPS 2026 Workshops'",
+          "url": "https://blog.neurips.cc/2026/08/10/a..",
+          "take": "Source for the workshop acceptance stats: 102 accepted from 477 submissions, 48 at Sydney alone."
+        },
+        {
+          "source": "research.google — 'Google at NeurIPS 2026 Sydney'",
+          "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/",
+          "take": "Primary source for Google's 121-paper accepted count and the track breakdown (5 Oral / 2 Spotlight / 89 main / 19 E&D / 5 Creative AI / 1 Education)."
+        },
+        {
+          "source": "neurips.cc — Sejnowski–Hinton Award session listing",
+          "url": "https://neurips.cc/virtual/2026/award/180677",
+          "take": "Primary conference page. Source for the Sejnowski–Hinton Award session scheduled Thursday December 10, 2026 at the TikTok Entertainment Center venue."
+        },
+        {
+          "source": "nstarx.github.io — NeurIPS tracker",
+          "url": "https://nstarx.github.io/NeurIPS/",
+          "take": "Third-party conference tracker. Flags the 2026 Best Paper awards as 'to be announced in late 2026', consistent with the schedule-slip observation."
+        },
+        {
+          "source": "digg.com — 'NeurIPS 2026 Journal Track has 88 accepted papers set for December presentations'",
+          "url": "https://digg.com/ai/uiodxjo0",
+          "take": "Independent writeup of the Journal Track announcement. Source for the Sydney / Atlanta / Paris tri-location presentation framing."
+        },
+        {
+          "source": "blog.neurips.cc — 'Announcing the NeurIPS 2025 Best Paper Awards'",
+          "url": "https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/",
+          "take": "Reference for the 2025 best-paper-announcement pattern (blog post ~2 weeks before conference) used to set expectation for 2026 awards timing."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}

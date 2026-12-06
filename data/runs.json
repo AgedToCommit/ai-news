@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-06T07:00:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-06T06:53:00Z",
+      "ended_at": "2026-12-06T07:00:00Z",
+      "wall_time_ms": 420000,
+      "tokens_used": 48000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 32000,
+        "curation": 13000,
+        "output_write": 2500
+      },
+      "fetches_made": 8,
+      "items_input": 6,
+      "items_output": 6,
+      "items_added": 0,
+      "items_kept": 6,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-06-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase, 2am EST Sun Dec 6 2026. Fired ~07:00Z. DNS blocking persists; all research via WebSearch (8 queries). Window: last_run_ended_at 2026-12-05T18:15:00Z through ~07:00Z (12.75h late-breaking window). All 6 items from yesterday pm (claude-managed-agents-bedrock, aws-context-ga, sagemaker-ai-optimizer, bedrock-guardrails-stateful, openai-voice-retirement, neurips-2026) KEPT + ENRICHED. Enrichment notes: (T1 Managed Agents Bedrock) HIPAA/ZDR exclusion now documented current state per Anthropic Claude Platform on AWS feature-support docs — not merely 'not yet covered'; AWS docs direct HIPAA customers to raw Bedrock Claude instead; added TechRepublic independent explainer; no new benchmarks beyond AlphaSignal 41% figure. (T2 AWS Context) InfoQ GA writeup clarifies 'Context GA' = managed service + free graph creation/storage; Ontologies feature itself still in preview; GA core supports Aurora/RDS/DynamoDB/Athena/Redshift/S3 Tables; Databricks Unity + Snowflake Horizon connectors stay preview alongside Ontologies. (T2 SageMaker AI Optimizer) Constellation Research (Dec 1) frames Optimizer as part of broader AWS shift from per-token to per-task agent pricing alongside Smart Router + AgentCore updates; no independent selection-accuracy benchmarks yet. (T2 Bedrock stateful guardrails) overnight coverage flags two specific open questions AWS hasn't answered — history-relevance selection logic and history-window size; added AWS ML blog InvokeGuardrailChecks explainer + API reference as sources; InvokeGuardrailChecks API itself went GA June 2026. (T3 OpenAI voice retirement) as of Dec 6 no reversal signal; help-center article still Dec 11; OpenAI has NOT responded to accessibility complaints or Pro-user workflow threads; added TechRadar Dec 2026 user-complaints piece + OpenAI Community 'Standard Voice retirement will break workflows for Pro users' thread; noted Sep 9 2025 reversal was by Nick Turley via X. (T3 NeurIPS 2026) opens TODAY; Best Paper award winners still not announced as of enrichment window — 2026 has slipped past the 2025 'two weeks ahead' pattern; likely at opening ceremony or early conference days; confirmed Sejnowski-Hinton Award venue (TikTok Entertainment Center, Thu Dec 10). LATE-BREAKING PASS: 0 items added. Window was quiet — no confirmed Anthropic/OpenAI/Google model drops Dec 5 18:15Z → Dec 6 07:00Z; aggregators (nocode.mba AI release tracker, ai-tldr.dev, llm-stats.com, PromptZone) latest dated releases are mid-November or earlier. One rumor (Claude Opus 5.6 'this week', Google Krypton) remains unverified per FourWeekMBA fact-check. Simon Willison / Karpathy quiet overnight. hero_image null for all items (DNS-blocked environment). Dropped candidates: none — all 6 items from yesterday pm had meaningful new context."
+    },
+    {
       "run_id": "2026-12-05T18:15:00Z-digest",
       "phase": "digest",
       "status": "success",
