@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-07T06:15:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-07T06:00:00Z",
+      "ended_at": "2026-12-07T06:15:00Z",
+      "wall_time_ms": 900000,
+      "tokens_used": 62000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 42000,
+        "curation": 16000,
+        "output_write": 3500
+      },
+      "fetches_made": 9,
+      "items_input": 7,
+      "items_output": 7,
+      "items_added": 0,
+      "items_kept": 7,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-07-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Mon Dec 7 2026. All 7 yesterday-pm items enriched with new context; 0 dropped. DNS still blocked, all research via WebSearch (9 queries). Late-breaking pass found no Tier-1 overnight announcements (Dec 6 ~18Z through Dec 7 ~06Z quiet) — 0 items added. Enrichment highlights: (1) Anthropic Pace Part 2 — added Stratechery 'political control' critique, Tech Policy Press 'proposals benefit Anthropic' critique, AI Futures reaction, plus Part-2 details: legislative ask for independent evaluators at every frontier company and planning-horizon shift from '3-5 years' (Part 1) to '6-12 months ahead' (Part 2). (2) Amazon Ergo — first independent benchmark lands: Artificial Analysis Intelligence Index 38 (2nd of 35 open-weight models, Kimi K3.1 Pro leads at 47, median 23); measured throughput 164 tok/s vs Amazon's 400+ claim; TTFT 18.55s; LMSYS still pending. (3) DeepSeek risk policy — newly surfaced hosted-service-vs-open-weight bifurcation: separate decisions because hosted services can add filters but downloaded weights cannot be recalled; first lab to write this two-track architecture down explicitly. (4) AWS Greenlight — named customers surfaced (Delta Air Lines, Salesforce (already using per AWS), Datadog, ServiceNow); Computerworld novelty analyst quote; two-layer check: automated reasoner first checks LLM-drafted policies for consistency before applying them. (5) Perplexity attack — technical detail now in: SSRF-style attack against AWS EC2 Instance Metadata Service plus 28K brute-forced API routes, 3,681 failed S3 lookups across 3,300+ unique object keys in 14hrs, peak >200 req/s; attack ran Oct 24-Nov 8 2026; two other orgs notified Nov 4; URL validation was the specific defense that worked. (6) OpenAI Dots — three-stage rollout confirmed (Sep 29 Pro/Business Premium → Nov 19 small Plus trial → Dec 2 broader Plus); Plus limited to 18+; Thibault Sottiaux publicly welcoming feedback; Plus-vs-higher-tier allowance parity still unclear. (7) Sanders — plans to reintroduce AI bill in January 2027, not expecting pre-holiday Senate action, confirming 2027-positioning read; no Senate leadership or White House response reported. hero_image null across all items — DNS-blocked environment can't verify URLs."
+    },
+    {
       "run_id": "2026-12-06T18:15:00Z-digest",
       "phase": "digest",
       "status": "success",
