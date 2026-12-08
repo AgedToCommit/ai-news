@@ -2,12 +2,13 @@
   "snapshot_id": "2026-12-08-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-08",
-  "generated_at": "2026-12-08T06:30:00Z",
-  "generated_at_local": "2026-12-08T01:30:00-05:00",
+  "generated_at": "2026-12-08T12:25:00Z",
+  "generated_at_local": "2026-12-08T07:25:00-05:00",
   "phase_history": [
-    { "phase": "enrichment", "ran_at": "2026-12-08T06:15:00Z", "duration_ms": 900000 }
+    { "phase": "enrichment", "ran_at": "2026-12-08T06:15:00Z", "duration_ms": 900000 },
+    { "phase": "refresh", "ran_at": "2026-12-08T12:25:00Z", "duration_ms": 1500000 }
   ],
-  "tier_counts": { "1": 3, "2": 4, "3": 3 },
+  "tier_counts": { "1": 4, "2": 5, "3": 3 },
   "items": [
     {
       "id": "openai-smooth-4d-poincare-disproof-claim-dec4-2026",
@@ -601,6 +602,102 @@
           "source": "Creative Bloq — 'Why Nothing's AI Essential could finally break Android and iOS'",
           "url": "https://www.creativebloq.com/tech/why-nothings-ai-essential-could-finally-break-android-and-ios",
           "take": "Context for the 'AI-native OS' framing — the specific strategic positioning that distinguishes a platform play from a feature play."
+        }
+      ]
+    }
+    ,
+    {
+      "id": "deepmind-formal-papers-27939-lean4-math-dec2026",
+      "tier": 1,
+      "title": "Google DeepMind quietly releases 27,939 AI-formalized math and CS papers in Lean 4 — no blog post or paper; all proofs Lean-kernel-verified without 'sorry' placeholders; 1,109 papers (4%) carry 'Refuted Key Results' sections flagging AI translation issues; Gemini 4 attributed as generator in secondary sources but not confirmed by DeepMind; directly pairs with OpenAI's Poincaré six-manuscript drop",
+      "summary": "Google DeepMind released 27,939 AI-generated Lean 4 formalizations of published mathematics and computer science research papers, quietly published to GitHub across 43 repositories — 42 organized by publication period plus a shared PaperLib library — between December 2–4, 2026, with no accompanying blog post or technical paper. All proofs are Lean-kernel-verified with no 'sorry' placeholder shortcuts, meaning each is internally consistent from the perspective of the Lean type checker. DeepMind notes that proof-checking confirms internal consistency, not that the formalization faithfully captures the source paper's intent — any misformulation of a theorem statement is not caught by the kernel. 1,109 papers (approximately 4%) carry a 'Refuted Key Results' section: DeepMind says these flag cases where omitted conventions, hidden assumptions, or AI translation errors produced a provably false result — not claims of errors in the original papers. Gemini 4 is named as the generation model in several secondary writeups; DeepMind has not confirmed the model attribution publicly. The release pairs structurally with the OpenAI Poincaré six-manuscript drop already in this snapshot: both labs are pursuing formal verification of mathematics at scale via different approaches — OpenAI with six targeted proof manuscripts, DeepMind with near-universal formalization of published literature.",
+      "link": "https://github.com/google-deepmind/formal-papers",
+      "why_it_matters": "The structural significance is in the contrast with the OpenAI Poincaré story. OpenAI dropped six manuscripts claiming a targeted disproof; DeepMind released a corpus trying to formalize essentially the full published mathematical literature. These are complementary capabilities: OpenAI's approach is 'AI produces a focused proof claim'; DeepMind's is 'AI produces machine-checkable translations of existing human proofs at scale.' The latter is immediately useful for AI-assisted mathematical reasoning — a lab that wants to train a model on verified math needs exactly this corpus. The 'Refuted Key Results' mechanism is also notable: 1,109 papers have a section where the AI formalization found an internally inconsistent result, which DeepMind explicitly says is a translation artifact rather than a real refutation. But a systematic AI tool that flags potential gaps in published proofs — even if 90% are translation errors — is a qualitatively new research instrument compared to individual human review. For Gabe: this corpus will likely improve future AI coding assistants' ability to reason about correctness — Lean 4 is also a programming language, and models trained on this scale of Lean will be better at writing provably correct code. The DeepMind GitHub (google-deepmind/formal-papers) is worth bookmarking if you are interested in formal methods.",
+      "why_it_matters_brief": "DeepMind quietly published 27,939 AI-formalized math papers in Lean 4 with no blog post — the largest formal-math corpus yet, structurally pairing with OpenAI's Poincaré drop.",
+      "source": {
+        "name": "dealroom.co ('DeepMind quietly releases ~25,000 AI-formalised maths papers in Lean 4'); aiweekly.co ('DeepMind opens AI-generated Lean 4 paper formalizations repo'); emergent.sh ('DeepMind Formal Papers: 27,939 Lean proofs'); officechai.com ('Google DeepMind Releases AI-Generated Lean Formalizations'); fourweekmba.com ('DeepMind's AI Turned 27,940 Papers Into Checked Lean Code'); i10x.ai; pasqualepillitteri.it; github.com/google-deepmind/formal-papers",
+        "type": "scrape",
+        "url": "https://github.com/google-deepmind/formal-papers"
+      },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-08T12:25:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-08T12:25:00Z",
+          "by": "refresh",
+          "change": "created — Google DeepMind released 27,939 AI-formalized math/CS papers in Lean 4 to GitHub (42 period-specific repos + PaperLib), Dec 2–4 with no blog post. All Lean-kernel-verified, no 'sorry' placeholders. 1,109 papers (4%) carry 'Refuted Key Results' sections. Gemini 4 attributed as generator in secondary sources, unconfirmed by DeepMind. Structural pair with OpenAI Poincaré drop. hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "aiweekly.co — 'DeepMind opens AI-generated Lean 4 paper formalizations repo'",
+          "url": "https://aiweekly.co/alerts/deepmind-opens-ai-generated-lean-4-paper-formalizations-repo",
+          "take": "Primary secondary coverage. Source for the quiet Dec 2–4 GitHub release timing and the 42-repo structure."
+        },
+        {
+          "source": "officechai.com — 'Google DeepMind Releases AI-Generated Lean Formalizations of Nearly 28,000 Math and Computer Science Papers'",
+          "url": "https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/",
+          "take": "Source for the 27,939 paper count, the 1,109 'Refuted Key Results' papers, and DeepMind's caveat that refutations reflect translation errors rather than errors in source papers."
+        },
+        {
+          "source": "emergent.sh — 'DeepMind Formal Papers: 27,939 Lean Proofs'",
+          "url": "https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs",
+          "take": "Source for the Gemini 4 attribution (secondary, unconfirmed by DeepMind), the 'no sorry placeholders' verification status, and the PaperLib shared library detail."
+        }
+      ]
+    },
+    {
+      "id": "openai-anthropic-pacing-metrics-aeci-frontier-dec2026",
+      "tier": 2,
+      "title": "Anthropic and OpenAI disclose first internal capability pacing data — Jared Kaplan publishes Anthropic's pretraining loss curve and AECI scores (Claude 3.7 Sonnet 140, o3 149, two labs within ~10 points); argues pretraining-loss cap misses post-training RL gains; most 2026 Claude models trained under 1e26 FLOPs; AFP wire coverage on Dec 8 is first mainstream framing of both disclosures together",
+      "summary": "Anthropic Chief Science Officer Jared Kaplan published 'Measuring model capabilities for pacing the frontier' on December 4, 2026, sharing Anthropic's pretraining loss curve and its Epoch Capabilities Index (AECI) benchmark data for the first time. AECI is a composite capability score across multiple benchmarks. Kaplan published the data as a direct response to OpenAI Chief Scientist Jakub Pachocki's proposal that labs adopt shared limits based on pretraining loss as a pacing mechanism. Key AECI data points: Claude 3.5 Sonnet at 130, Claude 3.6 Sonnet at 133, Claude 3.7 Sonnet at 140; OpenAI GPT-4o at 127, o1 at 142.5, o3 at 149. GPT-4.5 scores approximately 137 on AECI despite having lower pretraining loss than o3 — the specific data point Kaplan uses to argue that pretraining loss alone does not capture post-training RL gains. Additional disclosure: most Claude models released by Anthropic in 2026, including frontier-pushing ones, were trained with less than 1e26 FLOPs. Kaplan's alternative pacing framework combines AECI, tests of whether models can evade monitors, and measures of how much AI accelerates AI research. AFP wire coverage on December 8 is the first mainstream framing of both disclosures side-by-side, headlined 'AI speedometers but no brakes' — both labs revealing pace metrics while continuing to release models amid competition from Google and Meta. Google has not disclosed comparable metrics.",
+      "link": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+      "why_it_matters": "The specific significance is that labs are now disclosing internal capability trajectory data for the first time — a substantial shift from the previous norm of benchmark-only transparency. AECI is an internal composite that Kaplan says better tracks true capability than public evals, which are gameable and lagging. The two-lab comparison is the specific empirical claim that matters most: the best Anthropic model (Claude 3.7 Sonnet, 140) and the best OpenAI model (o3, 149) are within ~10 AECI points, which neither lab had publicly quantified before. For Gabe: the practical implication is calibration. If you are deciding between Claude and OpenAI models for a project and care about frontier capability, the AECI spread gives a more systematic comparison than benchmark leaderboards. The o3 lead (~10 points) is real but not insurmountable, and per-token pricing and tool ecosystem differences are likely more decision-relevant at the hobbyist scale. The pacing policy angle — whether labs will agree on a shared metric and what threshold triggers a development pause — is the specific regulatory story that will determine when next-generation models become available. Watch for Google to disclose comparable metrics; Google's absence from this round is conspicuous.",
+      "why_it_matters_brief": "First time either lab shared internal capability trajectory data — Anthropic's AECI puts Claude 3.7 Sonnet at 140 and o3 at 149, with no agreed threshold for slowing down.",
+      "source": {
+        "name": "anthropic.com/institute/measuring-pace-of-ai-development (Jared Kaplan); AFP via Yahoo News ('OpenAI and Anthropic unveil AI speedometers but no brakes' Dec 8 2026); techjacksolutions.com; i10x.ai ('Anthropic Pretraining Loss Curve'); aicoder.com; cryptobriefing.com; explainx.ai; ai.info; ai-tldr.dev",
+        "type": "scrape",
+        "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-08T12:25:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-08T12:25:00Z",
+          "by": "refresh",
+          "change": "created — Anthropic CSO Jared Kaplan publishes 'Measuring model capabilities for pacing the frontier' (Dec 4 2026) with pretraining loss curve and AECI data. Scores: Claude 3.5 Sonnet 130 / 3.6 133 / 3.7 140; GPT-4o 127 / o1 142.5 / o3 149 / GPT-4.5 ~137. Response to OpenAI CSO Jakub Pachocki's pretraining-loss-cap proposal. Most 2026 Claude models under 1e26 FLOPs. AFP Dec 8 wire is first mainstream coverage of both disclosures together. hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Anthropic Institute — 'Measuring model capabilities for pacing the frontier' (Jared Kaplan)",
+          "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+          "take": "Primary source. Shares AECI scores and pretraining loss curve, arguing multi-metric pacing as an alternative to loss-only caps."
+        },
+        {
+          "source": "AFP via Yahoo News — 'OpenAI and Anthropic unveil AI speedometers but no brakes'",
+          "url": "https://www.yahoo.com/news/politics/articles/openai-anthropic-unveil-ai-speedometers-070007275.html",
+          "take": "Dec 8 wire story framing both disclosures together as 'speedometers but no brakes.' Source for the competitive context — Google not disclosing, both labs continuing releases amid competition."
+        },
+        {
+          "source": "i10x.ai — 'Anthropic Pretraining Loss Curve: Why Kaplan Says Loss Alone Can't Pace AI'",
+          "url": "https://i10x.ai/news/anthropic-pretraining-loss-curve-kaplan-pacing-frontier-ai",
+          "take": "Secondary analysis. Source for the specific AECI data points and the GPT-4.5 lower-loss-but-lower-AECI comparison."
+        },
+        {
+          "source": "techjacksolutions.com — 'Anthropic Publishes Internal Capability Benchmarks, Challenges Pretraining-Loss as the Only Pacing Metric'",
+          "url": "https://techjacksolutions.com/ai-brief/anthropic-kaplan-pacing-frontier-aeci-pretraining-loss/",
+          "take": "Source for Kaplan's alternative pacing framework combining AECI, monitor-evasion tests, and AI-research-acceleration measures."
         }
       ]
     }
