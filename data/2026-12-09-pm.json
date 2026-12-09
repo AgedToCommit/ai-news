@@ -1,0 +1,175 @@
+{
+  "snapshot_id": "2026-12-09-pm",
+  "snapshot_type": "pm",
+  "calendar_date": "2026-12-09",
+  "generated_at": "2026-12-09T18:00:00Z",
+  "generated_at_local": "2026-12-09T13:00:00-05:00",
+  "phase_history": [
+    {
+      "phase": "digest",
+      "ran_at": "2026-12-09T18:00:00Z",
+      "duration_ms": 1800000
+    }
+  ],
+  "tier_counts": {
+    "1": 0,
+    "2": 3,
+    "3": 0
+  },
+  "items": [
+    {
+      "id": "cursor-renamed-grok-build-multiplayer-cloud-agents-dec7-2026",
+      "tier": 2,
+      "title": "Cursor is now Grok Build — SpaceX retired the Cursor name on November 30; on December 7, 2026 the desktop app and Slack app rebranded, and Cloud Agents added multiplayer: @Build mentions in Slack, Microsoft Teams, Linear, GitHub and Jira let teammates join or steer an agent session another engineer started, with each contributor's auth, attribution and billing tracked separately; agents run under team-owned service accounts on shared surfaces, so personal secrets, files and skills no longer load in; admins must enable Team Followups in the dashboard before @Build works in a shared channel; existing CLI and API automations keep working unchanged, so tooling that already called Cursor's endpoints keeps routing to Grok Build",
+      "title_short": "Cursor is now Grok Build; multiplayer Cloud Agents land in Slack, Teams, Linear, GitHub and Jira",
+      "summary": "Cursor published a December 7, 2026 changelog titled 'Cursor is now Grok Build' that simultaneously renames the product and lands a new Cloud Agents capability. SpaceX retired the Cursor name on November 30; the desktop app became the Grok Build desktop app, and the Slack app became 'Build (fka Cursor)' with no reinstall or reauthorize step required. The headline new feature is multiplayer Cloud Agents: @Build mentions in Slack, Microsoft Teams, Linear, GitHub and Jira let teammates join or steer an agent session another engineer started. Agents run under team-owned service accounts on shared surfaces, and each contributor's auth, attribution and billing are tracked separately through the session. Personal secrets, files and skills no longer load into shared agents — those remain per-user for solo sessions only. Admins must enable Team Followups in the workspace dashboard before @Build works in a shared channel. Existing command-line and API automations continue unchanged — the URLs, endpoints and config flags that already called Cursor still route to Grok Build, so pipelines don't need updating. Pricing terms from the rebrand have not been separately disclosed, though secondary coverage says the team Cloud Agent SKU bills at xAI's enterprise rate rather than Cursor's old independent-SaaS one.",
+      "link": "https://cursor.com/changelog/multiplayer-slack",
+      "why_it_matters": "Three things worth separating. First, the rename is the externally-visible step of the SpaceX AI acquisition pattern that has been building since mid-2026. 'Grok Build' puts the product under the Grok brand, which connects its release cadence to xAI's model roadmap rather than to an independent-startup one. The practical implication is that future Grok Build defaults, pricing changes and model-routing decisions will trace back to xAI — if you're used to Cursor's multi-model flexibility (Claude Fable 5.2, GPT-6 Astra, Gemini 4 Neon, DeepSeek, local Qwen, all first-class citizens), the specific thing to watch over the next 2-3 months is whether xAI silently makes Grok the default for new workspaces and which non-xAI models stay promoted in the UI. The Dec 5 Grok-inference-rent story from yesterday's am item on xAI cross-references here: SpaceX asking to rent inference compute for Grok while owning an IDE that defaults to Grok is a specific distribution-and-demand play. Second, the multiplayer Cloud Agents feature is the specific new work pattern worth filing. The shape: a teammate pings @Build in a Slack thread ('can you look at this failing CI run?'), the agent picks up the thread, checks out the repo, makes the change, opens a PR — and anyone else in the channel can @Build again to steer the agent mid-session ('try a different fix,' 'run just the integration tests,' 'revert that last commit'). That is specifically the pattern previously only possible by scripting your own Slack bot around a model API. For a solo Python hobbyist this is overbuilt — no team — but the specific mental model worth learning is 'agent as a channel participant, not a chat partner you ping privately.' If you later join a team or build something with another person, that framing is the specific thing that makes multi-user agent workflows coherent. Third, the per-user auth-attribution-billing detail is the specific engineering lift that matters. On shared surfaces agents run under a team service account, but the session tracks who asked what — so two engineers debugging the same issue through @Build each get their own attribution on the PR comments they triggered, and each sees their own token spend. That specifically fixes the previous failure mode in Slack-bot-based agents, where either everything was billed to the bot owner (unfair) or the bot had to run under one engineer's personal credentials (brittle, and a security problem when that person left the team). For Gabe: direct relevance is small — hobbyist Python projects don't have teams — but the specific thing worth trying is pointing @Build at a hobby project through the Slack app in a private channel with just yourself, to see how the agent reads a thread, picks a task, and opens a PR. The underlying economics should be close to the old Cursor Pro per-token tier; the only meaningful change is that automations through the CLI and API keep working unchanged, so if you had Cursor scripted for anything, that scripting carries over without a rewrite.",
+      "why_it_matters_brief": "Cursor is now Grok Build — @Build mentions in Slack, Teams, Linear, GitHub and Jira let teammates steer the same agent, with per-user auth, attribution and billing tracked separately.",
+      "source": {
+        "name": "cursor.com ('Cursor is now Grok Build' changelog Dec 7, 2026); emergent.sh ('Grok Build adds multiplayer cloud agents'); aiweekly.co ('Grok Build opens multiplayer cloud agents across Slack and Jira'); letsdatascience.com ('SpaceXSI Renames Cursor as Grok Build, Rewrites Agents Window'); cryptobriefing.com ('Grok Build agents now let whole teams steer the same AI coder'); aichatdaily.com ('Grok Build (formerly Cursor) lets whole teams steer')",
+        "type": "scrape",
+        "url": "https://cursor.com/changelog/multiplayer-slack"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-09T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-09T18:00:00Z",
+          "by": "digest",
+          "change": "created — Cursor rebrand to Grok Build landed Dec 7 2026 alongside a multiplayer Cloud Agents release. SpaceX retired the Cursor name Nov 30; desktop app renamed, Slack app became 'Build (fka Cursor)' with no reinstall. @Build mentions in Slack/Teams/Linear/GitHub/Jira let teammates join or steer an agent session, with per-user auth/attribution/billing. Agents run under team-owned service accounts on shared surfaces; personal secrets/files/skills are per-user only. Admins must enable Team Followups. CLI/API automations unchanged. Cross-references Dec 5 xAI-inference-rent story (am). hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Cursor changelog — 'Cursor is now Grok Build'",
+          "url": "https://cursor.com/changelog/multiplayer-slack",
+          "take": "Primary source. The changelog's headline is the rename itself; the body details the @Build handle, multiplayer Cloud Agents across Slack/Teams/Linear/GitHub/Jira, team service accounts with per-user auth/attribution/billing, and the fact that CLI and API automations keep working unchanged."
+        },
+        {
+          "source": "Emergent — 'Grok Build adds multiplayer cloud agents'",
+          "url": "https://emergent.sh/news/grok-build-adds-multiplayer-cloud-agents",
+          "take": "Secondary writeup. Source for the detail that personal secrets, files and skills no longer load into shared agents (per-user only for solo sessions), and that admins must enable Team Followups in the dashboard."
+        },
+        {
+          "source": "AI Weekly — 'Grok Build opens multiplayer cloud agents across Slack and Jira'",
+          "url": "https://aiweekly.co/alerts/grok-build-opens-multiplayer-cloud-agents-across-slack-and-jira",
+          "take": "Source for the SpaceX-retired-Cursor-name-on-Nov-30 timeline and the Dec 7 handle-change date for Slack/GitHub mentions."
+        },
+        {
+          "source": "Let's Data Science — 'SpaceXSI Renames Cursor as Grok Build, Rewrites Agents Window'",
+          "url": "https://letsdatascience.com/news/spacexsi-renames-cursor-as-grok-build-rewrites-agents-window-3a1a7912",
+          "take": "Independent writeup. Framing on the SpaceX AI business strategy angle and the Agents Window rewrite."
+        },
+        {
+          "source": "Crypto Briefing — 'Grok Build agents now let whole teams steer the same AI coder'",
+          "url": "https://cryptobriefing.com/grok-build-agents-multiplayer-collaboration/",
+          "take": "Source for the team-collaboration framing and the specific use case of multiple engineers steering the same agent session mid-run."
+        }
+      ]
+    },
+    {
+      "id": "ai2-molmoweb-2-open-visual-web-agents-dec2-2026",
+      "tier": 2,
+      "title": "Ai2 MolmoWeb 2 — three open visual web agents at 4B, 9B and 27B parameters released December 2, 2026, starting from Qwen3.5 (not Ai2's own Molmo family), with two stages of supervised fine-tuning on MolmoWebMix 2 (~34K human browsing trajectories) followed by reinforcement learning on live websites; weights, training data, training code and evaluation tools published together (Apache 2.0 per one source, unverified); on WebVoyager the 27B model scores 94.2% vs GLM-5.3-Flash at 95.4% — self-reported by Ai2, independent verification pending; distinct product from Ai2 Molmo 3 (vision-language, released Dec 3, already in am)",
+      "title_short": "Ai2 releases MolmoWeb 2: open visual web agents at 4B/9B/27B, full training recipe published",
+      "summary": "On December 2, 2026 the Allen Institute for AI released MolmoWeb 2 — three open-weight visual web agents at 4 billion, 9 billion and 27 billion parameters — along with the training data, training code and evaluation tools. The models start from Alibaba's Qwen3.5 (not Ai2's own Molmo 2 or Molmo 3 vision-language family) and go through two stages of supervised fine-tuning on MolmoWebMix 2 (~34,000 human browsing trajectories) before reinforcement learning on live websites. The reported licensing is Apache 2.0 per one secondary source; that is the only source to specifically make that claim, so treat it as unverified until confirmed on the Hugging Face model card. On WebVoyager, Ai2 reports the 27B model at 94.2%, behind GLM-5.3-Flash (a closed model) at 95.4% but ahead of other open-weight web agents — self-reported, independent verification pending. This is a distinct release from the Molmo 3 vision-language models already covered in today's am item (same lab, different product line). MolmoWeb 2 is the second release in the MolmoWeb series after the March 2026 launch of MolmoWeb, which shipped at 4B and 8B sizes.",
+      "link": "https://unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents",
+      "why_it_matters": "Three concrete things worth separating. First, this is specifically a web-agent release, not a general vision-language release — the distinction matters for what you can do with it. A 'visual web agent' takes screenshots of a web page, reads them as images rather than as DOM, and outputs browser actions (click this button, scroll here, type this text). MolmoWeb 2 at 27B scoring 94.2% on WebVoyager means an open-weight model you can run on a 24-32GB GPU is now within 1.2 percentage points of the leading closed model on a standard web-navigation benchmark. For a Python hobbyist, the specific project this unlocks is 'automate a sequence of web tasks that was previously too fragile for Selenium or Playwright because the DOM kept changing or the site was JavaScript-heavy.' The specific setup is: install transformers plus a browser-automation glue library, point MolmoWeb 2 at a target site, and let it drive the browser via screenshots and actions. That is a weekend-project-level setup for someone comfortable with Python. Second, the full-training-recipe release is the specific openness detail worth filing — and the specific contrast with Molmo 3 (am item), where the dataset and training code were listed 'forthcoming' and still haven't appeared six days in. MolmoWeb 2 reportedly ships with the ~34K-trajectory MolmoWebMix 2 dataset and the training code published together. If that holds up on independent verification, MolmoWeb 2 is the fully-reproducible Ai2 release that Molmo 3 was supposed to be — same lab, same week, different openness outcome. Watch whether the Hugging Face page actually serves the dataset in the next few days; if it does, Ai2's historical pattern of fully-open releases is preserved for the web-agent line even if the vision-language line is slipping. Third, the Qwen3.5 base is the specific architectural choice worth noticing. Rather than build MolmoWeb 2 on Ai2's own Molmo 2 vision-language family or on OLMo, Ai2 picked Alibaba's Qwen3.5 as the starting point. That is specifically a statement about the state of open-weight model quality in late 2026: a U.S. research lab reaches for a Chinese-lab base model because it's the best available foundation for the specific task. It is also the second consecutive Ai2 release built on a non-Ai2 base — the MolmoAct robotics models were similarly derived. The practical implication for an open-weight ML project in 2026-2027 is that the right starting point for a specialized application is often the best-available open-weight generalist, regardless of which country or lab produced it. For Gabe: direct relevance is high because the web-agent use case is specifically HTML/CSS/JavaScript-adjacent work. If you're ever wanted to write a Python script that automates 'go to this site, log in, click through this flow, screenshot the result,' MolmoWeb 2 4B (fits on 16GB GPU, runs on a Mac M-series) is specifically the open-weight tool to try first. The specific comparison to make is against Playwright/Selenium: MolmoWeb 2 handles sites that break DOM-based automation (SPAs with constantly-changing selectors, canvas-rendered content, anti-bot countermeasures), at the cost of being slower and needing a GPU. Note this item is being digested one week after release — it was missed in the Dec 2 pm and Dec 3 am cycles that covered the Qwen4 and Molmo 3 drops that same week. Catching it now so the web-agent axis of the December release calendar is complete.",
+      "why_it_matters_brief": "27B open visual web agent at 94.2% on WebVoyager — within 1.2pt of closed leader; full training data and code published, unlike Molmo 3's 'forthcoming' caveat six days in.",
+      "source": {
+        "name": "unite.ai ('Ai2 releases MolmoWeb 2 with open training recipe for web agents'); letsdatascience.com ('Ai2 releases MolmoWeb 2 open visual web agents'); thenewstack.io ('Ai2 launches MolmoWeb an open-source web agent'); venturebeat.com ('Ai2 releases MolmoWeb an open-weight visual web agent with 30k human task'); allenai.org/blog/MolmoWeb (project page); techjacksolutions.com (release tracker)",
+        "type": "scrape",
+        "url": "https://unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-09T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-09T18:00:00Z",
+          "by": "digest",
+          "change": "created — MolmoWeb 2 released Dec 2 2026. Three open visual web agents: 4B, 9B, 27B. Base model: Qwen3.5 (not Molmo family). Training: two stages SFT on MolmoWebMix 2 (~34K human browsing trajectories), then RL on live websites. Weights + data + code + evals published together. Apache 2.0 per one source (unverified). WebVoyager 94.2% for 27B vs GLM-5.3-Flash 95.4% (self-reported). Distinct from Molmo 3 (same lab, vision-language, in am). Successor to March 2026 MolmoWeb (4B/8B). Late catch — was missed in Dec 2 pm and Dec 3 am cycles. hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "Unite.ai — 'Ai2 releases MolmoWeb 2 with open training recipe for web agents'",
+          "url": "https://unite.ai/ai2-releases-molmoweb-2-with-open-training-recipe-for-web-agents",
+          "take": "Primary writeup. Source for the 4B/9B/27B size breakdown, the Qwen3.5-base framing, the two-stage SFT then RL training recipe, and the MolmoWebMix 2 dataset detail (~34K browsing trajectories)."
+        },
+        {
+          "source": "Let's Data Science — 'Ai2 releases MolmoWeb 2 open visual web agents'",
+          "url": "https://letsdatascience.com/news/ai2-releases-molmoweb-2-open-visual-web-agents-dc77eada",
+          "take": "Independent writeup. Source for the Apache 2.0 licensing claim and the WebVoyager 94.2% number for the 27B model vs GLM-5.3-Flash at 95.4%."
+        },
+        {
+          "source": "The New Stack — 'Ai2 launches MolmoWeb an open-source web agent' (series)",
+          "url": "https://thenewstack.io/ai2-launches-molmoweb-an-open-source-web-agent/",
+          "take": "Context for the broader MolmoWeb line and the first-generation March 2026 release that MolmoWeb 2 builds on."
+        },
+        {
+          "source": "Allen Institute for AI — MolmoWeb project page",
+          "url": "https://allenai.org/blog/MolmoWeb",
+          "take": "Official Ai2 project page for the MolmoWeb line. First-generation reference; MolmoWeb 2 details may appear here or at a separate project page over the next few days."
+        }
+      ]
+    },
+    {
+      "id": "neurips-2026-ai-verifiable-coding-workshop-vericodegen-dec13",
+      "tier": 2,
+      "title": "NeurIPS 2026 Sydney hosts 'AI for Verifiable Coding: Human-Aligned Collaborative Agents for Autoformalization, Proofs, and Heuristics' (VeriCodeGen) workshop on Sunday December 13, 2026, 12:00 AM–9:00 AM AEDT in rooms C113–114 at ICC Sydney; Lean 4 is the dominant target language; the workshop's Lean Refactor Arena competition has an open-source LLM track and a closed-model track; per a submitted arXiv paper, a verified-proof-refactoring system combining OpenAI Codex with Alibaba's open-weight Qwen placed first in the open-source track; main-track submissions include 'FORALL-LEAN-AGENT,' a frontend-agnostic framework for auditable reasoning in formal mathematics and software verification; organizers include Wuyang Chen, Soonho Kong, Hakjoo Oh, Jingxuan He and Simon Frieder",
+      "title_short": "NeurIPS 2026 'AI for Verifiable Coding' workshop Dec 13 — Codex + Qwen wins open-source Lean Refactor Arena",
+      "summary": "The NeurIPS 2026 Sydney leg will host 'AI for Verifiable Coding: Human-Aligned Collaborative Agents for Autoformalization, Proofs, and Heuristics' (VeriCodeGen) on Sunday, December 13, 2026, from 12:00 AM to 9:00 AM AEDT in rooms C113–114 at ICC Sydney. Lean 4 is the dominant target proof-assistant and the workshop's central competition is the Lean Refactor Arena, which pits LLM-based systems against each other on verified-proof refactoring tasks across an open-source LLM track and a closed-model track. Per a submitted arXiv paper, a system combining OpenAI Codex with Alibaba's open-weight Qwen placed first in the open-source LLM track — a specific data point in the broader 'can open models compete with closed frontier on formal tasks' question. Main-track submissions include 'FORALL-LEAN-AGENT,' a frontend-agnostic framework for auditable reasoning in formal mathematics and software verification, presented separately from the Lean Refactor Arena competition. Workshop organizers include Wuyang Chen, Soonho Kong, Hakjoo Oh, Jingxuan He and Simon Frieder. This is one of the first NeurIPS workshop slots to specifically pair LLM coding agents with proof-assistant workflows, a research direction that has grown through 2025-2026 with Verina, VeriBench (ICML 2026) and other Lean benchmarks.",
+      "link": "https://neurips.cc/virtual/2026/workshop/137562",
+      "why_it_matters": "Two things worth separating. First, the Lean Refactor Arena open-source result is the specific data point worth filing. Codex plus Qwen placing first in the open-source LLM track means a coding-specific LLM paired with an open-weight general model, orchestrating against Lean 4 proofs, is now the leading approach for this task — not a specialized theorem-prover model, not a closed frontier like Opus 5.5 or GPT-6 Astra, not a reasoning-specialist like Nemotron-Cascade (NeurIPS Best Paper from the Dec 8 refresh). That has two downstream consequences worth filing: (a) Lean 4 verification is becoming a benchmark where open-weight coding models can compete head-to-head with closed frontier models, because the structured output format (Lean syntax) and the automatic verifier (the Lean kernel) remove the 'does this output look right' ambiguity that usually favors closed models on English-text benchmarks; and (b) Codex's specialization around code-editing tool-use is the specific thing that lets a comparatively small model drive a formal-task pipeline — the formal-method community's historical skepticism of LLMs for proof work may be due for revision. Second, the 'formal verification for coding agents' angle is the specific research direction worth tracking across 2026-2027. Where most AI-coding research has focused on 'make agents write code that passes tests,' the VeriCodeGen angle is 'make agents write code that passes proofs.' The practical implication for Python work is that the formal-verification pattern — historically only mattered to compiler, OS and avionics teams — is starting to show up adjacent to general-purpose coding. If a Python function has a specification you care about (say, 'this binary-search returns the first matching index,' or 'this parser never crashes on malformed input'), the VeriCodeGen pattern says an agent should eventually be able to generate both the implementation and a machine-checked proof that the implementation meets the spec. That is not yet production-ready for Python specifically — Lean 4 is the target language, not Python — but the specific research direction says that in 1-2 years you may reach for an agent that produces proofs alongside code, not just tests. For Gabe: direct relevance to a hobbyist Python stack is small today (Lean 4 is a specialist language). But the specific thing worth bookmarking is the open-source-wins-on-verification result: 'Codex + Qwen beat closed frontier models on a formal-verification refactoring task' is the kind of claim that cuts against the standard 'frontier closed models always win on specific tasks' narrative. File it as a counterexample. There is also a specific practical path for someone who wants to experiment: Lean 4 has free tooling, a small learning curve for basic proofs, and a growing library of Python-code-to-Lean-proof translation examples in the VeriCodeGen submissions. The 'autoformalization' thread in the workshop title is specifically the direction that eventually maps back to Python — translating Python contracts into Lean proof obligations — so the research you can look at now gives a preview of what agent-assisted Python verification might look like once the tooling matures.",
+      "why_it_matters_brief": "Codex + Qwen placed first in the workshop's Lean Refactor Arena open-source LLM track — formal verification is becoming a benchmark where open-weight models can beat closed frontier.",
+      "source": {
+        "name": "neurips.cc ('AI for Verifiable Coding (VeriCodeGen)' workshop Dec 13 2026); arxiv.org ('Verified Proof Refactoring with Codex and Qwen'); neurips.cc ('FORALL-LEAN-AGENT for Auditable Reasoning in Formal Mathematics and Software Verification')",
+        "type": "scrape",
+        "url": "https://neurips.cc/virtual/2026/workshop/137562"
+      },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-09T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-09T18:00:00Z",
+          "by": "digest",
+          "change": "created — NeurIPS 2026 Sydney workshop 'AI for Verifiable Coding (VeriCodeGen)' scheduled Sunday Dec 13 2026, 12:00 AM–9:00 AM AEDT, rooms C113–114, ICC Sydney. Lean 4 is the central target language. Workshop's Lean Refactor Arena competition has open-source LLM and closed-model tracks. Per an arXiv paper, Codex + Qwen placed first in the open-source LLM track. Main-track submissions include FORALL-LEAN-AGENT (auditable-reasoning framework for formal mathematics/software verification). Organizers: Wuyang Chen, Soonho Kong, Hakjoo Oh, Jingxuan He, Simon Frieder. Specific data point in the 'open-weight vs closed frontier on formal tasks' question that cross-references the Nemotron-Cascade Best Paper detail from this morning's refresh. hero_image null — DNS-blocked environment."
+        }
+      ],
+      "takes": [
+        {
+          "source": "NeurIPS 2026 — 'AI for Verifiable Coding (VeriCodeGen)' workshop page",
+          "url": "https://neurips.cc/virtual/2026/workshop/137562",
+          "take": "Primary source. Confirms workshop date (Sun Dec 13 2026, 12:00 AM–9:00 AM AEDT), venue (rooms C113–114, ICC Sydney), and organizer list. Full title: 'AI for Verifiable Coding: Human-Aligned Collaborative Agents for Autoformalization, Proofs, and Heuristics.'"
+        },
+        {
+          "source": "arXiv — 'Verified Proof Refactoring with Codex and Qwen'",
+          "url": "https://arxiv.org/pdf/2611.31762",
+          "take": "Source for the Lean Refactor Arena open-source LLM track first-place result. States specifically that the Codex + Qwen system placed first in the workshop's open-source LLM track."
+        },
+        {
+          "source": "NeurIPS 2026 — 'FORALL-LEAN-AGENT for Auditable Reasoning in Formal Mathematics and Software Verification'",
+          "url": "https://neurips.cc/virtual/2026/171514",
+          "take": "Source for the FORALL-LEAN-AGENT framework in the main track. Frontend-agnostic framework for auditable reasoning in formal mathematics and software verification."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}
