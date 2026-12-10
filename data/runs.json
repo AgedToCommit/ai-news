@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-10T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-10T06:10:00Z",
+      "ended_at": "2026-12-10T06:30:00Z",
+      "wall_time_ms": 1200000,
+      "tokens_used": 46000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 24000,
+        "curation": 18500,
+        "output_write": 3000
+      },
+      "fetches_made": 7,
+      "items_input": 3,
+      "items_output": 3,
+      "items_added": 0,
+      "items_kept": 3,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-10-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Thu Dec 10 2026. Read yesterday's pm (2026-12-09-pm.json) — 3 items all Tier-2. All 3 kept and enriched with overnight-sweep specifics; nothing dropped. (1) cursor-renamed-grok-build-multiplayer-cloud-agents-dec7-2026: added per-turn billing-attribution detail (billing is keyed to whoever is currently steering the agent, not the original session-starter) and the localization signal (changelog published in Hindi/Korean/Japanese/Portuguese/Spanish on same Dec 7). (2) ai2-molmoweb-2-open-visual-web-agents-dec2-2026: Apache 2.0 now confirmed by multiple secondary sources (was unverified); added specific RL-stage lift number (RL added 10.5 points on Online-Mind2Web over SFT-only); sharpened Molmo 3 openness-slippage contrast (Molmo 3 code repo README still ends 'Code coming soon' as of Dec 10 per orcarouter.ai; HF allenai org still shows no Molmo 3 datasets — gap is now 7 days wide); corrected March 2026 MolmoWeb size to 8B per HF card. (3) neurips-2026-ai-verifiable-coding-workshop-vericodegen-dec13: added specific benchmark numbers — EPFL's Codex+Qwen entry scored 82.07 mean combined on 60 problems (82.18 after cleanup) with all 127 Lean version checks passing; added runner-up UC Riverside entry (self-hosted open-weight-only agent harness) at 79.25 combined; 2.82-point gap is the architectural signal that coding-specialist + open-weight generalist beat single-open-weight-agent design. No late-breaking Tier-1 items added — the Dec 9 Grok 4.8 teaser date passed without a confirmed launch (xAI docs still list Grok 4.7 as newest text model); no Anthropic/OpenAI/Google/Meta/Mistral drops in the last 12h sweep window. 7 WebSearch queries used; WebFetch not attempted (DNS-blocked per prior Dec 2026 runs). hero_image null across all items."
+    },
+    {
       "run_id": "2026-12-09T18:00:00Z-digest",
       "phase": "digest",
       "status": "success",
