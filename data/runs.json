@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-10T18:00:00Z-digest",
+      "phase": "digest",
+      "status": "success",
+      "started_at": "2026-12-10T18:00:00Z",
+      "ended_at": "2026-12-10T18:30:00Z",
+      "wall_time_ms": 1800000,
+      "tokens_used": 72000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 1500,
+        "tier_ranking": 2000,
+        "deep_fetch": 2500,
+        "discovery_search": 42000,
+        "curation": 16000,
+        "output_write": 8000
+      },
+      "fetches_made": 17,
+      "items_input": 14,
+      "items_output": 7,
+      "items_added": 7,
+      "items_kept": 0,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-10-pm",
+      "error": null,
+      "partial": false,
+      "notes": "Digest phase, 1pm EST Thu Dec 10 2026. First attempt started from a stale clone — local branch behind origin by 5 commits (Dec 9 enrichment/refresh/digest plus Dec 10 enrichment/refresh), triggering non-fast-forward on initial push plus a transient credential-service 503 before that. Reset local branch hard to origin/main and re-applied changes cleanly. Today's AM file (Dec 10) now present with 5 Tier-2 items: cursor-renamed-grok-build-multiplayer-cloud-agents-dec7-2026, ai2-molmoweb-2-open-visual-web-agents-dec2-2026, neurips-2026-ai-verifiable-coding-workshop-vericodegen-dec13, broadcom-q4-fy2026-ai-chip-revenue-22b-dec10-2026, nvidia-10q-sec-doj-commerce-investigations-dec10-2026 — no ID collisions with the 7 PM items, no promotion applied. DNS resolution still blocked for most sites (simonwillison.net, blog.neurips.cc, blogs.nvidia.com, openai.com returned ENOTFOUND on WebFetch); successful WebFetch on anthropic.com only, which confirmed the Dec 5 joint statement. Research via WebSearch (14 queries across model releases, AI policy, NeurIPS awards, funding, dev tools, hardware). Added 7 items (2 Tier 1, 2 Tier 2, 3 Tier 3). Tier 1: (1) NeurIPS 2026 Best Paper awards announced Dec 8 in Sydney — NVIDIA Nemotron-Cascade (14B) wins a Main Track Best Paper for a cascaded-RL post-training recipe beating DeepSeek-R1-0528 671B on LiveCodeBench v5 (77.5 vs 74.8) and v6 (74.6 vs 73.3); five Best Papers and four Runner-Ups selected from 30,709 submissions; attribution rests on NVIDIA blog and secondary coverage while the NeurIPS awards detail page caught up. (2) Anthropic/OpenAI Dec 5 joint statement that unreleased AI models independently discovered mathematical weaknesses in some internet cryptography, paired with the Dec 2 eight-company (Amazon/Anthropic/Apple/Cloudflare/Google/Microsoft/OpenAI/Oracle) PQC migration joint statement — PQC migration pulled to H1 2027, methods and timelines withheld, model-level safeguards added; first public frontier-lab cryptanalytic result of real internet cryptography. Tier 2: (3) NeurIPS 2026 Sejnowski-Hinton Prize to the 2017 EWC paper (Kirkpatrick, Hadsell et al, DeepMind), 50K+ citations, announced Dec 7 Sydney with award session Thu Dec 10 1:30-2:00 PM AEDT. (4) NVIDIA Nemotron-Labs-Sigma continuous-diffusion LM family (3B/8B, 14 open checkpoints) surfaced at NeurIPS — self-speculative drafting with shared backbone, 3.46x avg throughput speed-up on 8B (up to 4.20x on GB200); original release late November with NeurIPS exposure this week. Tier 3: (5) NeurIPS 2026 Sydney tutorials program Dec 7 — 12 of 19 accepted tutorials at Sydney covering representation learning, reasoning distillation, neuro-symbolic+LLM; main conference Dec 6-12. Distinct from the AM's Vericodegen workshop item which is a separate NeurIPS event. (6) DatologyAI $100M Series B at $1B valuation Dec 7 (Bain Capital Ventures, NEA), ARR $3M→$30M in 2026 self-reported. (7) Brain Co $150M Series B at $1B Dec 8 (Kleiner Perkins), auditable AI agents for regulated industries; cross-source confirmation still thin. hero_image null across all items — DNS-blocked environment can't verify URLs or extract og:image reliably."
+    },
+    {
       "run_id": "2026-12-10T12:00:00Z-refresh",
       "phase": "refresh",
       "status": "success",

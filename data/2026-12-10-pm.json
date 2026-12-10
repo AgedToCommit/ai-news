@@ -1,0 +1,164 @@
+{
+  "snapshot_id": "2026-12-10-pm",
+  "snapshot_type": "pm",
+  "calendar_date": "2026-12-10",
+  "generated_at": "2026-12-10T18:00:00Z",
+  "generated_at_local": "2026-12-10T13:00:00-05:00",
+  "phase_history": [
+    { "phase": "digest", "ran_at": "2026-12-10T18:00:00Z", "duration_ms": 1800000 }
+  ],
+  "tier_counts": { "1": 2, "2": 2, "3": 3 },
+  "items": [
+    {
+      "id": "neurips-2026-best-paper-awards-nemotron-cascade-dec8-2026",
+      "tier": 1,
+      "title": "NeurIPS 2026 announces Best Paper awards December 8 in Sydney — NVIDIA's Nemotron-Cascade (14B) wins a Main Track Best Paper for a cascaded-RL post-training recipe that beats DeepSeek-R1-0528 671B on LiveCodeBench v5 (77.5% vs 74.8%) and v6 (74.6% vs 73.3%); other Main Track winners include 'Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds' and 'MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting', with runner-ups on evaluation-artifact detection and the HABIT robot manipulation dataset; selected from 30,709 valid Main Track submissions",
+      "summary": "The NeurIPS 2026 Best Paper awards were announced December 8 at the Sydney main site, with five Best Paper Awards and four Runner-Up awards selected from 30,709 valid Main Track submissions. The highest-profile winner is NVIDIA's 'Nemotron-Cascade', which introduces cascaded reinforcement-learning stages that train one domain at a time instead of blending all domains into a single pass. Its 14B-parameter Nemotron-Cascade-14B-Thinking posts 77.5% on LiveCodeBench v5 and 74.6% on v6, ahead of the 671B DeepSeek-R1-0528 (74.8% v5 / 73.3% v6). Other winners cover representation geometry on Riemannian and statistical manifolds, wildlife movement forecasting, and robot manipulation (HABIT). TechTimes noted that NeurIPS's awards detail page was still unpopulated as of Monday afternoon ET, so the Nemotron-Cascade attribution rests on NVIDIA's own confirmation plus secondary coverage; the NeurIPS blog post is the primary source.",
+      "link": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+      "why_it_matters": "This is the clearest public evidence this year that cascade-style post-training with carefully staged RL closes most of the capability gap between a 14B model and a 671B teacher on real coding benchmarks. If that recipe generalizes, it changes which models are practical to run locally for coding work — your HTML/CSS/Python workflow could plausibly be served by a model that fits on a single consumer GPU rather than a hosted frontier model, and the award signals the research community thinks the result is real rather than a benchmark artifact.",
+      "why_it_matters_brief": "A 14B NVIDIA model beat DeepSeek-R1 671B on LiveCodeBench v5 and v6 using cascaded RL — clearest sign yet that staged post-training closes most of the small-vs-frontier coding gap.",
+      "source": { "name": "NeurIPS Blog", "type": "scrape", "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "NVIDIA Blog", "url": "https://blogs.nvidia.com/blog/open-models-icml-2026/", "take": "NVIDIA confirms the Best Paper win and ties it to a broader open-model showing at NeurIPS alongside Nemotron-Cascade, Cosmos, and STRATA families." },
+        { "source": "TechTimes", "url": "https://www.techtimes.com/articles/332337/20261208/neurips-2026-best-paper-report-nvidia-14b-model-beats-its-671b-teacher-5-14-benchmarks.htm", "take": "Reports the 14B-beats-671B framing on LiveCodeBench and notes the NeurIPS awards detail page had not yet listed Nemotron-Cascade as of Monday afternoon ET." },
+        { "source": "CryptoBriefing", "url": "https://cryptobriefing.com/nvidia-open-models-neurips-2026/", "take": "Frames the win as part of NVIDIA's open-models push at NeurIPS 2026." }
+      ]
+    },
+    {
+      "id": "anthropic-openai-pre-release-models-crypto-weakness-joint-statement-dec5-2026",
+      "tier": 1,
+      "title": "Anthropic and OpenAI release joint statement December 5 that their unreleased AI models independently discovered mathematical weaknesses in some cryptography protecting internet traffic — no immediate public threat and NIST post-quantum standards unaffected per the companies; migration to PQC accelerated to first half of 2027, methods and discovery timelines withheld, model-level safeguards added to prevent further cryptanalytic uplift; paired with the December 2 eight-company (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) joint statement backing the US government's December 2 call for faster PQC rollout based on NIST standards",
+      "summary": "Anthropic and OpenAI published a short joint statement on December 5 saying researchers at each company, independently, found weaknesses in some cryptography that protects internet traffic while testing unreleased AI models. Both companies characterize the flaws as mathematical rather than implementation bugs, say the findings are not an immediate threat to the public, and state that NIST's post-quantum standards are unaffected; they add that the weaknesses are unrelated to Anthropic's recent lattice-cryptography papers. The companies coordinated disclosure with the US government, which referenced the findings in its own December 2 announcement, and they are now accelerating migration to post-quantum cryptography to the first half of 2027 — with critical systems earlier — restricting access to the research, declining to publish methods or discovery timelines, and adding safeguards so the models themselves don't help develop new attacks on widely used cryptography. On December 2, eight companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle — put their names to a single-paragraph joint statement backing a US government call for faster PQC migration based on NIST standards. TechCrunch and CyberScoop have the clearest secondary coverage; CyberScoop frames the Dec 5 statement as the Dec 2 announcement's trigger.",
+      "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "why_it_matters": "This is the first time frontier labs have publicly disclosed that pre-release models produced novel cryptanalytic results on real internet cryptography, strong enough to prompt a coordinated government disclosure and migration push. The policy posture — share enough to justify the ask, withhold methods and models, add model-level safeguards against follow-on work — is the template other labs will likely copy when dual-use capability lands before mitigations. For Gabe, it's the clearest 'models did something load-bearing in the real world that only AIs could have done quickly' moment of 2026.",
+      "why_it_matters_brief": "Pre-release Anthropic and OpenAI models independently found weaknesses in real internet cryptography — first public frontier-lab cryptanalytic result, prompting coordinated government push for faster PQC migration.",
+      "source": { "name": "Anthropic News", "type": "scrape", "url": "https://www.anthropic.com/news/joint-statement-cryptography" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "OpenAI", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/", "take": "Publishes the Dec 2 eight-company joint statement under its own masthead; the discovered-weaknesses detail is confined to the separate Dec 5 release." },
+        { "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/", "take": "Reports that both labs emphasize the no-immediate-threat framing while pulling PQC migration into 2027 from previously multi-year timelines." },
+        { "source": "CyberScoop", "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/", "take": "Frames the Dec 5 statement as the trigger for the Dec 2 eight-company announcement rather than a parallel event." },
+        { "source": "YourStory", "url": "https://yourstory.com/2026/12/anthropic-amazon-openai-google-microsoft-make-joint-statement-on-higher-digital-security-standards", "take": "Covers the eight-company lineup and the single-paragraph structure of the Dec 2 statement." }
+      ]
+    },
+    {
+      "id": "neurips-sejnowski-hinton-prize-elastic-weight-consolidation-dec7-2026",
+      "tier": 2,
+      "title": "NeurIPS 2026 awards the Sejnowski-Hinton Prize to the 2017 PNAS paper 'Overcoming catastrophic forgetting in neural networks' by Kirkpatrick, Hadsell and co-authors at DeepMind — introduced Elastic Weight Consolidation (EWC), cited over 50,000 times; announced Dec 7 in Sydney, award talk Thu Dec 10 1:30-2:00 PM AEDT",
+      "summary": "The NeurIPS 2026 Sejnowski-Hinton Prize — awarded annually to a paper judged to have had substantial lasting influence on the NeurIPS community — went to 'Overcoming catastrophic forgetting in neural networks' (Kirkpatrick et al., PNAS 2017), the DeepMind paper that introduced Elastic Weight Consolidation (EWC). EWC adds a quadratic penalty during continual training that slows updates to weights identified as important for prior tasks (using the Fisher information matrix as an importance measure), letting a single network learn a sequence of tasks without wiping out earlier ones. The citation notes the paper has been cited over 50,000 times. NeurIPS announced the award on December 7 during the Sydney main site; HPCwire reports the award talk is scheduled Thursday December 10, 1:30-2:00 PM AEDT in Sydney. The award is separate from the Best Paper awards announced the following day.",
+      "link": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/",
+      "why_it_matters": "Catastrophic forgetting — a network losing an earlier skill when it is trained on a new one — is still a core unsolved problem in continual learning, and EWC remains one of the cleanest and most-cited baselines. If you're building anything that fine-tunes or adapts models over time, EWC is one of the half-dozen technique names you should recognize when you read about continual learning — and the prize is a signal that the research community still regards it as the method to beat rather than a historical curiosity.",
+      "why_it_matters_brief": "The 2017 paper that introduced Elastic Weight Consolidation wins NeurIPS's top test-of-time prize — a reminder that continual learning without forgetting is still a core unsolved problem.",
+      "source": { "name": "NeurIPS Blog", "type": "scrape", "url": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "HPCwire", "url": "https://www.hpcwire.com/off-the-wire/neurips-awards-sejnowski-hinton-prize-for-research-on-catastrophic-forgetting-in-neural-networks/", "take": "Press summary notes the Sydney award session is scheduled Thu Dec 10 1:30-2:00 PM AEDT and gives the full DeepMind co-author list." }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-labs-sigma-continuous-diffusion-language-model-dec2026",
+      "tier": 2,
+      "title": "NVIDIA Nemotron-Labs-Sigma continuous-diffusion language model family showcased at NeurIPS 2026 — 3B and 8B open checkpoints (14 released, Hugging Face); denoises blocks of compact continuous token embeddings instead of masked tokens; shared backbone with an autoregressive stream so the diffusion model drafts blocks the AR stream verifies (self-speculative decoding built into pretraining); 3.46x average throughput speed-up over AR decoding on 8B (up to 4.20x) on NVIDIA GB200; outperforms same-size masked-diffusion and AR baselines in diffusion mode after pretraining and SFT, most consistent gains on coding",
+      "summary": "Nemotron-Labs-Sigma is NVIDIA's continuous-diffusion language model family — a Ministral-style decoder-only Transformer with grouped-query attention, SwiGLU and rotary embeddings, warm-started from about 1T autoregressive tokens, then trained with about 0.3T tokens of diffusion training. The family ships as 14 open checkpoints at 3B and 8B. Unlike masked-diffusion LMs, Sigma denoises compact continuous token embeddings in blocks, and it shares its backbone across both diffusion and AR decoding streams so the diffusion model can draft blocks that the AR stream then verifies — reproducing greedy autoregressive outputs while running faster, a self-speculative decoding pattern baked into pretraining rather than bolted on. On GB200, the 8B variant posts a 3.46x average throughput speed-up over autoregressive decoding and up to 4.20x in the best case. In diffusion mode, Sigma 3B/8B outperforms same-size masked-diffusion and autoregressive baselines after both pretraining and supervised fine-tuning, with the most consistent gains on coding. Sigma was originally released in late November and showcased at NVIDIA's NeurIPS 2026 booth and workshops this week alongside Nemotron-Cascade and the STRATA family.",
+      "link": "https://research.nvidia.com/labs/genair/sigma/",
+      "why_it_matters": "Continuous-diffusion text generation is one of the few serious alternatives to the autoregressive stack — the 3-4x throughput numbers are the headline, but the self-speculative drafting pattern (one backbone, two decoding modes, the fast one proposes and the slow one verifies) is what's actually worth knowing about. It is the same shape as the draft-and-verify speculative decoding you have seen elsewhere, except pretrained in rather than stitched together at inference time. If you're curious what non-autoregressive text generation looks like once it crosses the 'not just a demo' line, this is the clearest open example at 3B-8B scale.",
+      "why_it_matters_brief": "Open 3B and 8B diffusion LMs from NVIDIA share a backbone with autoregressive decoding — 3.46x average throughput on 8B via self-speculative drafting, first solid diffusion-vs-AR coding win at this size.",
+      "source": { "name": "NVIDIA Research", "type": "scrape", "url": "https://research.nvidia.com/labs/genair/sigma/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "MarkTechPost", "url": "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/", "take": "Reports Sigma-8B base averages 71.16 across evals vs 70.22 for the earlier NLD-8B tri-mode model, and summarizes the 14-checkpoint Hugging Face release." },
+        { "source": "arXiv", "url": "https://arxiv.org/pdf/2610.02665", "take": "The Large Language Continuous Diffusion Models paper with the full training recipe and throughput numbers." }
+      ]
+    },
+    {
+      "id": "neurips-2026-sydney-tutorials-program-dec7-2026",
+      "tier": 3,
+      "title": "NeurIPS 2026 opens its Sydney site tutorial day December 7 with 12 tutorials — including Yi Ma, Qing Qu and Peng Wang on 'Principles of Deep Representation Learning via Low-Dimensional Models'; Akhil Arora and Vishrav Chaudhary on 'Distilling Reasoning: From Chain-of-Thought to Agentic Capabilities in Smaller Models'; Haoxuan Li, Lan-Zhe Guo and Wang-Zhou Dai on 'Neuro-Symbolic Learning in the Era of Large Language Models'; 19 total tutorials accepted from 62 submissions, 12 at Sydney, 4 at Paris, 3 at Atlanta; main Sydney conference runs Dec 6-12",
+      "summary": "NeurIPS 2026 kicked off its tutorial program Monday December 7 with 12 tutorials at the Sydney site, out of 19 accepted from 62 submissions — the remaining 4 are at Paris and 3 at Atlanta, which run in parallel. The Sydney slate pairs well with this week's headline paper awards: 'Principles of Deep Representation Learning via Low-Dimensional Models' (Yi Ma, Qing Qu, Peng Wang) carries a classical geometric thread into representation learning; 'Distilling Reasoning: From Chain-of-Thought to Agentic Capabilities in Smaller Models' (Akhil Arora, Vishrav Chaudhary) covers techniques for carrying reasoning quality from large teachers down to small student models (the exact pattern Nemotron-Cascade uses); 'Neuro-Symbolic Learning in the Era of Large Language Models' (Haoxuan Li, Lan-Zhe Guo, Wang-Zhou Dai) covers where symbolic constraints, programs and knowledge graphs plug back into LLM pipelines. The Sydney main conference runs December 6-12, with videos posted to the NeurIPS virtual site after.",
+      "link": "https://blog.neurips.cc/2026/09/29/neurips-2026-tutorial-announcement/",
+      "why_it_matters": "NeurIPS tutorials are consistently the best way into topics that are moving fast — the reasoning-distillation tutorial in particular is the counterpart to this week's Nemotron-Cascade Best Paper, and the neuro-symbolic tutorial covers the slice of agentic work where LLMs talk to constraint solvers and symbolic programs. Both get posted on the NeurIPS virtual site after the conference and are a cheap way to catch up on where a subfield actually stood in late 2026, as opposed to what Twitter thought it did.",
+      "why_it_matters_brief": "NeurIPS 2026 Sydney tutorials open Dec 7 — reasoning-distillation and neuro-symbolic-plus-LLM sessions mirror the week's headline paper awards; videos post on the conference site after.",
+      "source": { "name": "NeurIPS Blog", "type": "scrape", "url": "https://blog.neurips.cc/2026/09/29/neurips-2026-tutorial-announcement/" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": []
+    },
+    {
+      "id": "datologyai-100m-series-b-1b-valuation-training-data-curation-dec7-2026",
+      "tier": 3,
+      "title": "DatologyAI raises $100M Series B at $1B valuation December 7 — training-data curation startup, co-led by Bain Capital Ventures and NEA; company says ARR climbed from just under $3M at the start of 2026 to more than $30M (self-reported), sold to enterprises training their own in-house models rather than using hosted frontier APIs",
+      "summary": "DatologyAI, a training-data curation startup, announced a $100 million Series B on December 7 at a $1 billion valuation, co-led by Bain Capital Ventures and New Enterprise Associates. Per Unite.AI, the company says its annual recurring revenue climbed from just under $3 million at the start of 2026 to more than $30 million over the course of the year, sold primarily to enterprises training or fine-tuning their own models on in-house data rather than relying only on hosted frontier APIs. Those growth figures are company-reported and have not been independently verified. SiliconANGLE has the fullest product writeup, framing the pitch as 'help enterprises train their own AI models' and placing the raise against the backdrop of frontier-API saturation among large buyers.",
+      "link": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/",
+      "why_it_matters": "This is one more concrete data point that 'curate your own training corpus and then train or fine-tune your own model' is a line of business large enough to support a unicorn — a bet that enterprises keep moving off pure API usage and into model customization. If you ever want to understand how the model-weights-vs-API debate actually plays out in 2027, the shape of companies like DatologyAI is where the answer lives: data is the moat, not the weights themselves.",
+      "why_it_matters_brief": "Training-data curation startup goes from ~$3M to $30M ARR in 2026 and hits unicorn status — concrete evidence that 'enterprises training their own models' is a real line of business, not just a thesis.",
+      "source": { "name": "SiliconANGLE", "type": "scrape", "url": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "Unite.AI", "url": "https://unite.ai/datologyai-raises-100m-series-b-at-1b-valuation-to-fund-ai-expansion", "take": "Reports the ARR jump from under $3M to over $30M in 2026 and frames the raise around enterprise-trained models vs. hosted APIs." },
+        { "source": "The Star", "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation", "take": "Reuters wire version confirms the lead investors and the $1B post-money valuation." }
+      ]
+    },
+    {
+      "id": "brain-co-150m-series-b-1b-valuation-auditable-ai-agents-dec8-2026",
+      "tier": 3,
+      "title": "Brain Co raises $150M Series B at $1B valuation December 8 led by Kleiner Perkins — two-year-old San Francisco firm building secure, auditable AI agents for insurers, banks, real-estate firms, and state and local governments (regulated-industry agent stack)",
+      "summary": "Brain Co, a two-year-old San Francisco startup building secure, auditable AI agents for regulated industries, announced a $150 million Series B on December 8 at a $1 billion valuation, led by Kleiner Perkins. The company focuses on insurance, financial institutions, real estate, and state and local governments — regulated buyers who need traceable, reviewable agent actions rather than best-effort chat with human-in-the-loop as an afterthought. Dealroom's post on the raise frames the product as a regulated-industry agent stack rather than a general-purpose assistant; cross-source confirmation is still thin, so the Series B size and investor list come mostly from Dealroom at this point.",
+      "link": "https://dealroom.co/news/180078-brain-co-lands-150m-series-b-at-1b-valuation-to-scale-ai-agents/",
+      "why_it_matters": "'Auditable' and 'regulated-industry' agents are the second half of the agent market — the part that does not live in a Cursor-style IDE but in claims processing, loan origination, and permitting. The valuation on a two-year-old company shows how fast that segment is being priced, somewhat independent of where the frontier models themselves go. For a HTML/CSS/Python hobbyist it's a useful contrast point to all the IDE-agent coverage: the business cases are structurally different.",
+      "why_it_matters_brief": "Two-year-old startup hits unicorn status on auditable agents for insurance, banking and government — the second half of the agent market, where chat-first tools don't play.",
+      "source": { "name": "Dealroom", "type": "scrape", "url": "https://dealroom.co/news/180078-brain-co-lands-150m-series-b-at-1b-valuation-to-scale-ai-agents/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": []
+    }
+  ],
+  "dropped_in_phase": []
+}
