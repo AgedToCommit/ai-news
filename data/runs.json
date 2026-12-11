@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-11T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-11T06:15:00Z",
+      "ended_at": "2026-12-11T06:30:00Z",
+      "wall_time_ms": 900000,
+      "tokens_used": 52000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 34000,
+        "curation": 14500,
+        "output_write": 3000
+      },
+      "fetches_made": 9,
+      "items_input": 7,
+      "items_output": 8,
+      "items_added": 2,
+      "items_kept": 6,
+      "items_dropped": 1,
+      "snapshot_written": "2026-12-11-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Fri Dec 11 2026. Primary input: yesterday's 2026-12-10-pm.json (7 items). Sub-task 1 (prune+enrich): kept 6 of 7 with meaningful new context; dropped 1 (neurips-2026-sydney-tutorials-program-dec7-2026 — stale schedule item four days past, nothing new surfaced). Enrichments: (1) nemotron-cascade — added arXiv ID 2512.13607v1 (originally posted Dec 15 2025), NeurIPS oral page, authors' own caveat about benchmark regressions and conflicting-reward degradation. (2) anthropic-openai-cryptography — added FT reporting that NSA Dec 2 directive followed private lab disclosures and that findings did not compromise RSA-2048 (both unconfirmed by companies), cryptographer Alfred Menezes's public 128-bit curve speculation, note that methods and affected algorithms remain officially undisclosed. (3) sejnowski-hinton-prize-EWC — added Raia Hadsell's 'remains unsolved a decade later' quote on receiving the award, and the 'EWC Done Right' CVPR 2026 critique (arXiv:2603.18596) as a technical counterpoint. (4) nemotron-labs-sigma — added specific benchmark figures (8B base ~88.6 GSM8K, ~65.1 HumanEval, ~17.0 AIME 2025 showing competition-math weakness) and NVIDIA-GPU-only access caveat. (5) datologyai — added Battery Ventures and HRT Ventures as new investors, Amplify/Felicis/Radical returning, ~75 employees doubling by end-2027, ~$157M total funding, and Unite.AI detail that Series B is explicitly pointed at video/audio/robotics data. (6) brain-co — added Kleiner Perkins' Ilya Fushman joining board, Bezos Expeditions/Uncork/Diffusion/Audacious participation, 5x step-up from Sep 2025 $30M Series A. Sub-task 2 (late-breaking): added 2 items. (7) google-nano-banana-3-layered-image-editing-dec8-2026 (Tier 2, US) — Google released Nano Banana 3 (Gemini 3 Pro Image) Dec 8 with layered image editing, transparent PNG/SVG output, 8K upscaling; missed by Dec 10 digest due to DNS-blocked environment; Gemini-app and API ('gemini-nano-banana-3') access; Google's precise-edit eval 0.824 vs 0.701 (Google-measured). (8) openai-gpt5-o3-api-deprecation-shutdown-dec11-2026 (Tier 2, US) — OpenAI shuts off older GPT-5 and o3 API snapshots TODAY per official deprecations page (developers.openai.com/api/docs/deprecations); affected IDs include gpt-5-2025-08-07, gpt-5-pro-2025-10-06, gpt-5-mini-2025-08-07, gpt-5-nano-2025-08-07, o3-2025-04-16, o3-pro-2025-04-16; official replacements per OpenAI docs: gpt-5.6-sol (incl. reasoning.mode=pro for gpt-5-pro), gpt-5.6-terra (mini), gpt-5.6-luna (nano); six-month notice from June 11; ChatGPT subs unaffected; flagged third-party summaries using gpt-6.2-sol / gpt-6.1-sol as conflicting with OpenAI's own page. 9 WebSearch queries used, no successful WebFetch (DNS still blocked). hero_image null across all items — environment can't verify URLs reliably. Final tier counts: 2 Tier 1, 4 Tier 2, 2 Tier 3."
+    },
+    {
       "run_id": "2026-12-10T18:00:00Z-digest",
       "phase": "digest",
       "status": "success",
