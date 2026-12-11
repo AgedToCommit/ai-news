@@ -1,0 +1,222 @@
+{
+  "snapshot_id": "2026-12-11-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-11",
+  "generated_at": "2026-12-11T06:30:00Z",
+  "generated_at_local": "2026-12-11T01:30:00-05:00",
+  "phase_history": [
+    { "phase": "enrichment", "ran_at": "2026-12-11T06:30:00Z", "duration_ms": 900000 }
+  ],
+  "tier_counts": { "1": 2, "2": 4, "3": 2 },
+  "items": [
+    {
+      "id": "neurips-2026-best-paper-awards-nemotron-cascade-dec8-2026",
+      "tier": 1,
+      "title": "NeurIPS 2026 Best Paper awards (announced Dec 8, Sydney) — NVIDIA's Nemotron-Cascade (14B) wins a Main Track Best Paper for a cascaded-RL post-training recipe that beats DeepSeek-R1-0528 671B on LiveCodeBench v5 (77.5% vs 74.8%) and v6 (74.6% vs 73.3%); paper (arXiv 2512.13607v1, originally posted Dec 15 2025) documents SFT followed by separate RL stages, one domain at a time; authors note some benchmark regressions and warn that conflicting rewards can still degrade previously learned capabilities; other Main Track winners cover representation geometry on Riemannian and statistical manifolds, wildlife movement forecasting (MOVEBENCH), and the HABIT robot manipulation dataset; selected from 30,709 valid Main Track submissions",
+      "summary": "The NeurIPS 2026 Best Paper awards were announced December 8 at the Sydney main site, with five Best Paper Awards and four Runner-Up awards selected from 30,709 valid Main Track submissions. The highest-profile winner is NVIDIA's 'Nemotron-Cascade' (arXiv 2512.13607v1, originally posted Dec 15 2025), which introduces cascaded reinforcement-learning stages that follow supervised fine-tuning and train one domain at a time instead of blending all domains into a single pass. Its 14B-parameter Nemotron-Cascade-14B-Thinking posts 77.5% on LiveCodeBench v5 and 74.6% on v6, ahead of the 671B DeepSeek-R1-0528 (74.8% v5 / 73.3% v6). These are author-reported numbers; the paper also documents some benchmark regressions and warns that conflicting rewards can still cause previously learned capabilities to deteriorate — a caveat worth keeping in mind until independent replications land. Other winners cover representation geometry on Riemannian and statistical manifolds, wildlife movement forecasting (MOVEBENCH), and robot manipulation (HABIT). AlphaSignal and emergent.sh carry the fullest secondary coverage; the NeurIPS virtual site hosts an oral session page for the talk (neurips.cc/virtual/2026/oral/155023) and NVIDIA hosts the paper PDF.",
+      "link": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+      "why_it_matters": "This is the clearest public evidence this year that cascade-style post-training with carefully staged RL closes most of the capability gap between a 14B model and a 671B teacher on real coding benchmarks — and the arXiv ID (2512.13607v1) plus NeurIPS oral page means the paper itself is now easy to read. The authors' own caveat about conflicting rewards degrading previously learned skills is worth noting: the recipe is not magic, and it only works with careful domain ordering. If it generalizes, it changes which models are practical to run locally for coding work — your HTML/CSS/Python workflow could plausibly be served by a model that fits on a single consumer GPU rather than a hosted frontier model.",
+      "why_it_matters_brief": "A 14B NVIDIA model beat DeepSeek-R1 671B on LiveCodeBench v5/v6 using cascaded RL — clearest sign yet that staged post-training closes most of the small-vs-frontier coding gap, caveats and all.",
+      "source": { "name": "NeurIPS Blog", "type": "scrape", "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added arXiv ID 2512.13607v1 (originally posted Dec 15 2025), noted authors' own caveat about benchmark regressions and conflicting-reward degradation, added NeurIPS oral page link; updated brief" }
+      ],
+      "takes": [
+        { "source": "NVIDIA Research", "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade", "take": "NVIDIA hosts the paper PDF and a landing page for Nemotron-Cascade; a Nemotron-Cascade-2 follow-up page already exists, pointing to a next-iteration post-training recipe with multi-domain on-policy distillation." },
+        { "source": "NVIDIA Blog", "url": "https://blogs.nvidia.com/blog/open-models-icml-2026/", "take": "NVIDIA confirms the Best Paper win and ties it to a broader open-model showing at NeurIPS alongside Nemotron-Cascade, Cosmos, and STRATA families." },
+        { "source": "AlphaSignal", "url": "https://alphasignal.ai/news/nvidia-s-nemotron-cascade-14b-beats-a-671b-model-on-coding-benchmarks", "take": "Clean summary of the 14B-beats-671B framing with the full benchmark table." },
+        { "source": "TechTimes", "url": "https://www.techtimes.com/articles/332337/20261208/neurips-2026-best-paper-report-nvidia-14b-model-beats-its-671b-teacher-5-14-benchmarks.htm", "take": "Reports the 14B-beats-671B framing on LiveCodeBench and notes the NeurIPS awards detail page had not yet listed Nemotron-Cascade as of Monday afternoon ET." },
+        { "source": "CryptoBriefing", "url": "https://cryptobriefing.com/nvidia-open-models-neurips-2026/", "take": "Frames the win as part of NVIDIA's open-models push at NeurIPS 2026." }
+      ]
+    },
+    {
+      "id": "anthropic-openai-pre-release-models-crypto-weakness-joint-statement-dec5-2026",
+      "tier": 1,
+      "title": "Anthropic and OpenAI release joint statement December 5 that their unreleased AI models independently discovered mathematical weaknesses in some cryptography protecting internet traffic — no immediate public threat and NIST post-quantum standards unaffected per the companies; migration to PQC accelerated to first half of 2027, methods and discovery timelines withheld, model-level safeguards added to prevent further cryptanalytic uplift; Financial Times reported (unconfirmed by the companies) that NSA's December 2 directive urging faster migration followed private disclosures by the two labs and that the findings did not compromise RSA-2048; cryptographer Alfred Menezes speculated publicly the weakness may involve a 128-bit elliptic curve; eight-company (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) joint statement on Dec 2 backed the US government call",
+      "summary": "Anthropic and OpenAI published a short joint statement on December 5 saying researchers at each company, independently, found weaknesses in some cryptography that protects internet traffic while testing unreleased AI models. Both companies characterize the flaws as mathematical rather than implementation bugs, say the findings are not an immediate threat to the public, and state that NIST's post-quantum standards are unaffected; they add that the weaknesses are unrelated to Anthropic's November 30 lattice-cryptography papers. The Financial Times reported (not confirmed by either company) that the NSA's December 2 directive urging faster migration followed private disclosures by OpenAI and Anthropic, and that the findings did not compromise RSA-2048; cryptographer Alfred Menezes has publicly speculated the weakness may involve a 128-bit elliptic curve, though the companies have not confirmed which algorithms are affected or whether both labs found the same flaw. Both companies accelerated their own PQC migration to the first half of 2027 (critical systems earlier), restricted access to the research, declined to publish methods or discovery timelines, and added safeguards so the models themselves don't help develop new attacks on widely used cryptography. On December 2, eight companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle — put their names to a single-paragraph joint statement backing the US government call. BankInfoSecurity, eWeek, and PostQuantum.com have the fullest secondary coverage so far; the methods and affected algorithms remain officially undisclosed.",
+      "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "why_it_matters": "This is the first time frontier labs have publicly disclosed that pre-release models produced novel cryptanalytic results on real internet cryptography, strong enough to prompt a coordinated government disclosure and migration push. The FT's reporting that NSA's Dec 2 directive was triggered by these specific private disclosures is a load-bearing detail — it moves this from 'labs doing math' to 'labs materially changed US cybersecurity policy in a week'. The policy posture — share enough to justify the ask, withhold methods and models, add model-level safeguards against follow-on work — is the template other labs will likely copy when dual-use capability lands before mitigations. For Gabe, it's the clearest 'models did something load-bearing in the real world that only AIs could have done quickly' moment of 2026.",
+      "why_it_matters_brief": "Pre-release Anthropic/OpenAI models independently found weaknesses in real internet cryptography — per the FT, the trigger for NSA's Dec 2 PQC migration directive, and the first public frontier-lab cryptanalytic result.",
+      "source": { "name": "Anthropic News", "type": "scrape", "url": "https://www.anthropic.com/news/joint-statement-cryptography" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added FT reporting that NSA Dec 2 directive followed private lab disclosures and that findings did not compromise RSA-2048 (both unconfirmed by companies), added Menezes 128-bit curve speculation, noted methods and affected algorithms remain officially undisclosed; updated brief" }
+      ],
+      "takes": [
+        { "source": "OpenAI", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/", "take": "Publishes the Dec 2 eight-company joint statement under its own masthead; the discovered-weaknesses detail is confined to the separate Dec 5 release." },
+        { "source": "TechCrunch", "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/", "take": "Reports that both labs emphasize the no-immediate-threat framing while pulling PQC migration into 2027 from previously multi-year timelines." },
+        { "source": "CyberScoop", "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/", "take": "Frames the Dec 5 statement as the trigger for the Dec 2 eight-company announcement rather than a parallel event." },
+        { "source": "eWeek", "url": "https://www.eweek.com/news/openai-anthropic-post-quantum-migration/", "take": "Emphasizes the pull-forward from previously multi-year PQC timelines to H1 2027." },
+        { "source": "BankInfoSecurity", "url": "https://www.bankinfosecurity.com/openai-anthropic-uncover-cryptographic-weaknesses-a-33630", "take": "Security-press framing of the disclosure and the coordinated government response." },
+        { "source": "PostQuantum.com", "url": "https://postquantum.com/post-quantum/anthropic-openai-cryptography-weaknesses", "take": "Cites cryptographer Alfred Menezes's speculation that the weakness may involve a 128-bit elliptic curve, and references the FT's claim (uncredited by the companies) that RSA-2048 was not compromised." }
+      ]
+    },
+    {
+      "id": "neurips-sejnowski-hinton-prize-elastic-weight-consolidation-dec7-2026",
+      "tier": 2,
+      "title": "NeurIPS 2026 awards the Sejnowski-Hinton Prize to the 2017 PNAS paper 'Overcoming catastrophic forgetting in neural networks' by Kirkpatrick, Hadsell and co-authors at DeepMind — introduced Elastic Weight Consolidation (EWC), cited over 50,000 times; announced Dec 7 in Sydney, award talk Thu Dec 10 1:30-2:00 PM AEDT; coauthor Raia Hadsell on the award: 'I wish I could say that this paper solved continual learning, but at least I know it's a tough problem given that it remains unsolved a decade later'; a March 2026 CVPR paper ('EWC Done Right', arXiv 2603.18596) argues the original EWC has 'consistently shown suboptimal performance' and proposes a fix",
+      "summary": "The NeurIPS 2026 Sejnowski-Hinton Prize — awarded annually to a paper judged to have had substantial lasting influence on the NeurIPS community — went to 'Overcoming catastrophic forgetting in neural networks' (Kirkpatrick et al., PNAS 2017), the DeepMind paper that introduced Elastic Weight Consolidation (EWC). EWC adds a quadratic penalty during continual training that slows updates to weights identified as important for prior tasks (using the Fisher information matrix as an importance measure), letting a single network learn a sequence of tasks without wiping out earlier ones. The citation notes the paper has been cited over 50,000 times; the NeurIPS announcement frames EWC as translating the neuroscience idea of selective synaptic consolidation into a scalable algorithm, and links synaptic consolidation to Bayesian inference. Coauthor Raia Hadsell said on receiving the award: 'I wish I could say that this paper solved continual learning, but at least I know it's a tough problem given that it remains unsolved a decade later.' A March 2026 CVPR paper ('EWC Done Right', arXiv:2603.18596) argues the original EWC has 'consistently shown suboptimal performance' and proposes a reformulation — a useful technical counterpoint to the retrospective framing. HPCwire has the award talk time (Thu Dec 10, 1:30-2:00 PM AEDT Sydney).",
+      "link": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/",
+      "why_it_matters": "Catastrophic forgetting — a network losing an earlier skill when it is trained on a new one — is still a core unsolved problem in continual learning, and EWC remains one of the cleanest and most-cited baselines. Hadsell's own 'remains unsolved a decade later' line is the honest summary of where the field actually sits. If you're building anything that fine-tunes or adapts models over time, EWC is one of the half-dozen technique names you should recognize when you read about continual learning — and the 'EWC Done Right' critique is a reminder that even award-winning baselines get revisited and improved.",
+      "why_it_matters_brief": "The 2017 EWC paper wins NeurIPS's top test-of-time prize; coauthor Hadsell: 'remains unsolved a decade later' — continual learning without forgetting is still a core open problem.",
+      "source": { "name": "NeurIPS Blog", "type": "scrape", "url": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added Raia Hadsell's 'remains unsolved a decade later' quote on the award; added 'EWC Done Right' CVPR 2026 critique (arXiv:2603.18596) as a technical counterpoint; updated brief" }
+      ],
+      "takes": [
+        { "source": "HPCwire", "url": "https://www.hpcwire.com/off-the-wire/neurips-awards-sejnowski-hinton-prize-for-research-on-catastrophic-forgetting-in-neural-networks/", "take": "Press summary notes the Sydney award session is scheduled Thu Dec 10 1:30-2:00 PM AEDT and gives the full DeepMind co-author list." },
+        { "source": "Digg", "url": "https://digg.com/ai/df478h1n", "take": "Carries Raia Hadsell's own line on the win: 'I wish I could say that this paper solved continual learning, but at least I know it's a tough problem given that it remains unsolved a decade later.'" },
+        { "source": "arXiv (EWC Done Right)", "url": "https://arxiv.org/abs/2603.18596", "take": "A March 2026 CVPR paper arguing EWC has 'consistently shown suboptimal performance' and proposing a reformulation — technical counterpoint to the retrospective prize." }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-labs-sigma-continuous-diffusion-language-model-dec2026",
+      "tier": 2,
+      "title": "NVIDIA Nemotron-Labs-Sigma continuous-diffusion language model family showcased at NeurIPS 2026 — 3B and 8B open checkpoints (14 released, Hugging Face); denoises blocks of compact continuous token embeddings; shared backbone with an autoregressive stream so the diffusion model drafts blocks the AR stream verifies (self-speculative decoding built into pretraining); 3.46x average throughput speed-up over AR decoding on 8B (up to 4.20x) on NVIDIA GB200; 8B base scores ~88.6 GSM8K and ~65.1 HumanEval but only ~17.0 on AIME 2025 (competition math is a known weakness); outperforms same-size masked-diffusion and AR baselines in diffusion mode after pretraining and SFT, most consistent gains on coding; NVIDIA GPU required, no hosted API",
+      "summary": "Nemotron-Labs-Sigma is NVIDIA's continuous-diffusion language model family — a Ministral-style decoder-only Transformer with grouped-query attention, SwiGLU and rotary embeddings, warm-started from about 1T autoregressive tokens, then trained with about 0.3T tokens of diffusion training. The family ships as 14 open checkpoints at 3B and 8B. Unlike masked-diffusion LMs, Sigma denoises compact continuous token embeddings in blocks, and it shares its backbone across both diffusion and AR decoding streams so the diffusion model can draft blocks that the AR stream then verifies — reproducing greedy autoregressive outputs while running faster, a self-speculative decoding pattern baked into pretraining rather than bolted on. On GB200, the 8B variant posts a 3.46x average throughput speed-up over autoregressive decoding and up to 4.20x in the best case; the predecessor Nemotron-Labs-Diffusion averaged 3.04x. In diffusion mode, Sigma 3B/8B outperforms same-size masked-diffusion and autoregressive baselines after both pretraining and supervised fine-tuning, with the most consistent gains on coding. NVIDIA's own tables put the 8B base at ~88.6 GSM8K and ~65.1 HumanEval but only ~17.0 on AIME 2025 — competition math remains a weak spot. Access requires an NVIDIA GPU (no CPU inference, no hosted NVIDIA API). Sigma was originally released in late November and showcased at NVIDIA's NeurIPS 2026 booth and workshops this week alongside Nemotron-Cascade and the STRATA family.",
+      "link": "https://research.nvidia.com/labs/genair/sigma/",
+      "why_it_matters": "Continuous-diffusion text generation is one of the few serious alternatives to the autoregressive stack — the 3-4x throughput numbers are the headline, but the self-speculative drafting pattern (one backbone, two decoding modes, the fast one proposes and the slow one verifies) is what's actually worth knowing about. It is the same shape as the draft-and-verify speculative decoding you have seen elsewhere, except pretrained in rather than stitched together at inference time. The GSM8K/HumanEval wins paired with a weak AIME 2025 score is the pattern worth noticing: diffusion LMs at 8B can match AR models on everyday reasoning and code but still fall short on hardest competition math. If you're curious what non-autoregressive text generation looks like once it crosses the 'not just a demo' line, this is the clearest open example at 3B-8B scale — with the caveat that NVIDIA hardware is still required to run it.",
+      "why_it_matters_brief": "Open 3B/8B diffusion LMs from NVIDIA — 3.46x average throughput on 8B via self-speculative drafting, strong on GSM8K/HumanEval, weak (~17%) on AIME 2025; NVIDIA GPU only.",
+      "source": { "name": "NVIDIA Research", "type": "scrape", "url": "https://research.nvidia.com/labs/genair/sigma/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added specific benchmark figures (8B base ~88.6 GSM8K / ~65.1 HumanEval / ~17.0 AIME 2025), noted competition-math weakness and NVIDIA-GPU-only access; updated brief" }
+      ],
+      "takes": [
+        { "source": "MarkTechPost", "url": "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/", "take": "Reports Sigma-8B base averages 71.16 across evals vs 70.22 for the earlier NLD-8B tri-mode model, and summarizes the 14-checkpoint Hugging Face release." },
+        { "source": "i-scoop", "url": "https://www.i-scoop.eu/nemotron-labs-sigma/", "take": "Gives per-benchmark figures for 8B base: 88.6 GSM8K, 65.1 HumanEval, 17.0 AIME 2025; notes CPU inference unsupported and no hosted NVIDIA API." },
+        { "source": "arXiv", "url": "https://arxiv.org/pdf/2610.02665", "take": "The Large Language Continuous Diffusion Models paper with the full training recipe and throughput numbers." }
+      ]
+    },
+    {
+      "id": "google-nano-banana-3-layered-image-editing-dec8-2026",
+      "tier": 2,
+      "title": "Google releases Nano Banana 3 (Gemini 3 Pro Image) December 8 — image model that splits a flat image into background, object and text layers, fills in the areas behind each layer so each can be edited independently, outputs transparent PNGs and editable SVGs, upscales to 8K; available in the Gemini app, through the Gemini API as 'gemini-nano-banana-3', and in Google Pics; on Google's own 'precise-edit' eval, Nano Banana 3 Thinking scored 0.824 vs 0.701 for Nano Banana 2.1 Thinking (Google-measured)",
+      "summary": "Google released Nano Banana 3, also branded as the Gemini 3 Pro Image model, on December 8. The model splits a flat image into background, object and text layers and fills in the areas that were hidden behind each one, so each layer can be edited independently without disturbing the others — the practical equivalent of a Photoshop layer stack generated on demand. It returns transparent PNGs, and through SVG outputs in the Gemini API or Flow, it hands back a layered vector file rather than a flat raster. New capabilities also include object-level selection, binary masks, and upscaling to 8K. Access is through the Gemini app, through Google Pics for certain subscribers, and through the Gemini API with model ID 'gemini-nano-banana-3'. One source lists a base price of $0.034 per 1K image at the standard tier and about $0.34 per image at 8K, which TechSpot and Digital Trends have echoed — worth verifying against Google's own pricing docs before relying on. On Google DeepMind's precise-edit evaluation, Nano Banana 3 Thinking scored 0.824 against 0.701 for Nano Banana 2.1 Thinking; that number is Google-measured and lacks independent replication. PetaPixel, Digital Trends and 9to5Google have the clearest secondary coverage; Google's own developer blog hosts the launch post.",
+      "link": "https://blog.google/technology/developers/gemini-3-pro-image-developers/",
+      "why_it_matters": "Layer-aware generative editing is the first thing from the Gemini image family that puts a concrete feature in front of what previously was mostly a quality-benchmark argument against competing image models. For anyone who writes HTML and CSS, it is the closest an image model has gotten to producing assets you can realistically ship — transparent PNGs, clean layered SVGs, and masks you can pipe into a design tool or straight into a layout. It's also a useful signpost on where multimodal product UX is heading: the next round of image tools will read more like design editors than canvas prompts.",
+      "why_it_matters_brief": "Google's image model now splits flat images into editable background/object/text layers, outputs transparent PNGs and SVGs — first time a Gemini image model has shipped a feature that reads more like Photoshop than a prompt box.",
+      "source": { "name": "Google Developer Blog", "type": "scrape", "url": "https://blog.google/technology/developers/gemini-3-pro-image-developers/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-11T06:30:00Z",
+      "added_by": "enrichment",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "created (late-breaking; Dec 8 launch missed by Dec 10 digest due to DNS-blocked environment)" }
+      ],
+      "takes": [
+        { "source": "PetaPixel", "url": "https://petapixel.com/2026/12/09/googles-nano-banana-3-can-edit-layers-like-a-professional-image-editor/", "take": "Frames the model as approaching the capability of a professional image editor rather than a prompt-based image generator." },
+        { "source": "Digital Trends", "url": "https://www.digitaltrends.com/computing/geminis-nano-banana-3-is-here-with-precise-object-edits-image-layers-and-transparent-backgrounds/", "take": "Walks through the new precise-object-edit flow, layers and transparent-background output." },
+        { "source": "9to5Google", "url": "https://9to5google.com/2026/12/08/nano-banana-3-launch/", "take": "First-party-adjacent coverage of the launch day with the Gemini-app rollout detail." },
+        { "source": "TechSpot", "url": "https://www.techspot.com/news/114883-google-launches-nano-banana-3-layers-transparent-png.html", "take": "Covers the layers + transparent PNG features and lists the per-image pricing numbers." },
+        { "source": "AlphaSignal", "url": "https://alphasignal.ai/news/google-s-nano-banana-3-brings-masks-layers-and-8k-edits-to-developers", "take": "Developer-angle write-up emphasizing masks, layers and 8K output with the Gemini-API model ID." }
+      ]
+    },
+    {
+      "id": "openai-gpt5-o3-api-deprecation-shutdown-dec11-2026",
+      "tier": 2,
+      "title": "OpenAI shuts off older GPT-5 and o3 API snapshots December 11 — gpt-5-2025-08-07, gpt-5-pro-2025-10-06, gpt-5-mini-2025-08-07, gpt-5-nano-2025-08-07, o3-2025-04-16 and o3-pro-2025-04-16 removed per OpenAI's deprecations page; recommended replacements are gpt-5.6-sol (and gpt-5.6-sol with reasoning.mode=pro for gpt-5-pro), gpt-5.6-terra (mini) and gpt-5.6-luna (nano); ChatGPT subscriptions unaffected, API snapshots only; developers notified June 11 — six-month runway",
+      "summary": "OpenAI's deprecations page (developers.openai.com/api/docs/deprecations) lists the removal of older GPT-5 and o3 API snapshots on December 11, 2026 — six months after developers were notified on June 11. The affected IDs are gpt-5-2025-08-07, gpt-5-pro-2025-10-06, gpt-5-mini-2025-08-07, gpt-5-nano-2025-08-07, o3-2025-04-16 and o3-pro-2025-04-16. Official recommended replacements are gpt-5.6-sol (with reasoning.mode=pro covering the gpt-5-pro slot), gpt-5.6-terra for mini, and gpt-5.6-luna for nano. This is API-snapshot only — ChatGPT subscriptions are unaffected, and Azure deployments follow their own schedule (one Microsoft Learn thread cites a February 2027 retirement for gpt-5 on Azure). A handful of third-party summaries (FourWeekMBA, tech-insider) list gpt-6.2-sol or gpt-6.1-sol as the replacement — these conflict with the names on OpenAI's own deprecations page and should be treated as unreliable. Any code still hitting the dated snapshots will start returning errors today.",
+      "link": "https://developers.openai.com/api/docs/deprecations",
+      "why_it_matters": "If any of your Python scripts pin a specific OpenAI model string like 'gpt-5-2025-08-07' or 'o3-2025-04-16' — which is exactly how a lot of hobby and production code gets written to avoid surprise behavioral changes — those calls stop working today. The clean fix is to update the model string to 'gpt-5.6-sol' (or 'gpt-5.6-terra'/'gpt-5.6-luna' for the smaller tiers), or stop pinning snapshots and use the family aliases. It is also a tidy illustration of how OpenAI's six-month deprecation clock actually works in practice: the June notice is where the countdown really started; today's date was never going to move.",
+      "why_it_matters_brief": "Older GPT-5 and o3 API snapshots stop working today — if a Python script pins 'gpt-5-2025-08-07' or 'o3-2025-04-16', calls error out; swap to gpt-5.6-sol / gpt-5.6-terra / gpt-5.6-luna.",
+      "source": { "name": "OpenAI Developers", "type": "scrape", "url": "https://developers.openai.com/api/docs/deprecations" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-11T06:30:00Z",
+      "added_by": "enrichment",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "created (late-breaking; takes effect today Dec 11)" }
+      ],
+      "takes": [
+        { "source": "OpenAI Community", "url": "https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553", "take": "The original June 11 developer forum thread announcing the Dec 11 shutdown — with ongoing migration questions from developers." },
+        { "source": "FourWeekMBA", "url": "https://fourweekmba.com/ai-openai-shuts-off-gpt-5-o3-and-4-other-api-models-on-dec-11/", "take": "Summary piece; names gpt-6.2-sol / gpt-6.1-terra as replacements, which conflicts with OpenAI's own deprecations page and should be treated with caution." },
+        { "source": "Towards AI", "url": "https://pub.towardsai.net/openai-switched-off-agent-builder-on-november-30-gpt-5-and-o3-go-dark-on-december-11-3b695f90c9bf", "take": "Pairs the Dec 11 API shutdown with the earlier Nov 30 switch-off of OpenAI's Agent Builder — a reminder the retirement wave is broader than just these model IDs." },
+        { "source": "AI Engineer Guide", "url": "https://aiengineerguide.com/tools/model-retirements/gpt-5/", "take": "Compact retirement reference confirming the Dec 11 2026 shutoff date and the affected IDs." }
+      ]
+    },
+    {
+      "id": "datologyai-100m-series-b-1b-valuation-training-data-curation-dec7-2026",
+      "tier": 3,
+      "title": "DatologyAI raises $100M Series B at $1B valuation December 7 — training-data curation startup, co-led by Bain Capital Ventures and NEA with Battery Ventures and HRT Ventures joining as new investors; Amplify Partners, Felicis and Radical Ventures returning; company says ARR climbed from under $3M at the start of 2026 to over $30M (self-reported); roughly 75 employees expected to double by end of 2027; total funding to ~$157M; use of funds extends to video, audio, and robotics-related data per Unite.AI; sold to enterprises training their own in-house models rather than using hosted frontier APIs",
+      "summary": "DatologyAI, a training-data curation startup, announced a $100 million Series B on December 7 at a $1 billion valuation. The round is co-led by Bain Capital Ventures and New Enterprise Associates, with Battery Ventures and HRT Ventures joining as new investors; prior investors Amplify Partners, Felicis and Radical Ventures returned. Per Unite.AI and Dealroom, the company says its annual recurring revenue climbed from just under $3 million at the start of 2026 to more than $30 million over the course of the year, sold primarily to enterprises training or fine-tuning their own models on in-house data rather than relying only on hosted frontier APIs; those growth figures are company-reported and have not been independently verified. The company has about 75 employees and expects to roughly double that by the end of 2027; total funding after this round sits around $157 million (sources disagree on earlier round sizes — Dealroom cites a $46M Series A in May 2024, CB Insights lists a $24M Series A). Unite.AI also notes the raise is pointed at expanding beyond text into video, audio and robotics-related training data. SiliconANGLE has the fullest product writeup.",
+      "link": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/",
+      "why_it_matters": "This is one more concrete data point that 'curate your own training corpus and then train or fine-tune your own model' is a line of business large enough to support a unicorn — and the new detail that the company is explicitly pointing the Series B at video, audio and robotics data (not just text) sharpens the thesis: enterprises are moving off pure API usage into model customization across modalities. The appearance of HRT Ventures (a quant-trading-firm-backed VC) on the cap table is also an interesting signal about which buyers are pulling hardest. If you ever want to understand how the model-weights-vs-API debate actually plays out in 2027, the shape of companies like DatologyAI is where the answer lives: data is the moat, not the weights themselves.",
+      "why_it_matters_brief": "Training-data curation startup goes from ~$3M to $30M ARR in 2026 and hits unicorn status — Series B is explicitly pointed at video, audio and robotics data, widening the 'enterprises train their own models' thesis beyond text.",
+      "source": { "name": "SiliconANGLE", "type": "scrape", "url": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added Battery Ventures and HRT Ventures as new investors, Amplify/Felicis/Radical as returning; ~75 employees doubling by end-2027; ~$157M total funding; Series B explicitly pointed at video/audio/robotics data per Unite.AI; updated why_it_matters and brief" }
+      ],
+      "takes": [
+        { "source": "Unite.AI", "url": "https://unite.ai/datologyai-raises-100m-series-b-at-1b-valuation-to-fund-ai-expansion", "take": "Reports the ARR jump from under $3M to over $30M in 2026 and frames the raise around enterprise-trained models vs. hosted APIs; also notes video/audio/robotics data expansion." },
+        { "source": "Dealroom", "url": "https://dealroom.co/news/179397-datologyai-raises-100m-series-b-at-1b-valuation-on-ai-data-bet/", "take": "Dealroom's post lists the full investor syndicate and a prior $46M Series A in May 2024." },
+        { "source": "The Star", "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation", "take": "Reuters wire version confirms the lead investors and the $1B post-money valuation." }
+      ]
+    },
+    {
+      "id": "brain-co-150m-series-b-1b-valuation-auditable-ai-agents-dec8-2026",
+      "tier": 3,
+      "title": "Brain Co raises $150M Series B at $1B valuation December 8 led by Kleiner Perkins — Kleiner's Ilya Fushman joins the board; also includes Bezos Expeditions, Uncork Capital, Diffusion and Audacious Ventures; two-year-old San Francisco firm building secure, auditable AI agents for insurers, banks, real-estate firms, and state and local governments (regulated-industry agent stack); round is 5x the $30M Series A from September 2025 (per FourWeekMBA)",
+      "summary": "Brain Co, a two-year-old San Francisco startup building secure, auditable AI agents for regulated industries, announced a $150 million Series B on December 8 at a $1 billion valuation, led by Kleiner Perkins — whose partner Ilya Fushman joins the board. Other participants include Bezos Expeditions, Uncork Capital, Diffusion and Audacious Ventures. The round is five times the size of the company's September 2025 $30M Series A per FourWeekMBA. The company focuses on insurance, financial institutions, real estate, and state and local governments — regulated buyers who need traceable, reviewable agent actions rather than best-effort chat with human-in-the-loop as an afterthought. Impact and growth claims in Dealroom's writeup are company-reported. Cross-source confirmation of the specific product details is still thin outside Dealroom and TheSaaSNews; Kleiner's own site hasn't yet surfaced an announcement post.",
+      "link": "https://dealroom.co/news/180078-brain-co-lands-150m-series-b-at-1b-valuation-to-scale-ai-agents/",
+      "why_it_matters": "'Auditable' and 'regulated-industry' agents are the second half of the agent market — the part that does not live in a Cursor-style IDE but in claims processing, loan origination, and permitting. A 5x round size in 15 months and a Kleiner Perkins board seat are the kind of signals that get paid attention to inside enterprise buyers, somewhat independent of where the frontier models themselves go. For a HTML/CSS/Python hobbyist it's a useful contrast point to all the IDE-agent coverage: the business cases (traceable actions, review workflows, compliance evidence) are structurally different from writing code with an assistant.",
+      "why_it_matters_brief": "Two-year-old startup raises 5x its 2025 Series A size to hit unicorn status — Kleiner Perkins takes a board seat on an auditable-agents stack for insurance, banking and government.",
+      "source": { "name": "Dealroom", "type": "scrape", "url": "https://dealroom.co/news/180078-brain-co-lands-150m-series-b-at-1b-valuation-to-scale-ai-agents/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-10T18:00:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "revisions": [
+        { "at": "2026-12-10T18:00:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-11T06:30:00Z", "by": "enrichment", "change": "added Kleiner Perkins' Ilya Fushman joining board, Bezos Expeditions/Uncork/Diffusion/Audacious participation, 5x step-up from Sep 2025 $30M Series A per FourWeekMBA; noted Kleiner has not yet posted an announcement; updated brief" }
+      ],
+      "takes": [
+        { "source": "FourWeekMBA", "url": "https://fourweekmba.com/ai-brain-co-raises-150m-at-1b-5x-its-2025-series-a-round/", "take": "Frames the Series B as 5x the size of the September 2025 $30M Series A." },
+        { "source": "TheSaaSNews", "url": "https://www.thesaasnews.com/news/brain-co-raises-150m-series-b/", "take": "Describes the platform as helping complex institutions deploy secure, auditable agentic workflows." },
+        { "source": "Coverager", "url": "https://coverager.com/brain-co-raises-150m-at-a-1-billion-valuation/", "take": "Insurance-industry angle on the raise; useful since insurance is one of the buyer segments the product targets." }
+      ]
+    }
+  ],
+  "dropped_in_phase": [
+    { "phase": "enrichment", "id": "neurips-2026-sydney-tutorials-program-dec7-2026", "reason": "schedule item is now four days old; tutorials ran Dec 7, no meaningful new context surfaced in overnight searches, and the videos post-conference caveat doesn't carry a morning-of hook" }
+  ]
+}
