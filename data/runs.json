@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-12T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-12T06:13:00Z",
+      "ended_at": "2026-12-12T06:30:00Z",
+      "wall_time_ms": 1020000,
+      "tokens_used": 46000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 26000,
+        "curation": 16500,
+        "output_write": 3000
+      },
+      "fetches_made": 9,
+      "items_input": 6,
+      "items_output": 6,
+      "items_added": 0,
+      "items_kept": 6,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-12-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Sat Dec 12 2026. Read yesterday's pm (2026-12-11-pm, 6 items) and ran 6 per-item enrichment searches plus 3 late-breaking searches. Kept all 6 items, enriched all 6 with new context: (1) CIA/China-AI item — noted all five named companies declined to comment or did not respond, and no congressional hearing/statement has surfaced four days in. (2) Microsoft/Brad Smith item — added UK AISI as the proposed pre-release evaluation model and the parallel Bill Gates open letter angle. (3) Niantic Spatial Vega — added vendor-reported benchmark details (top single-image map-free relocalization leaderboard, ~17 cm mean positioning error across 5 benchmarks, 15x reconstruction speed vs prior pipeline, 500x at city scale). (4) InfiX-V1 — added PACE growth detail (grown ~4x in width and depth), MMLU-Redux 91.13 and HumanEval+ 84.76 alongside LiveCodeBench 41.98, noted benchlm.ai still shows zero source-displayable rows. (5) Canva Cora — folded in pricing (no separate price, draws on plan AI allowance) and launch-week mixed-review angle (PCWorld unconvinced vs Google Gemini; Kompozy 4.0/5 first look). (6) NYT vs SpaceXSI — clarified N.D. Cal. venue, flagged first-US-news-outlet-suit-against-SpaceXSI, and added four-days-in SpaceXSI silence (no docket answer, no press response). Late-breaking pass (3 WebSearch queries): no substantive overnight Tier-1 lab announcement or model release surfaced in the last 12 hours — trackers only show already-covered items (MiniMax M4, Qwen4-35B-A3B, Nano Banana 3 all pre-Dec 11). Deliberately did not add weak items just to meet the up-to-2 cap. items_added=0. DNS still blocked at WebFetch layer — all work done through WebSearch. hero_image null across all items (environment cannot reliably verify image URLs)."
+    },
+    {
       "run_id": "2026-12-11T17:15:00Z-digest",
       "phase": "digest",
       "status": "success",
