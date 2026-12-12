@@ -2,12 +2,13 @@
   "snapshot_id": "2026-12-12-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-12",
-  "generated_at": "2026-12-12T06:30:00Z",
-  "generated_at_local": "2026-12-12T01:30:00-05:00",
+  "generated_at": "2026-12-12T11:40:00Z",
+  "generated_at_local": "2026-12-12T06:40:00-05:00",
   "phase_history": [
-    { "phase": "enrichment", "ran_at": "2026-12-12T06:30:00Z", "duration_ms": 1020000 }
+    { "phase": "enrichment", "ran_at": "2026-12-12T06:30:00Z", "duration_ms": 1020000 },
+    { "phase": "refresh", "ran_at": "2026-12-12T11:40:00Z", "duration_ms": 1020000 }
   ],
-  "tier_counts": { "1": 1, "2": 3, "3": 2 },
+  "tier_counts": { "1": 2, "2": 3, "3": 3 },
   "items": [
     {
       "id": "cia-classified-china-ai-intel-sharing-us-labs-dec8-2026",
@@ -178,6 +179,58 @@
         { "source": "The Wrap", "url": "https://www.thewrap.com/industry-news/public-policy-legal/new-york-times-elon-musk-spacex-grok-copyright-lawsuit/", "take": "Walks through how the SpaceXSI suit maps onto NYT's parallel copyright cases against OpenAI/Microsoft and Perplexity — same core verbatim-recitation theory, same remedy ask against a new defendant." },
         { "source": "Forbes Australia", "url": "https://www.forbes.com.au/news/innovation/new-york-times-sues-spacexsi-wants-grok-models-destroyed/", "take": "Centers the destruction-of-models remedy — the ask that would bind the broader industry if a court grants it." },
         { "source": "IBTimes UK", "url": "https://ibtimes.co.uk/new-york-times-sues-musks-spacexsi-billions-claiming-grok-recites-times-content-verbatim-1837365", "take": "Carries the 'recites Times content verbatim, closely summarizes it, and mimics its expressive style' line from the filing — the specific allegation at the core of the complaint." }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-3-astra-launch-dec11-2026",
+      "tier": 1,
+      "title": "OpenAI releases GPT-6.3 Astra on December 11 — revised flagship after GPT-6.2 received poor reception; native audio-video processing for the first time, Persistent mode allows up to 24-hour autonomous task runs; 67.3% on Terminal-Bench 4.1; priced identically to GPT-6.2 at $8/M input, $40/M output tokens; rated Critical on cybersecurity and High on bio/chemical/AI self-improvement in OpenAI's Preparedness Framework; rolling out to Plus, Pro, Business, Edu and Enterprise users in ChatGPT and Codex and as 'gpt-6.3-astra' in the API; OpenAI acknowledges the model's monitorability has decreased relative to GPT-6.2",
+      "summary": "OpenAI released GPT-6.3 Astra on December 11, its updated flagship model, following a poor reception to GPT-6.2 about three weeks earlier. The model processes native audio and video for the first time — handling sound and video directly as tokens rather than relying on separate transcription, which lets it pick up tone and background audio that a text transcript would miss. A new Persistent mode allows the model to run tasks autonomously for up to 24 hours. OpenAI reports 67.3% on Terminal-Bench 4.1, a benchmark for autonomous software-engineering tasks. API pricing is unchanged from GPT-6.2 at $8 per million input tokens and $40 per million output tokens; Plus, Pro and Business users get three times their previous usage allocation at the same price. GPT-6.3 Astra is rolling out in ChatGPT and Codex across paid tiers and as 'gpt-6.3-astra' in the API. In its Preparedness Framework assessment, OpenAI rates the model Critical on cybersecurity (a threshold the company describes as materially concerning) and High on biological, chemical and AI self-improvement capabilities. Separately, OpenAI says the model's monitorability has decreased relative to GPT-6.2 — a finding noted without a mitigation timeline.",
+      "link": "https://cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+      "why_it_matters": "GPT-6.3 Astra is OpenAI's answer to the problem its own previous model created — GPT-6.2 disappointed users early enough that the company fast-tracked a revision three weeks later. The two most concrete new things here are native audio-video processing (audio as tokens, not transcript) and Persistent mode (tasks that run for up to 24 hours without a session window), both of which change what you can delegate to the model for unattended work. The unchanged API price from GPT-6.2 is worth noting — OpenAI is not charging more for this upgrade, which is an implicit admission about how rough GPT-6.2's reception was. The monitorability regression — OpenAI saying the model is harder to monitor than its predecessor — is the detail most worth watching in the safety world: the company did not say what it plans to do about it, and it comes in the same week that the broader US AI-safety legislative push (see the Brad Smith and Bill Gates items in this snapshot) is specifically about whether companies can self-certify safety.",
+      "why_it_matters_brief": "OpenAI's revised flagship arrives 3 weeks after GPT-6.2's poor reception — adds native audio-video processing and 24-hour Persistent mode at the same API price, but OpenAI notes monitorability has decreased vs its predecessor.",
+      "source": { "name": "CNBC", "type": "scrape", "url": "https://cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html" },
+      "region": "Global",
+      "hero_image": null,
+      "added_at": "2026-12-12T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-12T11:23:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        { "source": "VentureBeat", "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode", "take": "Details the native audio-video-as-tokens capability and the 24-hour Persistent mode; confirms Terminal-Bench 4.1 score of 67.3%." },
+        { "source": "Interesting Engineering", "url": "https://interestingengineering.com/ai-robotics/openai-gpt-6-3-astra-native-audio-video", "take": "Covers the audio-as-tokens framing specifically — the model picks up tone and background sounds a transcript would miss." },
+        { "source": "MacRumors", "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/", "take": "Rollout timing and platform details — ChatGPT, Codex, API; Plus/Pro/Business/Edu/Enterprise access; 3x usage for paid tiers at same price." },
+        { "source": "DataCamp", "url": "https://www.datacamp.com/blog/gpt-6-3-astra", "take": "Comparison write-up covering the key capability changes vs GPT-6.2 and noting the unchanged API pricing." }
+      ]
+    },
+    {
+      "id": "ai-powered-cyberattacks-17-state-unemployment-portals-dec2026",
+      "tier": 3,
+      "title": "AI-powered cyberattacks hit at least 17 US state unemployment insurance portals since December 4, taking 9 states' systems offline and prompting a federal criminal investigation — claims filed in dead people's names suggest automated fraud at scale; Maryland, Kansas, Texas, Wisconsin among states affected; AP first reported December 10; federal officials confirmed the criminal investigation Thursday",
+      "summary": "AI-assisted cyberattacks on US state unemployment insurance systems have been confirmed in at least 17 states since December 4, with nine states having taken their unemployment portals offline in response — including Maryland, Kansas, Texas and Wisconsin. The AP reported December 10 that an official in an affected state described the attacks as AI-assisted and said the same coordinated pattern was hitting at least 17 states simultaneously. A spike in claims filed in the names of deceased people is cited as evidence of automated fraud at scale. Maryland's BEACON portal was taken offline to protect user data; Maryland's Governor Wes Moore posted December 10 that 'multiple states across the country, including Maryland, are currently managing outages in their unemployment insurance systems.' Federal officials confirmed Thursday that the AI-assisted attack pattern is now part of a criminal investigation. It is not yet public which actor or tooling is behind the attacks, and not every state outage has been confirmed as an attack rather than maintenance. Maryland's labor department has not responded to whether unemployment payments can still be processed during the outage.",
+      "link": "https://www.govtech.com/security/report-ai-powered-cyber-attacks-hit-employment-systems-in-17-states",
+      "why_it_matters": "This is the clearest real-world example in a while of AI being applied to fraud-at-scale against public infrastructure — not a theoretical risk or proof-of-concept, but an ongoing coordinated operation hitting 17 state government systems simultaneously. The fraud pattern — automated claims in the names of deceased individuals — is exactly the kind of task that scales with language models: generating plausible personal information, submitting forms, varying identity details across submissions. Nine states having to take portals offline shows the defensive posture is still in catch-up mode. The criminal investigation framing matters for what comes next: if attribution lands, this becomes a template case for how AI-assisted fraud at scale gets prosecuted, and what tools prosecutors need. For anyone building Python scripts that interact with government forms or public-benefit APIs, this is what the other side of that looks like from a defender's perspective.",
+      "why_it_matters_brief": "Coordinated AI-powered fraud hit 17 US state unemployment portals since Dec 4 — nine went offline, claims filed in dead people's names, now a federal criminal investigation.",
+      "source": { "name": "Government Technology", "type": "scrape", "url": "https://www.govtech.com/security/report-ai-powered-cyber-attacks-hit-employment-systems-in-17-states" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-12T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-12T11:23:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        { "source": "AP/WJLA", "url": "https://wjla.com/news/local/maryland-among-at-least-17-states-hit-by-ai-attacks-on-unemployment-systems-ap-says", "take": "AP first reported December 10 that an official in an affected state confirmed AI-assisted attacks hitting at least 17 states; names Maryland among states with outages." },
+        { "source": "GovTech", "url": "https://www.govtech.com/security/report-ai-powered-cyber-attacks-hit-employment-systems-in-17-states", "take": "Covers the criminal investigation angle and lays out the multi-state scope." },
+        { "source": "IBTimes AU", "url": "https://www.ibtimes.com.au/ai-cyberattacks-hit-us-unemployment-systems-1880220", "take": "Details the 17-state scope and names the specific states that took portals offline (Maryland, Kansas, Texas, Wisconsin among them)." },
+        { "source": "NewsOne", "url": "https://newsone.com/6877314/unemployment-websites-down-after-cyberattack/", "take": "Notes the spike in claims from deceased people's names as evidence of automated fraud at scale." }
       ]
     }
   ],
