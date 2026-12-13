@@ -2,13 +2,14 @@
   "snapshot_id": "2026-12-13-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-13",
-  "generated_at": "2026-12-13T06:30:00Z",
-  "generated_at_local": "2026-12-13T01:30:00-05:00",
+  "generated_at": "2026-12-13T11:41:00Z",
+  "generated_at_local": "2026-12-13T06:41:00-05:00",
   "phase_history": [
     { "phase": "digest", "ran_at": "2026-12-12T17:15:00Z", "duration_ms": 420000 },
-    { "phase": "enrichment", "ran_at": "2026-12-13T06:30:00Z", "duration_ms": 1020000 }
+    { "phase": "enrichment", "ran_at": "2026-12-13T06:30:00Z", "duration_ms": 1020000 },
+    { "phase": "refresh", "ran_at": "2026-12-13T11:41:00Z", "duration_ms": 1080000 }
   ],
-  "tier_counts": { "1": 2, "2": 3, "3": 0 },
+  "tier_counts": { "1": 3, "2": 4, "3": 0 },
   "items": [
     {
       "id": "anthropic-model-7-rsp-update-pretraining-pause-dec10-2026",
@@ -41,6 +42,31 @@
         { "source": "mlq.ai", "url": "https://mlq.ai/news/anthropic-moves-model-7-automated-ai-rd-risk-rating-to-uncertain/", "take": "Names the internal system 'Model 7' and describes it as the first individual Anthropic model to cross the 'Automated R&D in key domains' threshold; says Anthropic has no plans to release the model publicly." },
         { "source": "actuia.com", "url": "https://www.actuia.com/en/news/anthropic-says-its-internal-model-7-crosses-its-automated-rd-threshold/", "take": "Picks up the Anthropic qualifier that Model 7 has not 'fully automated' AI R&D and cannot replace Anthropic's research staff — the limit that sits beneath the 'uncertain' rating." },
         { "source": "unite.ai", "url": "https://unite.ai/anthropic-reclassifies-model-7s-automated-r-and-d-risk-as-uncertain", "take": "Carries the METR pre-update criticism — before the December update, METR had already said the August-report methodology might not reliably detect a higher risk if one existed, which is the outside-reviewer context the rating change is landing against." }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-3-astra-dec11-2026",
+      "tier": 1,
+      "title": "GPT-6.3 Astra (OpenAI, December 11) — fastest frontier to date per OpenAI's own benchmarks, native audio+video perception, persistent mode in Codex and Responses API (single task can run 24+ hours); same pricing as GPT-6.2 Astra ($8/M input, $40/M output); Plus/Pro/Business users get ~3× the usage quota; Artificial Analysis Intelligence Index still has Claude Fable 5.2 leading by 0.8 pts despite OpenAI's claim of leading on most tests; meets 'critical' cybersecurity threshold under OpenAI's preparedness framework, same as predecessor",
+      "summary": "OpenAI released GPT-6.3 Astra on December 11, rolling it out to ChatGPT paid tiers, Codex, and the API. The model is OpenAI's fastest frontier model to date, adds native audio and video input alongside text, and gains a persistent mode in Codex and the Responses API — a single task can now run for hours or more than a day without manual hand-offs. Pricing is unchanged from GPT-6.2 Astra at $8 per million input tokens and $40 per million output tokens, and Plus/Pro/Business users get roughly three times the usage quota they had with the previous model. OpenAI's own benchmarks claim GPT-6.3 Astra leads Claude Fable 5.2 on agentic coding at a fraction of the cost, though Artificial Analysis' Intelligence Index has Fable 5.2 still ahead by 0.8 points per one report, so the competitive picture is not settled. The model meets OpenAI's 'critical' threshold for cybersecurity under its preparedness framework, same as its predecessor.",
+      "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "why_it_matters": "GPT-6.3 Astra's most practically interesting feature is the persistent mode — a single Codex task can now run for more than a day, which changes the ceiling on what you can hand to an AI coding agent. For Gabe, who uses Claude Code and writes Python, this is the OpenAI answer to Duet-style always-on work: not a user-facing agent but an API-layer persistent-compute primitive. The audio+video perception rounds out the model's surface area, though Claude already has that. The pricing-unchanged detail matters for anyone running production workloads: the same budget that bought GPT-6.2 Astra now gets roughly three times the usage. The unresolved benchmark conflict — OpenAI says it leads Fable on most tests, Artificial Analysis has Fable 0.8 points ahead — is the thing to watch when independent evaluations come out. Notably, this 'critical' cybersecurity threshold flag lands the same week Anthropic paused its next pretraining run: both leading labs are now publicly acknowledging elevated risk in their newest frontier models while continuing external deployment.",
+      "why_it_matters_brief": "Persistent-mode Codex tasks can now run 24+ hours — GPT-6.3 Astra is the OpenAI answer to agentic always-on compute, with native audio/video and unchanged pricing, landing the same week Anthropic paused its next pretraining run.",
+      "source": { "name": "OpenAI Blog", "type": "scrape", "url": "https://openai.com/index/introducing-gpt-6-3-astra/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-13T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-13T11:23:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        { "source": "VentureBeat", "url": "https://venturebeat.com/ai/openai-gpt-6-3-astra-fastest-frontier-model-persistent-codex/", "take": "Calls GPT-6.3 Astra OpenAI's fastest frontier model to date and leads with the persistent-mode capability — single Codex tasks can now run for 24+ hours without manual hand-off." },
+        { "source": "9to5Mac", "url": "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-chatgpt-codex/", "take": "Confirms the ChatGPT and Codex rollout on December 11 and the 3× usage quota increase for Plus/Pro/Business tiers at unchanged per-token pricing." },
+        { "source": "CryptoBriefing", "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-release-fastest-frontier-model/", "take": "Surfaces the benchmark conflict — OpenAI claims GPT-6.3 Astra beats Claude Fable 5.2 on agentic coding at lower cost, while Artificial Analysis has Fable 5.2 still leading by 0.8 points on the Intelligence Index." }
       ]
     },
     {
@@ -159,6 +185,30 @@
         { "source": "AlphaSignal", "url": "https://alphasignal.ai/news/nvidia-s-nemotron-cascade-14b-beats-a-671b-model-on-coding-benchmarks", "take": "Walks through the Cascade RL method — one RL stage per domain in series rather than mixed-domain RL — and names DeepSeek-R1-0528 as the 671B teacher used for supervised fine-tuning before RL." },
         { "source": "BestHub", "url": "https://www.besthub.dev/articles/neurips-2026-best-papers-scale-sensitive-learning-cascade-rl-geometry-aware-metrics-win-top-honors-d402216a3168", "take": "Pulls together the three headline winners — Geometry-Aware Similarity Metrics (Sydney), Cascade RL (Main Track), and scale-sensitive shattering theory — under one view." },
         { "source": "Google Research", "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/", "take": "Confirms the three-hub conference structure and Google's own 121 accepted papers across its researchers' contributions; places the Sydney edition at ICC Sydney from December 6–12." }
+      ]
+    },
+    {
+      "id": "google-gemini-transcribe-1-dec10-2026",
+      "tier": 2,
+      "title": "Google Gemini Transcribe 1 (December 10) — two speech-to-text models via Gemini API: batch Transcribe 1 (up to 8 hours audio, 93 languages, word-level timestamps, up to 8-speaker diarization, 2.2% WER) and streaming Transcribe Live 1 (88 languages, real-time voice agents, 2.6% WER); pricing ~$0.19/hr batch, ~$0.38/hr streaming; available in Gemini API and AI Studio from day one",
+      "summary": "Google released two speech-to-text models on December 10 under the Gemini Transcribe name: Gemini Transcribe 1 for batch transcription and Gemini Transcribe Live 1 for real-time streaming. The batch model handles audio files up to 8 hours long, covers 93 languages, produces word-level timestamps, and supports diarization for up to 8 speakers; it hit 2.2% word error rate on Artificial Analysis' benchmark. The streaming model covers 88 languages, is designed for real-time voice agents, and came in at 2.6% WER. Both are available immediately through the Gemini API and AI Studio. Pricing runs approximately $0.19 per hour for batch transcription and $0.38 per hour for streaming on the Gemini API paid tier.",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "why_it_matters": "Speech-to-text has been a commodity task for years, but the specific spec sheet here is worth bookmarking: 8-hour batch files, 8-speaker diarization, word-level timestamps, and 93-language coverage in one API call you can make from Python with the same credentials you already have for Gemini. The 2.2% WER puts Gemini Transcribe 1 in the competitive range with dedicated ASR services (Whisper Large v3 is typically in the 2–4% range depending on the benchmark). For Gabe, the practical angle is: if any Python project touches audio — meeting notes, podcast indexing, interview processing — this is now a one-API-key path rather than a separate service account. The streaming model at $0.38/hr is on the lower end of real-time ASR pricing. Note: Google has a naming wrinkle here — some docs also list 'Gemini 3.5 Transcribe' as a separate earlier model; check the blog link for the canonical model names before integrating.",
+      "why_it_matters_brief": "Gemini Transcribe 1 gives Python devs 8-hour batch STT with 8-speaker diarization and 2.2% WER from the same Gemini API key — now on par with dedicated ASR services at ~$0.19/hr.",
+      "source": { "name": "Google Blog", "type": "scrape", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-13T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-13T11:23:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        { "source": "eWeek", "url": "https://www.eweek.com/artificial-intelligence/google-gemini-transcribe-1-speech-to-text/", "take": "Overview of both models — Transcribe 1 for batch, Transcribe Live 1 for streaming — with the 93-language count and 8-hour file cap for batch." },
+        { "source": "letsdatascience.com", "url": "https://letsdatascience.com/news/google-releases-gemini-transcribe-1-and-transcribe-live-1", "take": "Confirms pricing (~$0.19/hr batch, ~$0.38/hr streaming) and notes availability in Gemini API and AI Studio from day one." }
       ]
     }
   ],
