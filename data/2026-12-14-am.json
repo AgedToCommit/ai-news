@@ -2,25 +2,14 @@
   "snapshot_id": "2026-12-14-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-14",
-  "generated_at": "2026-12-14T06:30:00Z",
-  "generated_at_local": "2026-12-14T01:30:00-05:00",
+  "generated_at": "2026-12-14T11:40:00Z",
+  "generated_at_local": "2026-12-14T06:40:00-05:00",
   "phase_history": [
-    {
-      "phase": "digest",
-      "ran_at": "2026-12-13T17:08:00Z",
-      "duration_ms": 1320000
-    },
-    {
-      "phase": "enrichment",
-      "ran_at": "2026-12-14T06:30:00Z",
-      "duration_ms": 1020000
-    }
+    { "phase": "digest", "ran_at": "2026-12-13T17:08:00Z", "duration_ms": 1320000 },
+    { "phase": "enrichment", "ran_at": "2026-12-14T06:30:00Z", "duration_ms": 1020000 },
+    { "phase": "refresh", "ran_at": "2026-12-14T11:23:00Z", "duration_ms": 1020000 }
   ],
-  "tier_counts": {
-    "1": 2,
-    "2": 1,
-    "3": 1
-  },
+  "tier_counts": { "1": 4, "2": 1, "3": 2 },
   "items": [
     {
       "id": "time-person-of-year-dario-amodei-2026",
@@ -39,7 +28,7 @@
       "hero_image": null,
       "added_at": "2026-12-13T17:08:00Z",
       "added_by": "digest",
-      "last_revision_by": "enrichment",
+      "last_revision_by": "refresh",
       "enriched_overnight": true,
       "promoted_from_am": false,
       "revisions": [
@@ -52,6 +41,11 @@
           "at": "2026-12-14T06:30:00Z",
           "by": "enrichment",
           "change": "added the specific Amodei quote carrying coverage ('things will get worse for a bit…'), Sam Jacobs's full editor citation, TIME's explicit tie from the pretraining pause to Amodei's Nov 30 essay, the Anthropic Nasdaq IPO (Nov 19, up ~24%) business-context, and the 8th-solo-business-leader framing; updated summary, why_it_matters and brief"
+        },
+        {
+          "at": "2026-12-14T11:23:00Z",
+          "by": "refresh",
+          "change": "added CBS 60 Minutes interview (aired Dec 13) as a takes entry; standalone item amodei-60-minutes-ai-risk-dec2026 covers the interview's AI risk content in full"
         }
       ],
       "takes": [
@@ -94,6 +88,11 @@
           "source": "Scripps News",
           "url": "https://www.scrippsnews.com/us-news/why-time-named-anthropic-ceo-dario-amodei-its-2026-person-of-the-year",
           "take": "Independent explainer that walks through TIME's stated rationale and keeps the risk-report + pretraining-pause context front and center."
+        },
+        {
+          "source": "CBS 60 Minutes",
+          "url": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/",
+          "take": "Aired December 13 — Amodei directly answers whether any Anthropic model is too dangerous to release ('No') and calls AI 'more complex and unpredictable' than other technology; full AI risk context is covered in item amodei-60-minutes-ai-risk-dec2026."
         }
       ]
     },
@@ -169,6 +168,111 @@
           "source": "YourStory",
           "url": "https://yourstory.com/ai-story/openai-microsoft-and-nvidia-back-ai-context-portability-initiative",
           "take": "Independent coverage out of India — same four-company list, same scope, same lack of a concrete specification; useful as cross-regional confirmation that the letter is the only artifact shipped so far."
+        }
+      ]
+    },
+    {
+      "id": "nsa-openai-anthropic-encryption-delay-dec2026",
+      "tier": 1,
+      "title": "NSA coordination delayed AI encryption warnings by up to seven weeks, 200+ cryptographers sign open letter demanding research access — Anthropic updated Claude usage policy December 8 to bar encryption-related math help; OpenAI adopted similar limits; first formal tech-industry briefing was December 2 at Anthropic's San Francisco headquarters; open letter published December 11 by 200+ academic and industry cryptographers asking both labs to restore model access for qualified researchers; neither lab has responded",
+      "summary": "Over 200 cryptography researchers and academics signed an open letter on December 11 criticizing Anthropic and OpenAI for policies that block their models from helping with encryption-related math research. Axios reported December 14 that NSA coordination delayed the labs' own disclosure of AI-found encryption weaknesses by up to seven weeks — with the first formal briefing of technology-company representatives not happening until December 2 at Anthropic's San Francisco office. Anthropic updated Claude's usage policy on December 8 to bar the model from answering cryptography-related math questions; OpenAI adopted similar restrictions. Neither lab has issued a public response to the open letter, whose signatories want both companies to restore access to their most advanced models for qualified researchers with limited safeguards against misuse. Some cryptographers place more responsibility on the AI companies than on the NSA for how long the broader scientific community was kept uninformed.",
+      "link": "https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic",
+      "why_it_matters": "This is the clearest case yet where AI lab safety policy and government coordination have produced a gap — researchers in the field being the last to know about their own domain's vulnerabilities. Claude's December 8 usage policy update, which bars encryption-related math help, now has visible downstream effects: qualified cryptographers cannot use the tools to study what the tools themselves may have already found. For Gabe, the practical piece is narrow (Python crypto libraries like `cryptography` and `pycryptodome` are unaffected — this is about the AI model's willingness to work through cryptographic math, not about software libraries), but the structural read is worth keeping: when a major model's usage policy changes in a way that blocks a category of expert research, the overlap between safety guardrails and research access starts to look like a governance problem rather than a capability problem. The 200+ signatories are academics and industry cryptographers, not random critics, which makes this one of the most credentialed pushbacks against an AI lab policy update this year.",
+      "why_it_matters_brief": "NSA-coordinated secrecy kept the broader cryptography research community uninformed for up to 7 weeks after AI found encryption weaknesses — now 200+ researchers are pushing back on the usage restrictions both labs quietly added.",
+      "source": {
+        "name": "Axios",
+        "type": "scrape",
+        "url": "https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-14T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-14T11:23:00Z",
+          "by": "refresh",
+          "change": "created"
+        }
+      ],
+      "takes": [
+        {
+          "source": "KuCoin News",
+          "url": "https://www.kucoin.com/news/flash/nsa-coordination-delays-openai-and-anthropic-s-encryption-warnings-by-seven-weeks",
+          "take": "Flash headline confirming the seven-week delay figure from Axios; some outlets report six weeks — the variance reflects the single anonymous source the story rests on."
+        },
+        {
+          "source": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/government-coordination-reportedly-delayed-openai-and-anthro-f2b6efa9",
+          "take": "Third-party summary confirming government coordination delayed briefings; notes tech-company representatives were briefed at Anthropic HQ on December 2."
+        },
+        {
+          "source": "BigGo Finance (via multiple outlets)",
+          "url": "https://finance.biggo.com/news/c6967129-131c-4077-a1de-b269ed96cb77",
+          "take": "Carries the 200+ signatories framing and the criticism of both labs for blocking research access; describes the open letter as published December 11."
+        },
+        {
+          "source": "ENM News",
+          "url": "https://enmnews.com/2026/12/14/nsa-lag-slows-ai-encryption-warnings-critics-say",
+          "take": "December 14 headline: 'NSA lag slows AI encryption warnings, critics say' — frames the story as researchers placing more blame on the AI companies than on the NSA for the communication delay."
+        }
+      ]
+    },
+    {
+      "id": "amodei-60-minutes-ai-risk-dec2026",
+      "tier": 1,
+      "title": "Dario Amodei on CBS 60 Minutes: 'No' to whether any Anthropic model is too dangerous to release, calls AI 'more complex and unpredictable' than other technology, says 'we don't know how it works,' and places his own extinction-risk estimate 'much lower' than researcher Evan Hubinger's 10% — CBS also reported that Anthropic published its Model 7 Risk Report update approximately 24 hours after the interview taped; 81-minute extended edition with Ross Douthat aired December 13",
+      "summary": "Anthropic CEO Dario Amodei appeared on CBS 60 Minutes on December 13 for an 81-minute interview with Ross Douthat — his first extended live television interview since the Model 7 Risk Report update and the TIME Person of the Year pick. Asked directly whether any existing Anthropic model was too dangerous to release, Amodei answered 'No.' He described AI development as growing a plant rather than designing a bridge, called the technology 'more complex and unpredictable' than other systems, and said his own estimate of extinction-level AI risk is 'much lower' than the 10% figure stated publicly by Anthropic researcher Evan Hubinger. The 'we don't know how it works' framing is consistent with Anthropic's interpretability research posture but is notably direct for a CEO interview. CBS reported that Anthropic published its Model 7 Risk Report update approximately 24 hours after the interview taped, making the 'no model too dangerous' answer sit alongside the report that raised AI R&D risk to 'Uncertain.'",
+      "link": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/",
+      "why_it_matters": "The gap between 'no existing model too dangerous to release' and 'paused Model 7 pretraining for a risk rating update' is the thing that makes this interview notable. Amodei's answer is consistent — the pause is about risk-rating process, not about withholding a model already deemed too dangerous — but CBS's reporting on the 24-hour lag between the interview and the Model 7 Risk Report drop makes the sequencing visible in a way it wasn't before. The interview also contains the clearest public statement he's made on internal uncertainty: 'we don't know how it works.' For the broader picture this week, the 60 Minutes slot following the TIME Person of the Year pick is a signal about Anthropic's public communications posture — the company is choosing major mainstream media at the same time its usage policy is under fire from cryptographers (see item above). The extinction-risk walk-down from 10% to 'much lower' is worth tracking: Hubinger's figure was public before this interview, Amodei's on-record rebuttal wasn't. Gabe's read: the interview doesn't change the near-term product picture, but the 'we don't know how it works' and the extinction-risk conversation are the kind of direct statements from a lab CEO that don't appear in earnings calls or blog posts.",
+      "why_it_matters_brief": "Amodei's 'No' to CBS on whether any Anthropic model is too dangerous to release — combined with CBS's report that the Model 7 Risk Report dropped 24 hours later — is the sentence from the 60 Minutes interview that lands loudest.",
+      "source": {
+        "name": "CBS News",
+        "type": "scrape",
+        "url": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-14T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-14T11:23:00Z",
+          "by": "refresh",
+          "change": "created"
+        }
+      ],
+      "takes": [
+        {
+          "source": "CBS News (60 Minutes video)",
+          "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/",
+          "take": "Primary interview video and extended edition (81 minutes); contains the 'No' answer to the 'any model too dangerous' question and the 'we don't know how it works' framing."
+        },
+        {
+          "source": "Yahoo Tech (CBS transcript coverage)",
+          "url": "https://tech.yahoo.com/ai/claude/articles/60-minutes-ross-douthat-asks-022313807.html",
+          "take": "Transcribes Ross Douthat's 'treason against the human race' question framing and Amodei's response; covers the full arc of the CBS segment."
+        },
+        {
+          "source": "Sulat AI & Tech News",
+          "url": "https://news.sulat.com/2026/12/14/amodei-60-minutes/",
+          "take": "December 14 write-up of the interview's key claims, including CBS's report that the Model 7 Risk Report update dropped approximately 24 hours after the interview taped."
+        },
+        {
+          "source": "Startup Fortune",
+          "url": "https://startupfortune.com/anthropic-ceo-dario-amodei-tells-60-minutes-we-dont-know-how-ai-works/",
+          "take": "'We don't know how it works' framing anchored as the interview's most quotable line in coverage; confirms Amodei's own extinction-risk estimate is below Hubinger's 10%."
+        },
+        {
+          "source": "Neoteo",
+          "url": "https://www.neoteo.com/en/dario-amodei-on-ai-risk-in-his-60-minutes-interview",
+          "take": "English-language recap focused on the AI risk framing — 'more complex and unpredictable than other tech' and the growing-a-plant-not-building-a-bridge analogy."
         }
       ]
     },
@@ -284,6 +388,56 @@
           "source": "Digital Trends",
           "url": "https://digitaltrends.com/computing/apple-has-introduced-daily-usage-limits-for-siri-ai-in-the-latest-ios-macos-and-ipados-betas",
           "take": "Confirms the daily usage limits are landing in iOS, macOS and iPadOS betas (not iOS-only); keeps the beta-2 numbers as the reference point, with the 'may change over time' Apple copy intact."
+        }
+      ]
+    },
+    {
+      "id": "meta-whatsapp-third-party-ai-ban-dec14-2026",
+      "tier": 3,
+      "title": "Meta's ban on third-party AI assistants in WhatsApp takes effect December 14 — Instinct AI is the visible casualty, now moving to standalone app and Signal/Telegram/RCS; EU, Brazil, and Turkey users are exempt after regulators imposed interim measures; UK CMA opened a formal investigation; broader policy bars any general-purpose AI assistant from using the WhatsApp Business API, keeping the surface exclusive to Meta AI",
+      "summary": "Meta's restriction on third-party general-purpose AI assistants using WhatsApp's Business API took effect December 14 in the United States, India, and most global markets. Instinct AI, a personal agent that had relied on WhatsApp as its primary delivery channel, launched a standalone app ahead of the cutoff and is migrating users to Signal, Telegram, and RCS. Users in the EU, Brazil, and Turkey retain WhatsApp access — regulators in those markets imposed interim measures preventing Meta from enforcing the restriction. The UK's Competition and Markets Authority opened a formal investigation. The policy bars any company from offering a general-purpose AI assistant service through WhatsApp's Business API, keeping that surface exclusive to Meta AI.",
+      "link": "https://techradar.com/ai-platforms-assistants/meta-will-ban-rival-ai-chatbots-from-whatsapp",
+      "why_it_matters": "The pattern here is familiar from app-store disputes but applied to messaging: a platform that owns the distribution channel is locking out competing AI assistants while keeping its own in. For Gabe, the Python angle is specific: if you're building a WhatsApp bot or agent via the Business API, check whether Meta classifies your use case as a 'general-purpose AI assistant' or a narrower business tool — the line is not obvious from the policy text, and 'general-purpose' is now the category that gets locked out. The regulatory exemptions are the most interesting data point: the EU, Brazil, and Turkey managed to block enforcement with interim measures, which means this is now a live regulatory test case about whether large platforms can deny AI distribution access to competitors. The CMA's investigation in the UK may be the most consequential of the pending probes. The contrast with the Interoperable Context letter is clean: on the same day four companies pledged context portability between AI agents, the largest messaging platform locked out the competitors' agents entirely.",
+      "why_it_matters_brief": "Meta closed WhatsApp to third-party AI assistants today — Instinct AI is the named casualty, but the policy applies to any general-purpose AI using the Business API, with EU/Brazil/Turkey holding regulatory exemptions.",
+      "source": {
+        "name": "TechRadar",
+        "type": "scrape",
+        "url": "https://techradar.com/ai-platforms-assistants/meta-will-ban-rival-ai-chatbots-from-whatsapp"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-14T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-14T11:23:00Z",
+          "by": "refresh",
+          "change": "created"
+        }
+      ],
+      "takes": [
+        {
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+          "take": "Pre-event coverage confirming Instinct AI's standalone app launch ahead of the December 14 cutoff; covers the migration plan to Signal, Telegram, and RCS."
+        },
+        {
+          "source": "Digital Trends",
+          "url": "https://digitaltrends.com/social-media/instinct-could-lose-whatsapp-on-december-14-but-you-can-still-text-it-elsewhere/",
+          "take": "Confirms the December 14 effective date and the alternative channels Instinct is moving users to."
+        },
+        {
+          "source": "Analytics India Magazine",
+          "url": "https://analyticsindiamag.com/ai-news/instinct-moves-to-signal-telegram-and-rcs-as-meta-restricts-whatsapp-access",
+          "take": "Covers the regulatory exemptions in EU, Brazil, and Turkey, and the UK CMA's formal investigation into Meta's policy."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/technology/no-more-chatgpt-and-perplexity-on-whatsapp-meta-bans-major-ai-chatbots-from-2026-1.500316016",
+          "take": "Broader scope coverage — confirms the policy extends beyond Instinct to ChatGPT and Perplexity, framing it as a general lock-out of major AI chatbots from WhatsApp."
         }
       ]
     }
