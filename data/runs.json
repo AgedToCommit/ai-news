@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-14T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-14T06:13:00Z",
+      "ended_at": "2026-12-14T06:30:00Z",
+      "wall_time_ms": 1020000,
+      "tokens_used": 46000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 32000,
+        "curation": 12500,
+        "output_write": 1000
+      },
+      "fetches_made": 12,
+      "items_input": 4,
+      "items_output": 4,
+      "items_added": 0,
+      "items_kept": 4,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-14-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Mon Dec 14 2026. Yesterday's PM (2026-12-13-pm, 4 items) read and all four KEEP + ENRICH — every item had meaningful overnight context. Item 1 (TIME Person of the Year, Dario Amodei): added the headline Amodei quote ('things will get worse for a bit…'), Sam Jacobs's full editor citation, TIME's explicit tie from the Model 7 pretraining pause to Amodei's Nov 30 essay, and the Anthropic Nasdaq IPO business-context (Nov 19, ~24% since) that launch coverage underplayed. Item 2 (Interoperable Context): added the Agentic AI Foundation co-membership venue framing — all four cited standards (MCP, AGENTS.md, Agent Skills, A2A) are already governed by the Linux Foundation body where Anthropic, OpenAI, Google and Microsoft are members together, reframing the letter as a venue choice (open letter, not working-group memo) rather than a technical fork; Towards AI 'specification-less signal' framing; three-days-in Anthropic/Google silence note. Item 3 (Copilot programmatic tool calling): three-days-in no-independent-benchmark context, GitHub's broader agentic-harness blog as the closest adjacent evidence, 'watch for long-horizon task benchmarks before flipping it on' practical read. Item 4 (Siri AI iOS 27.3 cap): three-days-in Apple-still-silent framing, unconfirmed Japanese-source 'release scheduled for December,' and the sharpened 'session-count footnote decides whether the counter is a tier-lever or a cost guardrail' read. Late-breaking pass (6 WebSearch queries covering Tier-1 lab announcements, weekend releases, and specific model-update beats): nothing surfaced that cleared the bar in the last 12 hours — the wccftech 'Model 7 hides thoughts in a secret language' piece is a reporting angle on already-known concealment behavior (fully captured in 2026-12-13-am), and the Al Jazeera 'catastrophic AI risks have grown' piece is a Dec 11 reframing of the same Anthropic update. No new Tier-1 model release dated Dec 12–14 confirmed. items_added=0. Also notable (meta): at session start the local clone was at b103be0 (Dec 13 enrichment); the Dec 13 11:41Z refresh (7c28d69) and Dec 13 17:08Z digest (5625ac9) commits had landed on remote before this run but were not in the local working tree, so an initial attempt to build this enrichment off the stale Dec 13-am as if yesterday's PM did not exist was committed locally (e3560dd), then the push failed (503 credential-service outage followed by rejected non-ff after remote caught up); backed up that commit to branch backup/stale-enrichment-attempt, reset hard to origin/main, and redid enrichment properly against the real 2026-12-13-pm. DNS still blocked at WebFetch layer — all sourcing via WebSearch. hero_image null across all items."
+    },
+    {
       "run_id": "2026-12-13T17:08:00Z-digest",
       "phase": "digest",
       "status": "success",
