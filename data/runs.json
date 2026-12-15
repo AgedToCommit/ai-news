@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-15T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-15T06:13:00Z",
+      "ended_at": "2026-12-15T06:30:00Z",
+      "wall_time_ms": 1020000,
+      "tokens_used": 44000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 30000,
+        "curation": 12500,
+        "output_write": 1000
+      },
+      "fetches_made": 6,
+      "items_input": 4,
+      "items_output": 4,
+      "items_added": 0,
+      "items_kept": 4,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-15-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Mon Dec 15 2026 (fired 06:13Z). Pre-flight read common.md, index.md, profile.md, control.json (not paused), data/index.json, data/runs.json (last run 2026-12-14T17:35:00Z digest), yesterday's 2026-12-14-pm.json (4 items: 3 Tier-2 Mercor/OpenAI-Aolian/G20-Miami + 1 Tier-3 Rogo). Ran 6 enrichment searches total — 4 focused on the 4 pm items + 2 late-breaking Tier-1 model-release sweeps (no confirmed Tier-1 model release in last 12h). Enrichment outcomes: (1) Mercor — overnight non-development is itself the finding: no OpenAI follow-up pause reported, making the US frontier-lab response a sharp split (Meta out April, Google out this week, OpenAI still in); added ~$3B annualized revenue figure. (2) OpenAI Aolian — added OpenAI spokesperson confirmation to Reuters that subsidiary was 'established to support supply chain operations,' first direct corporate statement. (3) G20 Miami — summit still in session, communiqué expected late Dec 15; status update only. (4) Rogo — added '29 of top 30 global banks' customer-footprint detail and '~5x January valuation' pricing-trajectory framing. All 4 items survived, all 4 enriched with new concrete detail; 0 dropped. Late-breaking adds = 0 (no confirmed Tier-1 model release in the 12h window per two separate searches). hero_image null across all items (DNS block at WebFetch layer persists from prior runs — standard pattern). Wrote 2026-12-15-am.json as NEW file for today's calendar date, updated data/index.json with new entry at top, appended this run entry to data/runs.json."
+    },
+    {
       "run_id": "2026-12-14T17:35:00Z-digest",
       "phase": "digest",
       "status": "success",
