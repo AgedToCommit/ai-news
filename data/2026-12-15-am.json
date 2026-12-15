@@ -2,13 +2,116 @@
   "snapshot_id": "2026-12-15-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-15",
-  "generated_at": "2026-12-15T06:30:00Z",
-  "generated_at_local": "2026-12-15T01:30:00-05:00",
+  "generated_at": "2026-12-15T11:42:00Z",
+  "generated_at_local": "2026-12-15T06:42:00-05:00",
   "phase_history": [
-    { "phase": "enrichment", "ran_at": "2026-12-15T06:13:00Z", "duration_ms": 1020000 }
+    { "phase": "enrichment", "ran_at": "2026-12-15T06:13:00Z", "duration_ms": 1020000 },
+    { "phase": "refresh",    "ran_at": "2026-12-15T11:23:00Z", "duration_ms": 1140000 }
   ],
-  "tier_counts": { "1": 0, "2": 3, "3": 1 },
+  "tier_counts": { "1": 1, "2": 4, "3": 1 },
   "items": [
+    {
+      "id": "deepseek-v41-flash-1214-huawei-training",
+      "tier": 1,
+      "title": "DeepSeek releases V4.1 Flash-1214 checkpoint update, explicitly naming Huawei Ascend 950DT chips in training for the first time — same day Sen. Hawley introduces bill to ban AI chip exports to China",
+      "summary": "DeepSeek released DeepSeek-V4.1-Flash-1214 on December 14, a checkpoint update to the September 2026 V4.1 Flash (552B-parameter MoE, MIT license, 1M-token context). The company disclosed that the update was trained jointly on Nvidia GPUs and Huawei Ascend 950DT chips — the first time DeepSeek has named Huawei hardware in a training statement. DeepSeek had already released Ascend-targeted inference code on December 1–2 and says the system is handling substantial production traffic on Ascend 950 hardware. The -1214 update strengthens computer-use capabilities, with an OSWorld score of 83.3% per the initial release notes (independent benchmarking not yet published). The API endpoint, pricing, and access methods are unchanged; weights are available on Hugging Face and ModelScope. One unconfirmed report from Implicator.ai claims Ascend came first in training and Nvidia handled higher-precision fine-tuning, but no split between Huawei and Nvidia compute is disclosed. The release coincided with Senator Josh Hawley introducing the No AI Chips to China Act (see separate item), which explicitly targets exactly this scenario — US-adjacent hardware being used in Chinese frontier AI training.",
+      "link": "https://technode.com/2026/12/15/deepseek-updates-v4-1-flash-trained-jointly-on-nvidia-and-huawei-ascend-chips/",
+      "why_it_matters": "The Nvidia-dependency assumption — that any frontier-class AI training requires US-controlled hardware — took a visible hit today. DeepSeek's training statement is the first explicit confirmation from a major Chinese lab that Huawei Ascend 950DT is in a production training stack alongside Nvidia, not just handling inference. The timing is not coincidental: Senator Hawley introduced the No AI Chips to China Act on the same day, with floor language tying his bill directly to examples of US hardware reaching Chinese training infrastructure. The practical read for a Python hobbyist is narrow — if you use deepseek-v4.1-flash through the API, nothing changed on your side (same price, same endpoint). The structural read is bigger: if Huawei Ascend continues to narrow the training-compute gap versus Nvidia, the export control thesis — that restricting chip access limits Chinese AI capability — has a harder empirical case to make. The OSWorld score of 83.3% puts the -1214 update in competitive computer-use territory; watch for independent evals (OSWorld, ScreenSpot, WebArena) in the next 48–72 hours to see whether the number holds.",
+      "why_it_matters_brief": "DeepSeek names Huawei Ascend 950DT in a training statement for the first time — the Nvidia-only frontier-training assumption breaks, the same day Hawley introduces a bill to stop it.",
+      "source": {
+        "name": "TechNode",
+        "type": "scrape",
+        "url": "https://technode.com/2026/12/15/deepseek-updates-v4-1-flash-trained-jointly-on-nvidia-and-huawei-ascend-chips/"
+      },
+      "region": "Asia",
+      "hero_image": null,
+      "added_at": "2026-12-15T11:35:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-15T11:35:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        {
+          "source": "Implicator.ai",
+          "url": "https://www.implicator.ai/deepseek-huawei-ascend-nvidia-training-v4-1-flash/",
+          "take": "Surfaces the unconfirmed claim that Huawei Ascend came first in training order, with Nvidia handling higher-precision tuning — if accurate, it would mean Ascend is not just supplementary but the primary training substrate."
+        },
+        {
+          "source": "Startup Fortune",
+          "url": "https://startupfortune.com/deepseek-releases-v41-flash-trained-on-both-nvidia-and-huawei-chips/",
+          "take": "Flags this as the first time DeepSeek has named Huawei hardware in a training statement — the key threshold claim that makes this a hardware-provenance disclosure, not just an inference note."
+        },
+        {
+          "source": "Cryptobriefing",
+          "url": "https://cryptobriefing.com/deepseek-flash-model-nvidia-huawei-chips/",
+          "take": "Corroborating US-angle write-up confirming both the Nvidia + Huawei co-training claim and the unchanged API pricing/endpoint — useful for the 'nothing changes in your Python stack' read."
+        },
+        {
+          "source": "goremy.ai",
+          "url": "https://goremy.ai/blog/articles/deepseek-v4-1-flash-1214-update",
+          "take": "OSWorld score (83.3%) and cost details for the -1214 update; compares the computer-use positioning against the September V4.1 Flash baseline."
+        },
+        {
+          "source": "Huawei Central",
+          "url": "https://www.huaweicentral.com/deepseek-allowing-developers-to-run-its-ai-models-on-huawei-ascend-chips/",
+          "take": "Covers the December 1–2 Ascend inference code release as the groundwork that preceded the -1214 training disclosure; establishes the Ascend production traffic claim as predating the training disclosure."
+        }
+      ]
+    },
+    {
+      "id": "hawley-no-ai-chips-china-act-dec14-2026",
+      "tier": 2,
+      "title": "Sen. Hawley introduces No AI Chips to China Act on December 14 — four-part bill to ban AI chip exports, US support for Chinese AI, research with Chinese companies, and US investment in Chinese AI development; Senate Banking Cmte also folding three separate chip restriction bills into 2027 NDAA",
+      "summary": "Senator Josh Hawley (R-Mo.) introduced the No AI Chips to China Act on December 14, a four-part bill targeting AI hardware and technology flows between the US and China. The bill would: (1) bar the export or diversion of AI chips and AI technology to China; (2) prohibit direct or indirect US support for Chinese AI, including data center services; (3) limit American companies' and universities' AI research with Chinese entities, with penalties affecting federal award eligibility; and (4) prohibit US citizens from investing money in Chinese AI development. The bill was introduced with no co-sponsors reported and has not been referred to committee, making its immediate legislative path unclear. Separately, Senate Banking Committee Chairman Tim Scott is attaching three chip restriction bills to the fiscal 2027 National Defense Authorization Act; Cotton's chip-diversion bill is already folded in, though the NDAA is being held up over Iran war spending restrictions. The Banking Committee is scheduled to question Commerce Secretary Lutnick on December 17 about enforcing current export regulations. Hawley's floor statement tied the bill to the case of Nvidia chips sold to Megaspeed, a Singapore-based firm suspected of diverting advanced chips to Chinese data centers through third-country routing.",
+      "link": "https://www.hawley.senate.gov/hawley-introduces-legislation-to-bar-ai-exports-to-china/",
+      "why_it_matters": "The bill is introduced-only with no co-sponsors, which makes it a signal of direction rather than imminent law — but the direction is worth reading carefully. This is the most expansive AI chip restriction package to come out of a single Senate introduction since the Biden-era export control rules: it goes beyond chips (which the NDAA track already covers) to explicitly target US investment in Chinese AI, university research partnerships, and data center services. The university research restriction is the sharpest edge for people working in AI: a lot of open-source LLM research is bilateral (US-China academic labs building on each other's work), and a bill with federal-funding penalties for research with Chinese entities would materially change that environment if enacted. For a Python hobbyist, nothing in this bill changes your `pip install` on Monday — but the trajectory it represents (each legislative cycle adding a new category of China restriction: first chips, then cloud, now research and investment) is the structural context DeepSeek's same-day Huawei training disclosure landed against. The NDAA track is the one to watch for near-term effect: Cotton's diversion bill and Scott's three additions are more likely to become law than Hawley's standalone introduction.",
+      "why_it_matters_brief": "Hawley's four-part bill targets AI chip exports, US data center support for Chinese AI, university research partnerships, and US investment in Chinese AI — the most expansive proposed restriction package yet, introduced same day DeepSeek named Huawei in a training statement.",
+      "source": {
+        "name": "Josh Hawley Senate",
+        "type": "scrape",
+        "url": "https://www.hawley.senate.gov/hawley-introduces-legislation-to-bar-ai-exports-to-china/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-15T11:35:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-15T11:35:00Z", "by": "refresh", "change": "created" }
+      ],
+      "takes": [
+        {
+          "source": "Benzinga",
+          "url": "https://www.benzinga.com/markets/tech/26/12/64150005/gop-senators-new-bill-aims-to-block-ai-chip-technology-exports-to-china-says-us-must-put-national-security-ahead-of-big-tech-profits-strongest-chip-ban",
+          "take": "Frames the bill as the 'strongest chip ban' proposed to date and surfaces Hawley's framing — 'Big Tech cannot be trusted' on national security — positioning this as a GOP-flank move against industry lobbying on export controls."
+        },
+        {
+          "source": "winzheng.com",
+          "url": "https://www.winzheng.com/en/article/us-congress-ndaa-three-china-ai-chip-curbs-2026",
+          "take": "Details the NDAA track: Senate Banking Cmte Chair Tim Scott attaching three chip restriction bills to the 2027 NDAA, Cotton's diversion bill already folded in — the near-term legislative path that is more likely to become law than Hawley's standalone."
+        },
+        {
+          "source": "ExplainX",
+          "url": "https://explainx.ai/blog/hawley-no-ai-chips-to-china-act-export-ban-investment-ban-nvidia-december-2026",
+          "take": "Detailed four-part breakdown of the bill's provisions, with the Megaspeed (Nvidia → Singapore → China diversion) trigger case that Hawley cited on the floor."
+        },
+        {
+          "source": "CASRAI",
+          "url": "https://casrai.org/news/hawley-no-ai-chips-china-research-bill-december-2026",
+          "take": "Focuses on the research restriction clause — penalties affecting federal awards for US institutions with bilateral AI research with Chinese entities — the provision most directly affecting academic AI labs."
+        },
+        {
+          "source": "shattered.io",
+          "url": "https://shattered.io/hawley-no-ai-chips-to-china-act-four-bans-nvidia-megaspeed-dec-15/",
+          "take": "Plain-language walkthrough of all four bans with the Megaspeed case as the motivation; confirms no co-sponsors or committee referral as of Dec 15."
+        }
+      ]
+    },
     {
       "id": "google-pauses-mercor-ai-data-dec11-2026",
       "tier": 2,
