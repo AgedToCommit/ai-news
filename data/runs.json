@@ -1,6 +1,35 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-15T11:42:00Z-refresh",
+      "phase": "refresh",
+      "status": "success",
+      "started_at": "2026-12-15T11:23:00Z",
+      "ended_at": "2026-12-15T11:42:00Z",
+      "wall_time_ms": 1140000,
+      "tokens_used": 34000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 1000,
+        "deep_fetch": 0,
+        "discovery_search": 28000,
+        "curation": 4000,
+        "output_write": 1000
+      },
+      "fetches_made": 5,
+      "items_input": 8,
+      "items_output": 6,
+      "items_added": 2,
+      "items_kept": 4,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-15-am",
+      "fallback_did_enrichment": false,
+      "error": null,
+      "partial": false,
+      "notes": "Refresh phase 7am EDT Mon Dec 15 2026 (fired 11:23Z). Pre-flight: common.md, refresh.md, index.md, profile.md, control.json (not paused, refresh enabled), data/index.json, data/runs.json (last run ended_at 2026-12-15T06:30:00Z enrichment), 2026-12-15-am.json (4 items: 0 T1 / 3 T2 / 1 T3 — Mercor, OpenAI Aolian, G20 Miami, Rogo). No Tier-1 items in am file, so optional re-pass step N/A. 5 WebSearch queries run (3 extended, 2 standard): (1) G20 communiqué status — not yet published as of 11:30Z, expected 3pm EST (20:00Z); trade deadlock (Brazil + China opposing US draft) dominates summit, AI/Carolina Principles not the sticking point; pm digest to handle outcome. (2) Model releases Dec 15 — surfaced DeepSeek V4.1 Flash-1214 (released Dec 14, TechNode Dec 15 coverage, first Huawei Ascend naming in training statement, OSWorld 83.3%). (3) Hawley No AI Chips to China Act — introduced Dec 14, four-part bill targeting exports/support/research/investment; NDAA track (Scott, Cotton) is near-term law path. (4) DeepSeek detail sweep — confirmed OSWorld, computer-use improvements, unconfirmed Ascend-first claim. (5) Senate chip ban detail sweep. Added 2 items: (a) deepseek-v41-flash-1214-huawei-training (Tier 1, Asia, added_by: refresh); (b) hawley-no-ai-chips-china-act-dec14-2026 (Tier 2, US, added_by: refresh). Both items have same-day thematic connection (DeepSeek trains on Huawei hardware; Hawley introduces bill to prevent this). G20 item left unchanged (communiqué not yet published per refresh window; item already anticipates pm digest pickup). hero_image null across all new items (DNS block at WebFetch layer standard pattern). Final snapshot: 6 items (1 T1 / 4 T2 / 1 T3)."
+    },
+    {
       "run_id": "2026-12-15T06:30:00Z-enrichment",
       "phase": "enrichment",
       "status": "success",
