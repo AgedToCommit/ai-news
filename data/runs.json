@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-16T06:30:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-16T06:13:00Z",
+      "ended_at": "2026-12-16T06:30:00Z",
+      "wall_time_ms": 1020000,
+      "tokens_used": 46000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 0,
+        "tier_ranking": 500,
+        "deep_fetch": 0,
+        "discovery_search": 32000,
+        "curation": 12500,
+        "output_write": 1000
+      },
+      "fetches_made": 9,
+      "items_input": 4,
+      "items_output": 3,
+      "items_added": 0,
+      "items_kept": 3,
+      "items_dropped": 1,
+      "snapshot_written": "2026-12-16-am",
+      "error": null,
+      "partial": false,
+      "notes": "Enrichment phase 2am EST Tue Dec 16 2026 (fired 06:13Z). Pre-flight: common.md, enrichment.md, index.md, brief.md, control.json (not paused, enrichment enabled), data/index.json, data/runs.json (last run ended_at 2026-12-15T17:35:00Z digest). Yesterday's 2026-12-15-pm.json read (4 items: 0 T1 / 3 T2 / 1 T3 — G20 Miami, OpenAI Skydive, Anthropic lockup/Amodei, Anthropic Auto router). Note: on container start the clone was at main 8ee5cc8 (refresh), one commit behind origin/main (64f99ef digest); git pull --ff-only applied before enrichment, bringing in yesterday's pm file. Sub-task 1 (prune + enrich): 9 WebSearch queries run (5 extended, 4 standard): (1) G20 Doral communiqué final text — confirmed Doral Declaration published Dec 15 (WH presidential actions, EU Council, PM Canada), welcomes Carolina Principles as the AI frame; Dec 15 draft 'Super Intelligence throughout' language not visible in Carolina-aligned excerpts of public sources; Brazil signature status unresolved in available secondary coverage. (2) Skydive Mac user reviews — day-one coverage from MacStories, Cult of Mac, TechRadar, Digital Today, DEV Community; OpenAI own speed figures 17x Default / 26x Fastest vs GPT-6.1 Terra, ~2.7h/week Fastest cap shared with Codex, Pro 100 ≈ 5h/week voice listening; DEV red-team retest 8/24 Terra harms reproducing (provisional single-source); EEA/UK/Switzerland Pro exclusion holds; mac-lock + no-Dots-integration limitations. (3) Anthropic ANT lockup Dec 15 trading reaction — shares opened down ~2.7% pre-market, closed Monday +1.2% at $124.74 (~5% intraday reversal); Nasdaq-100 inclusion before Dec 21 open confirmed (JPMorgan Min Moon ~$12.7B passive buying estimate, largest addition in reshuffle); bull targets $165/$164/$150; some outlets attribute Amodei line to Dec 13 CBS News rather than 60 Minutes. (4) Anthropic Auto router Dec 15 update — no new substance since Dec 7 TestingCatalog report, no Anthropic changelog entry, no broader-rollout news → DROP. (5) Dec 16 lab announcements sweep — nothing confirmed in 12h window; GPT-6.3 Astra (Dec 11), Gemini 4 Neon (Nov 18), Lyria 4 / Gemini Decision 2 / OpenAI Beal's Conjecture appear to be aggregator hallucinations or confusion with Dec 12 abc-conjecture proofs. (6) Nasdaq-100 inclusion + JPMorgan $12.7B detail sweep — Reuters/Bloomberg confirmation of Dec 21 Fast Entry inclusion and passive-buying estimate. (7) Doral Declaration + Carolina Principles detail sweep — confirmed Carolina Principles (Chapel Hill Innovation Ministerial, September 2026) as the AI framework welcomed by leaders. (8) Beal's Conjecture claim verification — no OpenAI Beal proof exists; Dec 12 abc-conjecture proofs are the real underlying event. (9) Gemini 4 Neon / Decision 2 verification — Neon released Nov 18, no Dec 15 Gemini release. Primary host WebFetch calls (whitehouse.gov, theneuron.ai) blocked at DNS layer (standard pattern). Decisions: KEEP + ENRICH ×3 (G20 Miami, OpenAI Skydive, Anthropic lockup/Amodei), DROP ×1 (Auto router, reason: no new substance since Dec 7 report). Sub-task 2 (late-breaking): zero items added — nothing in the strict last-12-hours window rose to Tier-1/2 significance; all candidate items (GPT-6.3 Astra, Gemini 4 Neon, Nano Banana 3, Claude Duet GA) are >12h old or unverified-aggregator-only. Final snapshot: 3 items (0 T1 / 3 T2 / 0 T3). hero_image null across all items (DNS block at WebFetch layer standard pattern — unable to verify og:image returns 200 OK)."
+    },
+    {
       "run_id": "2026-12-15T17:35:00Z-digest",
       "phase": "digest",
       "status": "success",
