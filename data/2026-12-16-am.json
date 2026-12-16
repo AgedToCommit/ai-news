@@ -2,12 +2,13 @@
   "snapshot_id": "2026-12-16-am",
   "snapshot_type": "am",
   "calendar_date": "2026-12-16",
-  "generated_at": "2026-12-16T06:30:00Z",
-  "generated_at_local": "2026-12-16T01:30:00-05:00",
+  "generated_at": "2026-12-16T11:40:00Z",
+  "generated_at_local": "2026-12-16T06:40:00-05:00",
   "phase_history": [
-    { "phase": "enrichment", "ran_at": "2026-12-16T06:13:00Z", "duration_ms": 1020000 }
+    { "phase": "enrichment", "ran_at": "2026-12-16T06:13:00Z", "duration_ms": 1020000 },
+    { "phase": "refresh",    "ran_at": "2026-12-16T11:23:00Z", "duration_ms": 1020000 }
   ],
-  "tier_counts": { "1": 0, "2": 3, "3": 0 },
+  "tier_counts": { "1": 0, "2": 5, "3": 0 },
   "items": [
     {
       "id": "g20-miami-summit-ai-dec14-2026",
@@ -204,6 +205,103 @@
           "source": "Pomegra",
           "url": "https://pomegra.io/news/anthropic-ant-lock-up-expires-freeing-303m-shares",
           "take": "Simple read of the 303M-shares / 2.2%-of-outstanding framing; clean reference for the headline lockup numbers if the Bloomberg piece paywalls."
+        }
+      ]
+    },
+    {
+      "id": "openai-beal-conjecture-proof-dec2026",
+      "tier": 2,
+      "title": "OpenAI quietly posts four manuscripts to its public GitHub math repository claiming an AI-generated proof of Beal's Conjecture — a $1M open problem since 1993; Lean formalization reportedly runs clean on the central theorem; no outside number theorist has verified the core result",
+      "summary": "OpenAI uploaded four manuscripts to its public GitHub math repository on December 15 claiming an AI-generated proof of Beal's Conjecture — the number-theory problem open since 1993 with a $1 million AMS prize attached. The company made no formal announcement; the main paper is 45 pages, with the manuscript dated December 14. A separate Lean formalization file has been reported to run without errors on the central theorem, but it covers a different argument than the main manuscript, and no outside number theorist has confirmed the core result. The proof also claims a new proof of Fermat's Last Theorem as a corollary. Under Beal Prize rules, the $1 million is not yet in play — it requires a peer-reviewed proof and a waiting period after publication. The model that generated the work is an unreleased internal OpenAI system, not publicly accessible via any API.",
+      "link": "https://cryptobriefing.com/openai-ai-model-beals-conjecture-proof/",
+      "why_it_matters": "This is the first time a major AI lab has posted a claimed machine-generated proof of a major open number-theory problem with a named prize attached — a threshold moment worth noting even with the caveats piled high. Three reads: (1) The manuscripts are unverified — no outside number theorist has confirmed the result, the Lean formalization covers only part of the argument, and the Prize rules require peer review plus a waiting period before the $1M is awarded. How the mathematical community responds over the next 1–4 weeks will determine whether this is an AI-reasoning milestone or an elaborate but ultimately flawed attempt. (2) OpenAI's quiet GitHub upload without a press release is telling — either the company lacks internal confidence at the 'hold a press conference' level, or it is deliberately seeding external review before claiming the prize. The pattern — dropping work quietly and letting coverage spread — is different from the Skydive or Sora launches. (3) The model is unreleased, so you cannot replicate the work from an API call today. The practical relevance for a Python hobbyist is not that you can now do frontier math with the tools you have; it is that if the proof holds up, it marks the first time AI crossed a formal mathematics barrier that has resisted expert human effort for 33 years, and that changes the frame for what 'AI-assisted mathematical research' means going into 2027.",
+      "why_it_matters_brief": "OpenAI quietly posted a claimed AI-generated proof of Beal's Conjecture on GitHub (Dec 15) — four manuscripts, no formal announcement, no outside expert verification yet; first major-lab claim of this kind on a prized open problem.",
+      "source": {
+        "name": "CryptoBriefing",
+        "type": "scrape",
+        "url": "https://cryptobriefing.com/openai-ai-model-beals-conjecture-proof/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-16T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-16T11:23:00Z", "by": "refresh", "change": "created — Dec 15 GitHub upload confirmed by multiple independent outlets (unite.ai, cryptobriefing, maccus.fr, steamdb); previous enrichment search (ended 06:30Z Dec 16) returned no Beal proof (likely queried before full coverage indexed — enrichment notes attributed the Beal story to 'confusion with Dec 12 abc-conjecture proofs'); classified as new for the refresh window" }
+      ],
+      "takes": [
+        {
+          "source": "CryptoBriefing",
+          "url": "https://cryptobriefing.com/openai-ai-model-beals-conjecture-proof/",
+          "take": "Coverage of OpenAI's GitHub upload — four manuscripts, Dec 15, unreleased model, Lean formalization, no outside verification yet."
+        },
+        {
+          "source": "Unite AI",
+          "url": "https://www.unite.ai/openai-releases-model-generated-proof-of-beals-conjecture/",
+          "take": "Details on the 45-page main paper and the separate Lean file; notes that the Lean proof covers a different argument than the main manuscript."
+        },
+        {
+          "source": "MACCUS",
+          "url": "https://maccus.fr/en/openai-beal-conjecture/",
+          "take": "Coverage noting the $1 million Beal Prize and the peer-review waiting-period requirement before the prize is awarded."
+        },
+        {
+          "source": "SteamDB (AI)",
+          "url": "https://steamdb.com/en/ai/openai-beal-conjecture-proof",
+          "take": "Notes the Fermat's Last Theorem corollary claim; also captures the $1 million prize framing and Lean verification status."
+        }
+      ]
+    },
+    {
+      "id": "jack-clark-anthropic-singularity-london-dec2026",
+      "tier": 2,
+      "title": "Anthropic co-founder Jack Clark tells London conference the AI singularity 'basically' began this summer — cites AI-driven mathematics advances; BBC fact-check and academic critics push back; Altman also says singularity is 'very close'",
+      "summary": "Jack Clark, Anthropic co-founder, told a London conference around December 15 that his main work now is 'preparing for the singularity, which we basically think started this summer.' Clark pointed to AI-driven mathematics advances as evidence, citing a claim by one mathematician that Claude helped solve the Riemann hypothesis — a result that has not been independently verified. The BBC and AI researchers pushed back: recursive self-improvement has not happened; the singularity as traditionally defined (AI surpassing humans at all tasks or self-improving without human help) has not been confirmed by any external metric. OpenAI CEO Sam Altman has separately said he believes the singularity is 'very close.' No official Anthropic press statement or blog post accompanied Clark's remarks.",
+      "link": "https://unusualwhales.com/news/anthropic-jack-clark-singularity-begun-humans-keep-pace",
+      "why_it_matters": "The claim matters for two reasons worth keeping distinct. (1) Clark's framing — that Anthropic is operating on the assumption that the singularity has started, as an internal company orientation — is new and specific. That is different from a prediction. It suggests Anthropic's internal planning is calibrated to a world where AI-driven progress is already compounding faster than the standard product-roadmap assumption. That is a data point about how a safety-focused lab that also just went public is thinking about its own trajectory. (2) The expert pushback is correct on the strict definition: recursive self-improvement at scale has not been publicly demonstrated, and 'the singularity' as a formal concept has not been crossed by any verifiable metric. The gap between the claim and the evidence is part of the story — it tells you something about lab communication strategy as much as about technical reality. For a Python hobbyist: none of this changes what you can build today, but if Anthropic's founders are publicly calibrating to a 'singularity already started' frame, it means the labs' internal product and safety planning timelines are compressing in ways that will show up in what they ship in 2027. This item sits interestingly next to the Anthropic lockup/Amodei and pretraining-delay items also in this snapshot — the company is simultaneously delaying its next model for safety reasons and has a co-founder saying the singularity has started. That is the tension to watch through Q1 2027.",
+      "why_it_matters_brief": "Anthropic's Jack Clark says the company is 'preparing for a singularity it basically thinks started this summer' — a planning orientation claim, not a verified milestone; expert pushback correctly notes recursive self-improvement at scale has not been demonstrated.",
+      "source": {
+        "name": "Unusual Whales",
+        "type": "scrape",
+        "url": "https://unusualwhales.com/news/anthropic-jack-clark-singularity-begun-humans-keep-pace"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-16T11:23:00Z",
+      "added_by": "refresh",
+      "last_revision_by": "refresh",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-16T11:23:00Z", "by": "refresh", "change": "created — London conference statement around Dec 15; coverage expanded to 10+ outlets by Dec 16 morning; not captured in enrichment run (enrichment notes list zero items added in sub-task 2)" }
+      ],
+      "takes": [
+        {
+          "source": "Unusual Whales",
+          "url": "https://unusualwhales.com/news/anthropic-jack-clark-singularity-begun-humans-keep-pace",
+          "take": "Coverage of Clark's statement; notes the Riemann hypothesis mathematician claim and Altman's parallel 'very close' statement."
+        },
+        {
+          "source": "TickerNews",
+          "url": "https://tickernews.co/anthropic-co-founder-claims-ai-singularity-has-begun/",
+          "take": "Coverage noting Anthropic's internal orientation language — 'preparing for the singularity' rather than 'predicting' it."
+        },
+        {
+          "source": "Newscord (10-outlet framing)",
+          "url": "https://newscord.org/article/jack-clark-says-anthropic-believes-singularity-began-this-summer-as-ai-advances--Story_20261215_Pointatwhichhumansca4e2631eb",
+          "take": "Meta-coverage of how 10 outlets framed the claim — useful for calibrating how much variation is in Clark's words vs. editorial angle."
+        },
+        {
+          "source": "ExplainX (claims checked)",
+          "url": "https://explainx.ai/blog/jack-clark-anthropic-singularity-started-this-summer-london-bbc-skeptics-claimed-vs-verified-december-2026",
+          "take": "ExplainX fact-check separating verified (Clark said it, London conference, Riemann claim is by one mathematician) from unverified (Riemann proof itself, recursive self-improvement happening)."
+        },
+        {
+          "source": "SSBCrack News",
+          "url": "https://news.ssbcrack.com/anthropic-co-founder-says-singularity-began-this-summer-but-experts-push-back/",
+          "take": "Academic pushback: Gina Neff (Queen Mary University) calls it a science-fiction concept; BBC notes recursive self-improvement has not happened."
         }
       ]
     }
