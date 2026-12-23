@@ -5,19 +5,36 @@
   "generated_at": "2026-12-23T06:28:00Z",
   "generated_at_local": "2026-12-23T01:28:00-05:00",
   "phase_history": [
-    { "phase": "enrichment", "ran_at": "2026-12-23T06:13:00Z", "duration_ms": 900000 }
+    {
+      "phase": "enrichment",
+      "ran_at": "2026-12-23T06:13:00Z",
+      "duration_ms": 900000
+    },
+    {
+      "phase": "refresh",
+      "ran_at": "2026-12-23T11:23:00Z",
+      "duration_ms": 420000
+    }
   ],
-  "tier_counts": { "1": 0, "2": 0, "3": 1 },
+  "tier_counts": {
+    "1": 0,
+    "2": 0,
+    "3": 1
+  },
   "items": [
     {
       "id": "openai-gpt-5-6-sol-terra-retirement-dec23-2026",
       "tier": 3,
-      "title": "OpenAI retires GPT-5.6 Sol and GPT-5.6 Terra today — ChatGPT Chat loses Sol; Work and Codex lose both, with Codex auto-migrating open threads (Sol → GPT-6.2 Sol, Terra → GPT-6.1 Terra); API access to GPT-5.6 Sol is not affected",
-      "summary": "OpenAI's November 23 release notes set today, December 23, as the deprecation date for GPT-5.6 Sol in the ChatGPT Chat tab and for both GPT-5.6 Sol and GPT-5.6 Terra in ChatGPT Work and Codex. Codex removed Sol and Terra from most users' model pickers on December 2 but kept existing threads running; starting today, those threads auto-switch at the next message — Sol threads move to GPT-6.2 Sol, Terra threads move to GPT-6.1 Terra. Multiple secondary summaries say the API is not covered by the notice and that GPT-5.6 Sol remains callable there for now, though the OpenAI release-notes page itself used the word 'targeting,' so operators should re-check the official page before locking in runbooks.",
+      "title": "OpenAI retires GPT-5.6 Sol and GPT-5.6 Terra today \u2014 ChatGPT Chat loses Sol; Work and Codex lose both, with Codex auto-migrating open threads (Sol \u2192 GPT-6.2 Sol, Terra \u2192 GPT-6.1 Terra); API access to GPT-5.6 Sol is not affected",
+      "summary": "OpenAI's November 23 release notes set today, December 23, as the deprecation date for GPT-5.6 Sol in the ChatGPT Chat tab and for both GPT-5.6 Sol and GPT-5.6 Terra in ChatGPT Work and Codex. Codex removed Sol and Terra from most users' model pickers on December 2 but kept existing threads running; starting today, those threads auto-switch at the next message \u2014 Sol threads move to GPT-6.2 Sol, Terra threads move to GPT-6.1 Terra. Multiple secondary summaries say the API is not covered by the notice and that GPT-5.6 Sol remains callable there for now, though the OpenAI release-notes page itself used the word 'targeting,' so operators should re-check the official page before locking in runbooks.",
       "link": "https://openai.com/products/release-notes",
-      "why_it_matters": "If you use Codex for day-to-day coding, your next message in any surviving GPT-5.6 Sol thread will silently get answered by GPT-6.2 Sol instead — same product surface, different model, different behavior. That's worth knowing before the next time you reopen a half-finished Python or HTML/CSS Codex thread and get a response that doesn't quite match what the earlier turns were converging on. The API carve-out also matters if any of your scripts pin `gpt-5.6-sol` by name: they'll keep working for now but should be on a list to retest against the 6.x models at some point.",
-      "why_it_matters_brief": "Codex auto-switches open GPT-5.6 Sol threads to GPT-6.2 Sol today — same thread, different model, so a mid-flight coding session may suddenly behave differently.",
-      "source": { "name": "OpenAI Release Notes", "type": "scrape", "url": "https://openai.com/products/release-notes" },
+      "why_it_matters": "If you use Codex for day-to-day coding, your next message in any surviving GPT-5.6 Sol thread will silently get answered by GPT-6.2 Sol instead \u2014 same product surface, different model, different behavior. That's worth knowing before the next time you reopen a half-finished Python or HTML/CSS Codex thread and get a response that doesn't quite match what the earlier turns were converging on. The API carve-out also matters if any of your scripts pin `gpt-5.6-sol` by name: they'll keep working for now but should be on a list to retest against the 6.x models at some point.",
+      "why_it_matters_brief": "Codex auto-switches open GPT-5.6 Sol threads to GPT-6.2 Sol today \u2014 same thread, different model, so a mid-flight coding session may suddenly behave differently.",
+      "source": {
+        "name": "OpenAI Release Notes",
+        "type": "scrape",
+        "url": "https://openai.com/products/release-notes"
+      },
       "region": "US",
       "hero_image": null,
       "added_at": "2026-12-23T06:25:00Z",
@@ -26,11 +43,15 @@
       "enriched_overnight": true,
       "promoted_from_am": false,
       "revisions": [
-        { "at": "2026-12-23T06:25:00Z", "by": "enrichment", "change": "created (late-breaking mini-digest; yesterday's pm was empty)" }
+        {
+          "at": "2026-12-23T06:25:00Z",
+          "by": "enrichment",
+          "change": "created (late-breaking mini-digest; yesterday's pm was empty)"
+        }
       ],
       "takes": []
     }
   ],
   "dropped_in_phase": [],
-  "notes": "Yesterday's pm (2026-12-22-pm) was empty (partial) — Monday's 1pm digest found nothing verifiable through the network-policy blocks that have been persistent all month (openai.com, deepmind.google, blog.google, research.meta.ai, mistral.ai, huggingface.co, simonwillison.net, latent.space, importai.substack.com, thezvi.substack.com all fail DNS from this session; only anthropic.com and web search remain reachable). Per enrichment.md fallback, skipped prune+enrich and ran a late-breaking pass on the last ~12 hours. Anthropic news page shows a single untitled 'December 23, 2026' placeholder under Announcements with no title, link, image, or summary rendered — not includable without fabrication. Web searches for Dec 22 and overnight Dec 23 model releases from OpenAI, Google DeepMind, Meta, xAI, Alibaba Qwen, Moonshot, and DeepSeek surfaced no verifiable Tier-1 or Tier-2 drops in the window; most results were weeks-old (Grok 4.8 'next week' tease from Dec 18, Gemini Helium Dec 18, Muse Glimmer 1.5 Dec 18 — all already captured in yesterday's am file) or from 2025. The only overnight event with solid cross-source corroboration is the OpenAI GPT-5.6 Sol/Terra retirement taking effect today — announced November 23 but actually happening now, with Codex thread auto-migration kicking in. Added as a single Tier-3 item. Nothing fabricated. The 7am refresh should sweep again once Asia/Europe business hours index Dec 22 reactions to the Anthropic Opus/Sonnet 5.6 release (Artificial Analysis, Vals AI, Nathan Lambert, Simon Willison) and whatever the Anthropic Dec 23 placeholder resolves to."
+  "notes": "Yesterday's pm (2026-12-22-pm) was empty (partial) \u2014 Monday's 1pm digest found nothing verifiable through the network-policy blocks that have been persistent all month (openai.com, deepmind.google, blog.google, research.meta.ai, mistral.ai, huggingface.co, simonwillison.net, latent.space, importai.substack.com, thezvi.substack.com all fail DNS from this session; only anthropic.com and web search remain reachable). Per enrichment.md fallback, skipped prune+enrich and ran a late-breaking pass on the last ~12 hours. Anthropic news page shows a single untitled 'December 23, 2026' placeholder under Announcements with no title, link, image, or summary rendered \u2014 not includable without fabrication. Web searches for Dec 22 and overnight Dec 23 model releases from OpenAI, Google DeepMind, Meta, xAI, Alibaba Qwen, Moonshot, and DeepSeek surfaced no verifiable Tier-1 or Tier-2 drops in the window; most results were weeks-old (Grok 4.8 'next week' tease from Dec 18, Gemini Helium Dec 18, Muse Glimmer 1.5 Dec 18 \u2014 all already captured in yesterday's am file) or from 2025. The only overnight event with solid cross-source corroboration is the OpenAI GPT-5.6 Sol/Terra retirement taking effect today \u2014 announced November 23 but actually happening now, with Codex thread auto-migration kicking in. Added as a single Tier-3 item. Nothing fabricated. The 7am refresh should sweep again once Asia/Europe business hours index Dec 22 reactions to the Anthropic Opus/Sonnet 5.6 release (Artificial Analysis, Vals AI, Nathan Lambert, Simon Willison) and whatever the Anthropic Dec 23 placeholder resolves to. Refresh 11:23Z: Anthropic news still shows only an empty Dec 23 header (newest posts Dec 21); web search found no verifiable overnight releases. No items added."
 }
