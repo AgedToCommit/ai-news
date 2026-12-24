@@ -1,0 +1,79 @@
+{
+  "snapshot_id": "2026-12-24-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-24",
+  "generated_at": "2026-12-24T06:30:00Z",
+  "generated_at_local": "2026-12-24T01:30:00-05:00",
+  "phase_history": [
+    { "phase": "enrichment", "ran_at": "2026-12-24T06:13:00Z", "duration_ms": 1020000 }
+  ],
+  "tier_counts": { "1": 0, "2": 1, "3": 1 },
+  "items": [
+    {
+      "id": "anthropic-oss-scanner-early-results-dec-22-2026",
+      "tier": 2,
+      "title": "Anthropic shares two months of OSS Scanner results — 594 projects, 85,077 reports sent, 21,337 patched, median fix 6.6 days — with new GitHub Security Advisory reporting and dependency alerts",
+      "summary": "OSS Scanner, Anthropic's free opt-in tool that uses Claude to find and patch open-source vulnerabilities, published its first results post since the October launch. As of December 15, 594 projects had opted in and maintainers had patched 21,337 of the scanner's 85,077 reports; of the 12,253 reports (14%) rated high or critical severity, 36% have been patched. Median time to fix is 6.6 days overall and 4.7 days for high/critical, and cumulative patch rate for high/critical across OSS Scanner plus the earlier manual CVD program is 35%. Follow-on coverage adds a few data points the post itself touched on but third-party trackers now confirm: 733 identifiers issued to date (230 CVE records and 503 GitHub Security Advisories), Claude-written patches reverted 0.2% of the time versus 2.3% for maintainer-written patches, and 88% of critical/high-severity candidate vulnerabilities met CVD standards on Anthropic's internal validation. curl maintainer Daniel Stenberg has publicly credited the scanner with surfacing bugs worth fixing in curl. The main critique in follow-up pieces: reports go out without a human-in-the-loop review step, and some fixes land in dependencies without a CVE or public advisory attached. New this month: reports now arrive as GitHub Security Advisories on enrolled projects, and the scanner can alert maintainers to vulnerabilities in their dependencies (not just their own code).",
+      "link": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "why_it_matters": "This is the first serious longitudinal look at what happens when a frontier model is pointed at open-source security at scale — not benchmarks, but real patches landing in real repos, measured in days. If you've ever imported a Python package and wondered who's watching it for bugs, the honest answer used to be 'nobody with capacity.' Now there's a system that will scan your project for free, send you a patch-ready pull request, and — new this month — also warn you about flaws in the packages you depend on. The GitHub Security Advisory integration is the operationally interesting piece: maintainers don't have to adopt a new dashboard, the reports just show up where security reports already live. The revert-rate number (0.2% vs 2.3% for human-written) is the surprise: on this one dimension, Claude's patches are stickier than the ones maintainers write themselves. Worth knowing even if you're not maintaining anything public, because the dependency-alert feature is the kind of thing that will quietly start reducing the risk of pulling random libraries into a hobby project. The criticism — that reports ship without human review, and fixes sometimes land silently — is the honest tradeoff; it's the reason the patch rate is as high as it is.",
+      "why_it_matters_brief": "Real patches landing in real repos, 733 identifiers issued and Claude-written patches reverted 10x less often than maintainers' own — the clearest look yet at a frontier model doing OSS security at scale.",
+      "source": {
+        "name": "Anthropic Research",
+        "type": "scrape",
+        "url": "https://www.anthropic.com/research"
+      },
+      "region": "US",
+      "hero_image": {
+        "url": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+        "alt": "OSS Scanner: Early results and updates — illustration for Anthropic's open-source vulnerability scanning tool post",
+        "source": "og:image"
+      },
+      "added_at": "2026-12-23T17:30:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-23T17:30:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-24T06:30:00Z", "by": "enrichment", "change": "added 230-CVE/503-GHSA identifier totals, revert-rate comparison (0.2% vs 2.3%), 88% CVD-standard accuracy, Daniel Stenberg curl credit, and the no-human-review critique from follow-up coverage; updated brief" }
+      ],
+      "takes": [
+        { "source": "JFrog Blog", "url": "https://jfrog.com/blog/anthropics-free-oss-scanner/", "take": "Walks through what the scanner means for engineering teams and the dependency-alert path." },
+        { "source": "Implicator", "url": "https://www.implicator.ai/anthropic-oss-scanner-free-unreviewed-bug-reports/", "take": "Argues the no-human-review step is a real tradeoff — reports go straight to maintainers." },
+        { "source": "Beri.net", "url": "https://www.beri.net/article/anthropic-cyber-mission-oss-scanner-no-human-review-no-public-advisory-sca-critical-infrastructure-defense-program", "take": "Notes some fixes land in dependencies without a CVE or public advisory attached." }
+      ]
+    },
+    {
+      "id": "anthropic-claude-dark-matter-ben-safdi-dec-22-2026",
+      "tier": 3,
+      "title": "'Will Claude discover dark matter? No, but it can help (a lot)' — UC Berkeley's Ben Safdi on using Claude to design the Cal Axion LC (CAL) experiment, with a half-meter prototype due to start in early 2027",
+      "summary": "Ben Safdi, a UC Berkeley theoretical particle physicist and 2026 New Horizons in Physics Prize winner, wrote a guest post on Anthropic's research blog describing how he and his collaborators are using Claude in the design of a new axion dark-matter experiment called the Cal Axion LC (CAL). The post walks through where the model has helped — generating candidate detector geometries, doing numerical sanity checks on cross-sections, and (most interestingly) proving a hidden mathematical duality between two previously unrelated dark-matter frameworks — and where it hasn't, which is anywhere the physics intuition needs to drive the question. New context from follow-up reading: a half-meter prototype of the detector is being built at Berkeley now and will first run in early 2027; the full-scale CAL experiment is not yet funded; and Safdi credits the Claude-assisted design work with roughly halving the expected build cost. Safdi is explicit that the title's answer is 'no' — the value sits in accelerating the mechanical parts of the pipeline, not in asking the right physics question.",
+      "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "why_it_matters": "If you've ever wondered what 'using an LLM for science' actually looks like day-to-day, this is a cleaner picture than most — written by the scientist, not the lab. The useful bit for a hobbyist coder is the honest breakdown of what Claude did well (routine derivations, geometry iteration, catching errors in notation-heavy work) versus what it didn't (asking the right physics question in the first place). Same split you'd see in a Python/HTML project: the model is great at the mechanical scaffolding and the fiddly bits, less so at deciding what the project should actually be. The new concrete detail worth filing away is the cost claim — if an LLM in the design loop is genuinely halving the expected build cost of a physics experiment, that's a tangible example of 'LLM as cost lever', not just 'LLM as productivity multiplier'. The half-meter prototype starting in early 2027 is also a useful anchor: this isn't a thought experiment, there will be real hardware results to check back on.",
+      "why_it_matters_brief": "A working physicist's honest account of the mechanical-scaffolding-vs-direction split — plus a concrete cost claim (roughly halved) and a half-meter prototype starting in early 2027.",
+      "source": {
+        "name": "Anthropic Research",
+        "type": "scrape",
+        "url": "https://www.anthropic.com/research"
+      },
+      "region": "US",
+      "hero_image": {
+        "url": "https://assets.claude.com/f4594048a9bad85f64833e00066932767c75375e.jpg",
+        "alt": "Will Claude discover dark matter? — illustrated banner for Ben Safdi's Anthropic guest post on the CAL axion dark-matter experiment",
+        "source": "og:image"
+      },
+      "added_at": "2026-12-23T17:30:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-23T17:30:00Z", "by": "digest", "change": "created" },
+        { "at": "2026-12-24T06:30:00Z", "by": "enrichment", "change": "added half-meter prototype timeline (first run early 2027), full-scale CAL not yet funded, and Safdi's roughly-half cost claim; updated brief" }
+      ],
+      "takes": []
+    }
+  ],
+  "dropped_in_phase": [],
+  "notes": "Enrichment for 2026-12-24-am. Yesterday's pm had 2 items (Tier 2 OSS Scanner Dec-22 results; Tier 3 Safdi dark-matter guest post). Both survived enrichment with meaningful new context from follow-up web searches (OSS Scanner: 230 CVE + 503 GHSA identifier split, Claude-patch revert-rate 0.2% vs maintainer 2.3%, 88% CVD-standard accuracy, Stenberg curl credit, no-human-review critique; Safdi: half-meter prototype at Berkeley with early-2027 first run, full-scale CAL unfunded, ~half cost claim). Nothing dropped. Late-breaking pass: Anthropic news page's Dec 24 slot is an untitled Announcements placeholder with no content (not includable); two web searches for Dec 23/Dec 24 Tier-1 model releases across OpenAI/Anthropic/Google/Meta/xAI/Mistral surfaced no verifiable releases dated Dec 23 or Dec 24 — most recent confirmed Tier-1 remains the Dec 21 Opus 5.6/Sonnet 5.6 drop already captured on Dec 22-am. No late-breaking items added. Network policy continues to block openai.com, blog.google, deepmind.google, ai.meta.com, mistral.ai, x.ai, huggingface.co, simonwillison.net, latent.space, interconnects.ai, deeplearning.ai, importai.substack.com, oneusefulthing.org, aisnakeoil.com, news.ycombinator.com, reddit.com, techcrunch.com, theverge.com, wired.com, github.blog, api.github.com — month-long block unchanged. Nothing fabricated. Marking partial: true for the restricted fetch surface; the two items themselves are solid and now carry real overnight enrichment."
+}
