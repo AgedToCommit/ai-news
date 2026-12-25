@@ -1,0 +1,104 @@
+{
+  "snapshot_id": "2026-12-25-am",
+  "snapshot_type": "am",
+  "calendar_date": "2026-12-25",
+  "generated_at": "2026-12-25T06:25:00Z",
+  "generated_at_local": "2026-12-25T01:25:00-05:00",
+  "phase_history": [
+    {
+      "phase": "digest",
+      "ran_at": "2026-12-24T17:08:00Z",
+      "duration_ms": 1320000
+    },
+    {
+      "phase": "enrichment",
+      "ran_at": "2026-12-25T06:13:00Z",
+      "duration_ms": 720000
+    }
+  ],
+  "tier_counts": {
+    "1": 1,
+    "2": 0,
+    "3": 0
+  },
+  "items": [
+    {
+      "id": "openai-gpt-6-2-cyber-daybreak-red-dec21-2026",
+      "tier": 1,
+      "title": "OpenAI launches GPT-6.2 Cyber for Daybreak Red — 82.7% arbitrary-code-execution on ExploitBench Plus vs Gemini Titanium 63.5% and Claude Mythos 5.2 36.5%, with fewer cyber-research refusals and bundled GPT-6.3 Astra access",
+      "summary": "On December 21 — the same day Anthropic announced Opus 5.6 and Sonnet 5.6 — OpenAI launched GPT-6.2 Cyber, a cybersecurity-specialized model that finds exploits, writes patches, and then attacks its own patches to test whether they hold up, including on binaries it has no source code for. Rollout is restricted to vetted Daybreak Red customers (OpenAI's defender-only program) and is also offered through Amazon Bedrock. On OpenAI's own ExploitBench Plus benchmark, GPT-6.2 Cyber reached arbitrary code execution in 43 of 52 tasks (82.7%) — compared with 33 of 52 (63.5%) for Google's Gemini Titanium and 36.5% for Anthropic's Claude Mythos 5.2 — while reportedly using roughly 80% fewer output tokens than Gemini Titanium to get there. Follow-up coverage adds three numbers that were not in the launch post: GPT-6.3 Astra (OpenAI's own flagship) scores 71.2% on the same benchmark, so GPT-6.2 Cyber only solves six more tasks than Astra but burns about 2.2× the output tokens doing it; on the Binary ExploitBench variant GPT-6.2 Cyber lands at 93.3% (up from 26.7% for its predecessor GPT-6 Cyber), with Astra right behind at 91.1%; and on RemoteExploitBench at maximum reasoning effort it finishes 100% of tasks while Astra finishes zero. The important caveat that most outlets have now flagged: every benchmark feeds the model the target vulnerability up front, so these scores measure exploit construction, not bug discovery. The launch comes with two companion changes aimed at security pros: all Daybreak Red customers now also get GPT-6.3 Astra with fewer cybersecurity-research refusals than the public version, and Daybreak Blue (the tier-two defender program running GPT-6 Astra and GPT-6.1 Sol) is expanding, though OpenAI has not committed to pushing GPT-6.2 Cyber itself down to the Blue tier yet. OpenAI did not disclose pricing. This supersedes GPT-6 Cyber (November 5, 48.5% on ExploitGym, Preparedness Framework Critical) and continues the pattern where the cyber variant trails the generalist flagship by about six weeks.",
+      "link": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "why_it_matters": "This is the clearest head-to-head on frontier-lab cybersecurity models so far: on OpenAI's own benchmark the three lab-specialized cyber variants land at 82.7 / 63.5 / 36.5, and the gap between first and third is the largest the public has seen in this category. The fresher numbers from follow-up coverage sharpen the real story — GPT-6.2 Cyber only beats OpenAI's own flagship Astra by six tasks on ExploitBench Plus (82.7 vs 71.2) and spends 2.2× the tokens to do it, which starts to look less like a different model and more like Astra with much more thinking time allowed; the bigger separation is on Binary ExploitBench and RemoteExploitBench, where the specialized model does something the generalist can't. It also fills in one of the questions left open from the October–November OSS Scanner story already in your morning section: the labs are converging on the same product shape — a hardened, access-gated cyber model that will both find bugs and try to break its own fixes — but they're pricing access very differently. OpenAI is going vetted-defender-only; Anthropic's OSS Scanner is free opt-in for any public repo. For a hobbyist coder, the practical read is that the model doing the most aggressive security work on frontier models is now the one you can't sign up for unless you're an approved defender shop, and the one you *can* sign up for (OSS Scanner) is deliberately a less-sharp knife because it has to be safe to point at random repos without human review. The caveat worth filing: every one of these benchmarks is handed the target vulnerability on a plate, so the scores measure exploit *construction* skill, not finding the bug in the first place — a real-world defender workflow has to do both. The bundled GPT-6.3 Astra 'with fewer refusals' is the quieter story worth filing away: it's the first time OpenAI has publicly loosened guardrails on its flagship for a specific professional cohort rather than only via a dedicated variant — the shape of how 'tiered access' actually plays out.",
+      "why_it_matters_brief": "Specialized cyber model only beats OpenAI's own flagship by six tasks on ExploitBench Plus and costs 2.2× the tokens — and all the benchmarks hand it the vulnerability up front, so this is construction skill, not bug discovery.",
+      "source": {
+        "name": "OpenAI",
+        "type": "scrape",
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-24T17:30:00Z",
+      "added_by": "digest",
+      "last_revision_by": "enrichment",
+      "enriched_overnight": true,
+      "promoted_from_am": false,
+      "revisions": [
+        {
+          "at": "2026-12-24T17:30:00Z",
+          "by": "digest",
+          "change": "created"
+        },
+        {
+          "at": "2026-12-25T06:20:00Z",
+          "by": "enrichment",
+          "change": "added task-level ExploitBench Plus breakdown (43/52), GPT-6.3 Astra comparison (71.2%, 2.2× tokens for +6 tasks), Binary ExploitBench (93.3% vs predecessor's 26.7%, Astra 91.1%) and RemoteExploitBench (100% vs 0%) numbers from follow-up coverage; added the construction-vs-discovery caveat that every benchmark feeds the model the target vulnerability; updated why_it_matters and brief"
+        }
+      ],
+      "takes": [
+        {
+          "source": "SiliconAngle",
+          "url": "https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/",
+          "take": "Headlines the 'finds exploits, writes patches, and attacks its own patches' framing; access via Daybreak Red and Amazon Bedrock."
+        },
+        {
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+          "take": "Plays up the quieter story — OpenAI is loosening GPT-6.3 Astra guardrails for approved defender teams."
+        },
+        {
+          "source": "Neowin",
+          "url": "https://neowin.net/news/openais-gpt-62-cyber-beats-googles-gemini-titanium-while-using-80-fewer-output-tokens",
+          "take": "Flags the ~80% fewer output tokens vs Gemini Titanium efficiency claim."
+        },
+        {
+          "source": "CryptoBriefing",
+          "url": "https://cryptobriefing.com/openai-gpt-6-2-cyber-daybreak/",
+          "take": "Summarises the three-way benchmark comparison with Gemini Titanium and Mythos 5.2."
+        },
+        {
+          "source": "CSO Online",
+          "url": "https://csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html",
+          "take": "Frames the launch in the context of broader AI-safety concerns around capable offensive-security models."
+        },
+        {
+          "source": "Startuphub.ai",
+          "url": "https://www.startuphub.ai/cybersecurity/gpt-6-2-cyber-hits-82-7-on-exploit-benchmark",
+          "take": "Breaks out the task-level counts (43/52 for GPT-6.2 Cyber, 33/52 for Gemini Titanium) and notes the +6 tasks over Astra at 2.2× the output tokens."
+        },
+        {
+          "source": "AlphaSignal",
+          "url": "https://alphasignal.ai/news/openai-s-gpt-6-2-cyber-finds-and-patches-firmware-exploits-at-93-3-success",
+          "take": "Surfaces the Binary ExploitBench 93.3% figure (vs 26.7% for GPT-6 Cyber) and the RemoteExploitBench 100-vs-0 split against Astra at max reasoning effort."
+        },
+        {
+          "source": "XenoSpectrum",
+          "url": "https://xenospectrum.com/en/openai-gpt-62-cyber-exploitbench/",
+          "take": "Flags the key caveat that every ExploitBench variant supplies the target vulnerability to the model, so these scores measure exploit construction and not bug discovery."
+        }
+      ]
+    }
+  ],
+  "dropped_in_phase": [],
+  "notes": "Enrichment run for 2026-12-25-am. Yesterday-pm had one item (GPT-6.2 Cyber); it survived enrichment with a meaningfully updated summary, why_it_matters and brief after follow-up searches turned up three sets of numbers that were not in the launch post itself: the task-level ExploitBench Plus counts (43/52 and 33/52), the GPT-6.3 Astra comparison (71.2%, +6 tasks for 2.2× tokens), and the Binary/RemoteExploitBench breakdown (93.3% vs predecessor's 26.7%, Astra 91.1%; 100% vs 0% at max reasoning). The construction-vs-discovery caveat that every ExploitBench variant hands the target vulnerability to the model up front is now spelled out. Late-breaking pass: ran two web searches (AI releases Dec 24 2026, Hugging Face trending Dec 24 2026) and one direct fetch of anthropic.com/news. Anthropic page is reachable; newest post is still Dec 21 (already captured), no items dated Dec 22-25. Web searches surfaced only the same Dec 11-21 release cluster already covered in prior snapshots (Opus/Sonnet 5.6, GPT-6.3 Astra, Gemini Helium, Amazon Ergo, Qwen4). Christmas Eve is a low-activity day for lab releases; no verified new Tier-1 items dated Dec 22-25 to add. Other Tier-1 primary sources remain blocked by network policy. Marking partial: true for the restricted fetch surface — the enrichment itself is solid and well-corroborated.",
+  "partial": true
+}
