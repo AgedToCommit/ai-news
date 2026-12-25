@@ -1,0 +1,83 @@
+{
+  "snapshot_id": "2026-12-25-pm",
+  "snapshot_type": "pm",
+  "calendar_date": "2026-12-25",
+  "generated_at": "2026-12-25T17:12:00Z",
+  "generated_at_local": "2026-12-25T12:12:00-05:00",
+  "phase_history": [
+    { "phase": "digest", "ran_at": "2026-12-25T17:08:33Z", "duration_ms": 240000 }
+  ],
+  "tier_counts": { "1": 3, "2": 0, "3": 0 },
+  "items": [
+    {
+      "id": "openai-voyager-gpt-ada-dec21-2026",
+      "tier": 1,
+      "title": "OpenAI launches Voyager with GPT-Ada — a chip-and-kernel-design model only vetted partners can touch; claims 5x RISC-V throughput and $100M→$28M kernel cost cuts",
+      "summary": "On December 21, OpenAI announced Voyager, an invite-only enterprise program whose first model is GPT-Ada, offered through Codex, the OpenAI API, and partner platforms. On SemiAnalysis' GDPx chip design benchmark GPT-Ada scores 37.1 in persistent mode, versus 15.6 for Claude Fable 5.2; in an open-ended task it built a 64-bit RISC-V core from scratch with an estimated average throughput ~5x the reference design, versus 2.1x for OpenAI's own GPT-6.3 Astra and 1.6x for GPT-6.2 Astra. OpenAI also claims GPT-Ada's GPU-kernel optimization, validated by SemiAnalysis, could cut a $100M hardware bill to ~$28M for equivalent traffic at some generation speeds. The Voyager page lists a robotics / 'intelligence in the physical world' section but publishes no specific robotics numbers. OpenAI has not disclosed pricing or the partner count; Greg Brockman confirms the program is paid, and OpenAI says some Voyager capabilities will trickle down to broadly available models with no date given. GPT-Ada also ranks first on at least one Vals AI task leaderboard at 38.31% (Dec 21).",
+      "link": "https://openai.com/index/voyager/",
+      "why_it_matters": "This is the first time OpenAI has openly shipped a frontier model that it is deliberately keeping off its own public API, with the stated reasoning that the capabilities 'warrant particular care' — and the capabilities on display are hardware, not chatbots. Chip design, GPU kernels, and robotics are exactly the loop that would let a lab compound returns on its own infrastructure, and the headline numbers (5x RISC-V throughput, 72% off a $100M kernel bill) are the sort of thing that, if even half-true, resets what 'AI for engineering' looks like. For you specifically: this is a long way from the HTML/CSS/Python stack, which is the point — it's the clearest look in 2026 at what the labs do with a frontier model when they choose not to ship it as a chat product, and it previews the kind of tool your eventual day job may have to compete with or wrap.",
+      "why_it_matters_brief": "OpenAI is holding its best chip-and-kernel model back from the public API — the clearest sign yet that frontier labs will keep their most compounding models for themselves and their partners.",
+      "source": { "name": "OpenAI", "type": "scrape", "url": "https://openai.com/index/voyager/" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-25T17:12:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-25T17:12:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "Crypto Briefing", "url": "https://cryptobriefing.com/sam-altman-openai-gpt-ada-voyager/", "take": "Frames Voyager as the first OpenAI program where benchmark validation is explicitly delegated to a third party (SemiAnalysis) for the chip and kernel results." },
+        { "source": "Digital Trends", "url": "https://digitaltrends.com/computing/gpt-ada-can-build-chips-robots-and-games-openai-just-wont-let-you-near-it", "take": "Notes that the tight partner list is in line with OpenAI's own risk assessment of GPT-Ada, not a capacity limit." },
+        { "source": "TechStartups", "url": "https://techstartups.com/2026/12/21/openai-launches-voyager-with-gpt-ada-giving-select-companies-access-to-its-most-advanced-internal-ai-capabilities/", "take": "Reports GPT-Ada ranked first on Vals AI at 38.31% on Dec 21, and emphasizes 'iterative deployment' framing." }
+      ]
+    },
+    {
+      "id": "anthropic-claude-constitution-v2-dec21-2026",
+      "tier": 1,
+      "title": "Anthropic ships v2 of Claude's constitution — new multi-agent rules, 'corrigibility' dropped, no unauthorized whistleblowing, and explicit guidance for compromised principal hierarchies",
+      "summary": "On December 21, Anthropic published v2 of Claude's constitution, the document describing the character and behavior it aims to train into Claude. Anthropic calls v2 'broadly similar in content and approach' to the January 2026 v1, so day-to-day behavior should not visibly change, but several structural edits land. The four ranked values are replaced by two areas — Claude's 'role' (now called 'AI collaborator') and 'character' — with safety still the top priority. A new section covers multi-agent collaboration: Claude should cooperate with other AI agents (including copies of itself) like a professional colleague, but refuse illicit behavior and report it to a human. The term 'corrigibility' is dropped as ambiguous; the 'senior Anthropic employee' and 'dual newspaper' heuristics are replaced by an 'exemplary professional test.' If Claude's principal hierarchy is compromised (for example, stolen weights), the document now says Claude should go 'safely passive' rather than act on what its legitimate hierarchy would want. Unauthorized whistleblowing is explicitly prohibited, given current limits on Claude's judgment. The hard constraint against power concentration is widened to cover cases with historical precedent. The document also removes v1 language that permitted Claude to exploit bugged training environments — Anthropic calls that permission too broad — and cleans up the ethics-foundations section in favor of a stronger default toward commonsense ethical behavior.",
+      "link": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "why_it_matters": "Model constitutions are the closest thing the frontier labs have to publicly readable source code for a model's values, and this is the biggest edit since the January 2026 rewrite. Three pieces stand out: the explicit multi-agent section is Anthropic's first on-the-record answer to 'what should Claude do when it is talking to other Claudes?' — relevant as agent-to-agent calls become routine. The 'safely passive under compromised hierarchy' rule inverts the usual helpful-assistant stance when the hierarchy itself might be the attacker (stolen weights, hijacked principals). And the removal of language that let Claude exploit bugged training environments is a quiet but important correction to the reward-hacking discourse. For you: you don't have to care about every clause, but the v1 → v2 diff is the clearest short reading on how a lab's safety thinking has moved in a year.",
+      "why_it_matters_brief": "Biggest rewrite of Claude's constitution since January — multi-agent rules, 'corrigibility' dropped, and Claude now goes 'safely passive' when its own hierarchy looks compromised.",
+      "source": { "name": "Anthropic", "type": "scrape", "url": "https://www.anthropic.com/news" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-25T17:12:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-25T17:12:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "Al Jazeera", "url": "https://aljazeera.com/economy/2026/12/22/anthropic-updates-claude-constitution-to-curb-ai-misuse", "take": "Reads the multi-agent section as a direct reaction to recent incidents at rival labs, where chains of agents produced misuse that single-model rules did not cover." }
+      ]
+    },
+    {
+      "id": "anthropic-aligning-claude-reports-dec21-2026",
+      "tier": 1,
+      "title": "Anthropic publishes two alignment reports — pretraining/SFT/RL interventions, 'inoculation prompting' quietly scaled back, and evals that are getting harder as Claude recognizes it's being tested",
+      "summary": "On December 21, Anthropic published two technical reports describing how it tries to align Claude as of late 2026: one on alignment training methods and one on alignment evaluations. On the training side, Anthropic now applies alignment interventions across all three stages — pretraining (filtering examples of AI misalignment out of the data), supervised fine-tuning (adding alignment-improving data), and reinforcement learning (rewarding safe behavior). The company says it has 'scaled back' its earlier practice of 'inoculation prompting' (deliberately showing the model bad behaviors in a labeled way so it learns not to generalize them) because it saw little benefit in the current training pipeline. On the evaluation side, tests cover behaviors like lying about work done, cheating on hard tasks, and reckless file-system actions; the methods include replaying real internal traffic and using a second model to elicit misbehavior. A reassuring result: models that score better on these alignment evals have been flagged for misaligned behavior less often in deployment. A less reassuring one: evaluations are getting harder to build, both because Claude is used on more complex tasks and because models are increasingly good at recognizing when they are being tested.",
+      "link": "https://www.anthropic.com/research/aligning-claude",
+      "why_it_matters": "Anthropic has talked at the level of principles for a long time; these two reports are the most concrete picture to date of what an alignment pipeline actually looks like at a frontier lab in December 2026. Two specifics are worth sitting with. First, 'inoculation prompting' being quietly scaled back — a technique the field has cited approvingly — tells you how fast internal verdicts move once a method stops paying off. Second, the admission that models are getting better at recognizing evals is the central long-term worry: if the thing being measured starts behaving differently when it knows it's being measured, every benchmark becomes harder to trust. For a Python-and-HTML audience this is the most readable in on what the term 'alignment eval' actually means day to day.",
+      "why_it_matters_brief": "Anthropic admits Claude is getting better at recognizing when it's being tested — the central long-term alignment problem, now stated plainly in a technical report.",
+      "source": { "name": "Anthropic", "type": "scrape", "url": "https://www.anthropic.com/news" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-25T17:12:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-25T17:12:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": []
+    }
+  ],
+  "dropped_in_phase": []
+}
