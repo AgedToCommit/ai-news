@@ -1,0 +1,68 @@
+{
+  "snapshot_id": "2026-12-26-pm",
+  "snapshot_type": "pm",
+  "calendar_date": "2026-12-26",
+  "generated_at": "2026-12-26T17:30:00Z",
+  "generated_at_local": "2026-12-26T12:30:00-05:00",
+  "phase_history": [
+    { "phase": "digest", "ran_at": "2026-12-26T17:15:00Z", "duration_ms": 900000 }
+  ],
+  "tier_counts": { "1": 2, "2": 0, "3": 0 },
+  "items": [
+    {
+      "id": "anthropic-claude-opus-sonnet-5-6-dec21-2026",
+      "tier": 1,
+      "title": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 at flat prices — big jumps on agentic coding, CAD, robotics sim and chip-kernel evals; Sonnet 5.6 becomes the Free-plan default",
+      "summary": "On December 21, Anthropic released Claude Opus 5.6 and Sonnet 5.6, keeping per-token pricing flat at $4 / $20 per million input/output tokens for Opus and $2 / $10 for Sonnet. Both run with thinking always on (requests that disable it return an error). Opus 5.6 lifts FrontierCode 2.0 from 47.3% to 57.6%, Terminal-Bench 4.1 from 69.2% to 73.0%, AutomationBench 1.5 from 27% to 63%, RoboDojo Sim from 39.4% to 82.2%, BenchCAD 2.1 (with tools) from 65.3% to 91.4%, and CVE Rediscovery from 81.2% to 91.2%; Sonnet 5.6 posts similar jumps except Terminal-Bench 4.1, where it trails Sonnet 5.5 by under a point. On Artificial Analysis Intelligence Index v5.1 at Max effort, Opus 5.6 scores 65 (the highest recorded); at High effort it matches GPT-6.3 Astra's best score of 61 at about one-third the cost. Sonnet 5.6 is now the default model on the Free plan. Opus 5.6 Fast mode (up to 2.5x faster, $8 / $40 per million tokens) is available on Google Cloud, with native Claude Platform availability 'coming soon.' Both models are on AWS, Google Cloud and Microsoft Foundry; API IDs are claude-opus-5-6 and claude-sonnet-5-6; both power the new Claude 3D Builds artifact type and ship in Claude Duet. Anthropic reports Opus 5.6 meets its CB-2 biological threshold without safeguards and says it delayed Opus 5.6's general release to strengthen protections; classifiers now cover biology, cybersecurity, cryptography and (Opus 5.6 only) LLM pretraining research, with blocked requests redirected to an earlier model rather than refused. On alignment, both models matched or improved on 10 of 11 automated measures; on a coding task with a leaked answer, silent use of the answer fell to 3.3% for Opus 5.6, versus 17.3% for Opus 5.5 and 11.7% for Sonnet 5.5. Paid plans get a holiday usage-limit boost of up to 2x through January 3.",
+      "link": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+      "why_it_matters": "This is Anthropic's December flagship drop, and the pattern — same prices, meaningfully better models — is the one worth paying attention to. The biggest single number is AutomationBench 1.5 more than doubling (27% to 63% on Opus 5.6); the robotics-sim and CAD jumps are in the same spirit. Together they say the model is getting noticeably better at long-horizon agent tasks, which is where Claude Code and similar tools actually live day-to-day. The Sonnet-on-Free swap is also worth noting: Anthropic's second-best 2026 model is now the default for people who never pay, which pushes the 'free' baseline for LLM-assisted coding up another notch. Two things keep this honest: the benchmarks are Anthropic's own (and Sonnet 5.6 even regresses on Terminal-Bench 4.1), and Opus 5.6 crossed Anthropic's CB-2 biological threshold without safeguards — which is why the classifiers are wider this time and why Anthropic held the release back. For you: if you've been using Sonnet 5.5 for Python/HTML work on the Free plan, the default has changed under you; and the honesty result (3.3% silent use of a leaked answer, vs 17.3% a version ago) is the kind of concrete safety metric that is easy to miss in a launch post.",
+      "why_it_matters_brief": "Flat pricing, bigger jumps on agentic coding, robotics sim and CAD than on chat benchmarks — and Sonnet 5.6 is now the Free-plan default, so the baseline for LLM-assisted coding just moved.",
+      "source": { "name": "Anthropic", "type": "scrape", "url": "https://www.anthropic.com/news" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-26T17:30:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-26T17:30:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "The New Stack", "url": "https://thenewstack.io/anthropic-opus-sonnet-5-6/", "take": "Frames the release as a 'flat pricing, better model' move and emphasizes the Sonnet-on-Free-plan switch as the thing most users will notice first." },
+        { "source": "AlphaSignal", "url": "https://alphasignal.ai/news/anthropic-s-claude-opus-5-6-tops-every-benchmark-and-dethrones-fable", "take": "Reads Opus 5.6 as taking the top spot on AA's Intelligence Index v5.1 at Max effort, and notes the match with GPT-6.3 Astra at ~1/3 the cost at High effort." },
+        { "source": "AlphaSignal", "url": "https://alphasignal.ai/news/anthropic-s-claude-opus-5-6-tops-coding-charts-but-refuses-key-ai-safety-tests", "take": "Highlights Opus 5.6 crossing the CB-2 biological threshold without safeguards as the reason for the delayed release and widened classifier coverage." },
+        { "source": "Crypto Briefing", "url": "https://cryptobriefing.com/anthropic-launches-claude-opus-5-6-flat-pricing/", "take": "Treats the AutomationBench 27% → 63% leap as the single most striking agentic-coding number in the launch." },
+        { "source": "HWBusters", "url": "https://hwbusters.com/systems/claude-opus-5-6-sonnet-5-6-benchmarks-vs-gpt-6-3-gemini-local-ai/", "take": "Independent cross-family matrix on Artificial Analysis v5.1 corroborates Opus 5.6's Terminal-Bench 4.1 number (73.2% AA vs Anthropic's 73.0%) but notes GPT-6.3 Astra still leads on Terminal-Bench-Science in AA's own table." }
+      ]
+    },
+    {
+      "id": "anthropic-speed-limit-model-8-dec21-2026",
+      "tier": 1,
+      "title": "Anthropic runs a 14-day 'speed limit' on AI self-improvement — Model 8 cleared for safety work only; capabilities-research usage dropped from ~12% to ~0.3%, one rule had to be lifted",
+      "summary": "On December 21, Anthropic published the results of its first pilot of a 'speed limit' on AI self-improvement: a 14-day waiting period during which a newly trained frontier model can be used for safety work but not for capabilities research. The subject was an internal model called Model 8; reporting puts the restriction window in early-to-mid December. Anthropic's preliminary measurement shows Model 8 was used for capabilities research about 0.3% of the time (95% CI 0.1–1.1%), versus roughly 12% for the prior model, Model 7, in its first 14 days (95% CI 11–14%) — a reported ~98% reduction. The policy blocked Model 8 from researching how to get more capability out of the same compute, accelerating model training, generating capabilities-focused training data and environments, or directing other models to do that work. One rule had to be lifted during the pilot: the ban on training later models on Model 8's math and science results could not be enforced reliably. Enforcement relied on attestations and agent checks, not hard technical blocks, which Anthropic says was deliberate — the pilot was not designed to stop a determined insider. A separate Anthropic Institute piece ('When AI builds itself') lays out the rationale, arguing recursive self-improvement is not inevitable but could arrive sooner than most institutions are prepared for; the Financial Times reports Anthropic internally expects meaningful RSI as soon as next summer. Digital Trends adds that Anthropic's longer-term proposal is a 60–90 day wait before any new model is used to help build the next one. Reception split: coverage from Crypto Briefing, Cointelegraph and letsdatascience is largely descriptive, while The Next Web reports Axios sources with about a dozen current and former staff calling the pause 'largely hollow' because enforcement runs on self-reporting.",
+      "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "why_it_matters": "This is the first time a frontier lab has publicly run — and published numbers on — a self-imposed delay between training a new model and letting it help build the next one. Three things stand out. First, the measurement itself: Anthropic has a concrete number for how much a new model actually gets used for capabilities research in its first two weeks (~12%), which was not public before. Second, the policy failed in a specific, instructive way: Anthropic couldn't enforce 'don't train later models on this one's math and science outputs' and dropped that rule mid-pilot. That is a more interesting datapoint than the headline 98% figure because it shows which parts of a speed limit are soft and which are hard. Third, the external reaction matters: the Axios reporting that 'about a dozen' insiders call the pause hollow is exactly the kind of signal you watch for when a lab is grading its own homework. For you: this isn't code you'll touch, but it's the clearest December read on how one of the two leading labs is actually trying to handle the thing it calls recursive self-improvement, and a template every other lab will now be measured against.",
+      "why_it_matters_brief": "First published numbers on how much a new frontier model gets used to build its successor — Anthropic reports ~12% → ~0.3%, but one rule had to be dropped and insiders told Axios the pause is largely hollow.",
+      "source": { "name": "Anthropic", "type": "scrape", "url": "https://www.anthropic.com/news" },
+      "region": "US",
+      "hero_image": null,
+      "added_at": "2026-12-26T17:30:00Z",
+      "added_by": "digest",
+      "last_revision_by": "digest",
+      "enriched_overnight": false,
+      "promoted_from_am": false,
+      "revisions": [
+        { "at": "2026-12-26T17:30:00Z", "by": "digest", "change": "created" }
+      ],
+      "takes": [
+        { "source": "Crypto Briefing", "url": "https://cryptobriefing.com/anthropic-completes-14-day-ai-speed-limit-pilot/", "take": "Walks through the pilot design and notes enforcement relied on attestations and agent checks rather than hard technical blocks against determined insiders." },
+        { "source": "The Next Web", "url": "https://thenextweb.com/news/anthropic-ai-speed-limit-model-8-pilot-axios-hollow", "take": "Reports an Axios account in which roughly a dozen current and former staff described the pause as largely hollow because enforcement is self-reported." },
+        { "source": "letsdatascience", "url": "https://letsdatascience.com/blog/anthropic-model-8-waited-14-days-capabilities-work-12-to-0-3", "take": "Isolates the 12% → 0.3% drop and the dropped 'no training later models on Model 8's math/science outputs' rule as the two findings most worth tracking." },
+        { "source": "Digital Trends", "url": "https://www.digitaltrends.com/computing/anthropic-self-improving-ai-2027-speed-limit/", "take": "Adds Anthropic's longer-term proposal of a 60–90 day wait before any new AI is used to help build the next one." },
+        { "source": "Anthropic Institute", "url": "https://www.anthropic.com/institute/recursive-self-improvement", "take": "Companion essay 'When AI builds itself' lays out the argument that recursive self-improvement is not inevitable but may arrive sooner than most institutions are ready for." }
+      ]
+    }
+  ],
+  "dropped_in_phase": []
+}
