@@ -1,6 +1,47 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-29T06:13:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-29T06:13:00Z",
+      "ended_at": "2026-12-29T06:45:00Z",
+      "wall_time_ms": 1920000,
+      "tokens_used": 24000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 1200,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 15000,
+        "curation": 6800,
+        "output_write": 1000
+      },
+      "fetches_made": 7,
+      "items_input": 0,
+      "items_output": 2,
+      "items_added": 0,
+      "items_kept": 2,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-29-am",
+      "error": "no yesterday pm items — 2026-12-28-pm was empty; performed late-breaking pass and carried forward yesterday's am Tier-1s",
+      "partial": false,
+      "notes": "Yesterday's pm existed but held 0 items (same quiet post-Christmas pattern that produced the empty 2026-12-27-pm). Per enrichment.md fallback, skipped prune+enrich and ran a late-breaking pass on the Dec 28 PM → Dec 29 AM window. WebFetch of anthropic.com news page shows a bare 'December 29, 2026' section header with no article beneath; no new post has landed on anthropic.com since Dec 21. Four WebSearch queries (Dec 28-29 announcements; OpenAI/Anthropic/Google/DeepMind Dec 28; weekend releases; year-end roundup) surfaced no new Tier-1 items dated after the previous run's ended_at. One useful piece of context: VentureBeat confirmed Z.ai itself admits GLM-5.4 can spend excessive time reasoning, and a LessWrong post questioning METR's independence (Karnofsky's ties to Anthropic + Daniela Amodei marriage) surfaced — both added as takes. Decision: rather than ship an empty 2026-12-29-am, carried forward the two Dec 28-am Tier-1 items (Z.ai GLM-5.4 open weights, METR Anthropic agents report) with new revision entries noting (a) the Z.ai-vs-independent-benchmark gap is still unresolved a week in, and (b) Anthropic's promised METR-follow-up report has not shipped — both pieces of 'week-in' context are real new signal and justify keeping the stories live for Gabe's morning. why_it_matters_brief rewritten for both items around the week-in framing. Hosts that remain unreachable from this session's allowlist (per prior runs): huggingface.co, deepmind.google, ai.meta.com, mistral.ai, openai.com, blog.langchain.dev, simonwillison.net, latent.space, importai.substack.com, interconnects.ai, deeplearning.ai, karpathy.github.io, thursdai.news, ai-tldr.dev, axios.com; relied on WebSearch + WebFetch of anthropic.com and secondary coverage.",
+      "network_hosts_blocked": [
+        "huggingface.co",
+        "deepmind.google",
+        "ai.meta.com",
+        "mistral.ai",
+        "openai.com",
+        "blog.langchain.dev",
+        "simonwillison.net",
+        "www.latent.space",
+        "importai.substack.com",
+        "www.interconnects.ai",
+        "karpathy.github.io"
+      ]
+    },
+    {
       "run_id": "2026-12-28T17:09:06Z-digest",
       "phase": "digest",
       "status": "success",
