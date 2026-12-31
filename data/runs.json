@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-31T06:13:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2026-12-31T06:13:00Z",
+      "ended_at": "2026-12-31T06:28:00Z",
+      "wall_time_ms": 900000,
+      "tokens_used": 16000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 1200,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 11000,
+        "curation": 2500,
+        "output_write": 1300
+      },
+      "fetches_made": 4,
+      "items_input": 0,
+      "items_output": 0,
+      "items_added": 0,
+      "items_kept": 0,
+      "items_dropped": 2,
+      "snapshot_written": "2026-12-31-am",
+      "error": null,
+      "partial": false,
+      "notes": "Yesterday PM (2026-12-30-pm) is empty — fifth-in-a-row sub-task 1 no-op (nothing to prune or enrich). Sub-task 2 (late-breaking) ran three WebSearch queries (Dec 30-31 model releases; Anthropic/OpenAI/DeepMind Dec 30; Qwen/DeepSeek/Mistral/Meta late Dec) and one WebFetch (anthropic.com/news — still Dec 21 as the latest real post, with an empty Dec 31 placeholder label; Dec 21 lineup unchanged: Opus/Sonnet 5.6, speed-limit pilot, constitution update, alignment approach). openai.com, deepmind.google, simonwillison.net, thursdai.news, huggingface.co remain off the session's allowed-network list. No Tier-1/2/3 items dated after the 2026-12-30T17:08Z digest surfaced. Today's AM ships with zero items — the two Tier-1 carry-forwards from Dec 28-30 (Z.ai GLM-5.4, METR Anthropic report) were flagged by the 2026-12-30T06:13Z enrichment to age out if the next cycle also found nothing; today's digest and refresh both did find nothing, so both are recorded in dropped_in_phase. Reader-facing effect: year's-end quiet is now visible on the site rather than being masked by week-old carry-forwards; the stale banner should take over if nothing lands by the next digest."
+    },
+    {
       "run_id": "2026-12-30T17:08:00Z-digest",
       "phase": "digest",
       "status": "success",
