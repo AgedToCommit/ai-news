@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2026-12-31T17:08:00Z-digest",
+      "phase": "digest",
+      "status": "success",
+      "started_at": "2026-12-31T17:08:00Z",
+      "ended_at": "2026-12-31T17:15:00Z",
+      "wall_time_ms": 420000,
+      "tokens_used": 15000,
+      "tokens_breakdown": {
+        "rss_sweep": 800,
+        "scrape_sweep": 0,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 12000,
+        "curation": 1200,
+        "output_write": 1000
+      },
+      "fetches_made": 9,
+      "items_input": 0,
+      "items_output": 0,
+      "items_added": 0,
+      "items_kept": 0,
+      "items_dropped": 0,
+      "snapshot_written": "2026-12-31-pm",
+      "error": null,
+      "partial": false,
+      "notes": "Year-end quiet persists into the third phase of the day. Pass 1 RSS: all five tried feeds (simonwillison.net, interconnects.ai, importai.substack.com, huggingface.co, blog.langchain.dev) failed with ENOTFOUND \u2014 same proxy allowlist state the 2am enrichment and 7am refresh hit. Pass 2 scrape skipped (same hosts out of reach). Pass 5 discovery: four WebSearch queries (Dec 31 model releases; Anthropic/OpenAI/DeepMind Dec 30; Qwen/DeepSeek/Mistral late Dec; Simon Willison late-Dec llm-release tag) returned only mid-December items already known (Mistral 5 Nano/Flash Dec 17, DeepSeek-V4.1-Flash Dec 14, Muse Glimmer 1.5 Dec 18-19, Anthropic Opus/Sonnet 5.6 Dec 21). Nothing dated Dec 22-31 verifiable. PM ships empty; AM already empty \u2014 site will show stale-banner coverage for the holiday gap. No items dropped (nothing to carry forward since this morning's enrichment aged out the last two Tier-1 holds)."
+    },
+    {
       "run_id": "2026-12-31T11:23:40Z-refresh",
       "phase": "refresh",
       "status": "success",
@@ -7493,81 +7521,6 @@
       "error": null,
       "partial": false,
       "notes": "Standard digest path. Pre-flight: kill switch inactive (control.paused=false, digest.enabled=true). Last successful run: 2026-10-02T11:20:00Z-refresh. Today's am file (2026-10-02-am.json) parsed cleanly with 7 items (3 T1, 4 T2): David Luan Amazon exit, Anthropic IPO, Agno, SWE-Rebench, GitHub Copilot (from yesterday's pm, enriched), plus OpenAI Medicare breach and Google Suncatcher (added by refresh). Promotion rule applied: all 7 am items excluded from pm output per default \u2014 no am item has materially deepened in the afternoon window. Ran WebSearch-only sweep (13 queries; WebFetch intentionally skipped \u2014 pattern of EGRESS_BLOCKED on candidate domains observed in prior digest and refresh runs). Items in output: (T1 Global) Gemini 4 Pro leaked benchmarks \u2014 stealth-slot leaks on Arena since mid-September 2026 have hardened into a consistent story: DeepSWE v1.1 88.7%, Terminal-bench 2.1 95.3%, GDPval-AA v2 2064 (only above 2000), OSWorld-2.0 86.8%, leads GPT-6 Astra and Claude Fable 5.1 across software engineering / agentic / reasoning / multimodal; still unofficial; framed for Gabe around (1) wide-spectrum lead rules out single-benchmark explanation, (2) pricing-tier Google picks at launch is the market event (Fable/Astra $10/$50 vs Gemini 3.8 Flash $0.75/$3.75); sources: besthub.dev gemini-4-pro-leaked-benchmarks, cometapi.com, borncity.com, buildfastwithai.com. (T2 Global) MCP matures \u2014 the 2026-07-28 stateless spec (removed Mcp-Session-Id, removed initialize handshake, added Multi Round-Trip Requests, header-based routing, cacheable discovery, extensions framework, Tasks, MCP Apps, auth hardening) plus LangChain v1.4.0 (Sept 3, 2026) bringing MCP into core as langchain.mcp namespace with MCPAdapter means a single Python MCP server now works with Claude / Cursor / Cline / Copilot Agent Mode / LangChain / ChatGPT with no per-client adapter work; framed for Gabe as the write-once-use-everywhere pitch finally being true; sources: modelcontextprotocol.net/specification/2026-07-28/changelog, blog.cloudflare.com/mcp-v2, pub.towardsai.net MCP-grows-up, mer.vin mcps-new-roadmap, changelog.langchain.com langchain-core 1.4.0. (T2 US) Enterprise AI week Oct 6-12 \u2014 ServiceNow World Forum Chicago (Oct 6, AI Control Tower + AI Specialists + Workflow Data Fabric + Context Engine + Action Fabric), Marvell Investor Day (Oct 6, AI-infrastructure growth strategy and chip roadmap), Salesforce Winter '27 (GA Oct 12, auto-enables Agentforce across eligible orgs, Autonomous Voice scheduling, Agentic Commerce Search with 13% conversion lift, two new multi-channel-campaign and lead-nurture agents); framed for Gabe as the clearest week-sized evidence of enterprise AI finishing its move from opt-in pilot to default platform capability; surfaces agent-observability (Langfuse, Arize Phoenix, Opik, OpenInference) as the next space to watch; sources: salesforce.com/news winter-2027, salesforceben.com Agentforce-auto-enable, smallbiztrends.com, thestarrconspiracy.com, citrincooperman.com. (T3 Global) Atria Dawn arXiv paper \u2014 position piece arguing the agent SYSTEM, not the model, is now the superintelligent artifact; proposes separating 'base-model intelligence' from 'agentic intelligence' as measurement categories; connects directly to today's am SWE-Rebench item (standardized 128K-ReAct scaffold deliberately normalizes away the scaffold variable, which Atria Dawn argues is itself an underestimate of real-world agent systems); framed for Gabe as the reframing that explains why 2026 agent tools feel so different and the practical implication to pick agent tools by harness capability (sub-agents, parallel exploration, MCP support, recovery from errors) rather than by base-model benchmark; sources: arxiv.org/pdf/2609.15818, analyticsvidhya.com top-llm-research-papers-2026, magazine.sebastianraschka.com llm-research-papers-2026-part1. Hero images uniformly null (WebFetch egress-blocked on candidate domains). tier_counts {1:1, 2:2, 3:1}. Caps: ~46k/100k tokens, 13/50 fetches, ~10 min wall time \u2014 well under all three. Final: 4 items added, 0 kept, 0 dropped, 4 total in pm snapshot."
-    },
-    {
-      "run_id": "2026-10-02T11:20:00Z-refresh",
-      "phase": "refresh",
-      "status": "success",
-      "started_at": "2026-10-02T11:00:00Z",
-      "ended_at": "2026-10-02T11:20:00Z",
-      "wall_time_ms": 1200000,
-      "tokens_used": 42000,
-      "fetches_made": 20,
-      "items_input": 15,
-      "items_output": 7,
-      "items_added": 2,
-      "items_kept": 5,
-      "items_dropped": 0,
-      "snapshot_written": "2026-10-02-am",
-      "fallback_did_enrichment": false,
-      "error": null,
-      "partial": false
-    },
-    {
-      "run_id": "2026-10-02T06:12:00Z-enrichment",
-      "phase": "enrichment",
-      "status": "success",
-      "started_at": "2026-10-02T06:00:00Z",
-      "ended_at": "2026-10-02T06:12:00Z",
-      "wall_time_ms": 720000,
-      "tokens_used": 48000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 0,
-        "deep_fetch": 0,
-        "discovery_search": 22000,
-        "curation": 20000,
-        "output_write": 6000
-      },
-      "fetches_made": 8,
-      "items_input": 5,
-      "items_output": 5,
-      "items_added": 0,
-      "items_kept": 5,
-      "items_dropped": 0,
-      "snapshot_written": "2026-10-02-am",
-      "error": null,
-      "partial": false,
-      "notes": "Standard enrichment path. Pre-flight: kill switch inactive, enrichment.enabled=true. Last successful run: 2026-10-01T17:11:28Z-digest. Yesterday's pm file (2026-10-01-pm.json) parsed cleanly with 5 items (2 T1, 3 T2). Ran 8 WebSearch queries (WebFetch intentionally skipped \u2014 pattern of EGRESS_BLOCKED on candidate domains from prior runs; WebSearch sufficient for 24h follow-up context). Sub-task 1 (prune+enrich): all 5 yesterday-pm items had meaningful new context from WebSearch and were kept + enriched. Specifically: (T1 US Luan) noted 48h-post-announcement status \u2014 no new venture named yet, consistent with the Suleyman-post-Inflection pattern; minimal update, brief unchanged. (T1 US Anthropic IPO) substantial enrichment \u2014 updated revenue trajectory ($47B run-rate as of May vs. the $30B April figure in the digest; Q1 2026 $4.8B \u2192 Q2 2026 ~$11B quarterly step; investor projections $100-120B end-of-2026), added critical nuance that senior Anthropic executives have NOT set an IPO valuation target even privately (the $100B/$2T is investor/underwriter pitch, not company guidance), Series H detail ($65B raised, $965B post-money, Altimeter/Dragoneer/Greenoaks/Sequoia leading), rewrote the brief. (T2 Global Agno) substantial enrichment \u2014 Agno is the 2025 rebrand of Phidata (lineage detail), AgentOS is FastAPI-based (architectural detail), 23+ LLM providers / 100+ pre-built tool integrations (scope data), v2.6.4 (April 28) and v2.6.3 (early May 2026) feature lists including Team HITL approvals in AgentOS chat, Gmail/Calendar/Mongo/Salesforce/Docling/WikiContextProvider, rewrote brief to lead with Phidata lineage + Team HITL + FastAPI AgentOS. Corrected star count framing (noisy range 39,100\u201342,019). (T2 EU SWE-Rebench) substantial enrichment \u2014 added the Sept 15, 2026 leaderboard top three (Claude Opus 4.6 65.3%, GLM-5 62.8%, GLM-5.1 62.7%), the 21,000+ task full dataset and 860-task Python leaderboard split with pre-built Docker images, the 5-runs-with-standardized-128K-ReAct-scaffold methodology detail, framed the GLM-5/5.1 proximity to Claude Opus 4.6 as the sharpest market-structure signal (US closed-weight lead over Chinese open-weight ~3 points on the hardest-to-game benchmark). Promoted canonical link to nebius.com/blog (primary source). Rewrote brief to lead with concrete leaderboard numbers. (T2 US Copilot) moderate enrichment \u2014 Copilot Edits is now GA (previously preview), Agent Mode with MCP support rolling to all VS Code users (previously preview-gated), Gemini 2.0 Flash and o3-mini joined Copilot Chat with org-wide access control (model-choice surface new). Rewrote brief to lead with out-of-preview rollout. Sub-task 2 (late-breaking): light pass on Tier 1 sources turned up nothing new overnight \u2014 no model release announcements on Oct 1-2 UTC in the AI news stream (checked GPT/Claude/Gemini/Mistral/DeepSeek/Qwen); no Tier 1 lab blog activity surfaced since the Sept 29 David Luan post. Chose not to add placeholder items. 0 late-breaking items added. Final: 5 items output (all 5 kept, all 5 enriched_overnight=true), 0 added, 0 dropped. tier_counts {1:2, 2:3, 3:0} unchanged. Caps: ~48k/100k tokens, 8/30 fetches, 12 min wall time \u2014 well under all three. Hero images uniformly null (WebFetch intentionally skipped; prior-run egress-blocked pattern)."
-    },
-    {
-      "run_id": "2026-10-01T17:11:28Z-digest",
-      "phase": "digest",
-      "status": "success",
-      "started_at": "2026-10-01T17:02:28Z",
-      "ended_at": "2026-10-01T17:11:28Z",
-      "wall_time_ms": 540000,
-      "tokens_used": 42000,
-      "tokens_breakdown": {
-        "rss_sweep": 0,
-        "scrape_sweep": 0,
-        "tier_ranking": 1800,
-        "deep_fetch": 2500,
-        "discovery_search": 24000,
-        "curation": 11000,
-        "output_write": 2700
-      },
-      "fetches_made": 14,
-      "items_input": 12,
-      "items_output": 5,
-      "items_added": 5,
-      "items_kept": 0,
-      "items_dropped": 0,
-      "snapshot_written": "2026-10-01-pm",
-      "error": null,
-      "partial": false,
-      "notes": "Standard digest path. Pre-flight: kill switch inactive, digest.enabled=true. Last successful run: 2026-10-01T11:35:00Z-refresh. Today's am file (2026-10-01-am.json) parsed cleanly with 7 items (3 T1, 4 T2). Promotion rule applied: all 7 am items excluded from pm output per default \u2014 no am item has materially deepened during the afternoon window (Apps SDK developer context, Gemini 4 post-training signal, GPT-6.1 Astra shelved, DeepSeek V4.1 Flash, EU AI Act GPAI enforcement, vLLM vs SGLang, Space Bunny Alpha all stand as the am version). Ran WebSearch-only sweep (12 queries; WebFetch remains EGRESS_BLOCKED on amazon.science, maginative.com, openai.com \u2014 pattern consistent with prior runs). Items in output: (T1 US) David Luan exits Amazon AGI SF Lab \u2014 VP of Autonomy announced via LinkedIn on Tuesday Sept 29 he will leave end of this week; 4 of 5 Adept co-founders now gone from Amazon; Amazon closing a key SF AI site but says top-models work (Nova Act) continues; framed as the pattern-across-AI-acqui-hires story (Microsoft-Inflection, Google-Character, Amazon-Adept) and as a practical API-stability warning for Nova Act; sources: geekwire.com, webpronews.com, feedbagel.com, welcome.ai, teamblind thread. (T1 US) Anthropic IPO filing \u2014 NYT reports underwriters (Goldman, JPMorgan, Morgan Stanley) are telling investors the planned October 2026 Nasdaq offering could raise $100B+ at a ~$2T valuation; would be the largest IPO in history; confidential S-1 filed June 1, 2026; $30B ARR as of April with 10x annual growth for 3 consecutive years; first pure AI-safety company to go public; framed as (1) a public-market pricing signal for the frontier opportunity, (2) a specific calendar item (read the S-1 within weeks), (3) a market test of 'safety-first' vs public incentives; sources: aiweekly.co NYT summary, kucoin.com, bitmex.com Anthropic-IPO-guide, gradually.ai, oga-prod.angelone.in. (T2 Global) Agno Python agent framework \u2014 42,019 GitHub stars as of Sept 2, 2026 (up from 40,629 in June), 424-contributor community, fastest-growing agent framework in 2026 per fast.io / uvik.net / respan.ai comparisons; v2.5.13 (March) added ReliabilityEval + AgentOS session management; v2.6.13 (June 10); positioned as the Python-first, minimal-dependency, imperative-not-graph alternative to LangGraph (15k+ stars, Oct 2025 stable 1.0); direct relevance to Gabe's Python stack; sources: fast.io 8-best-ai-agent-frameworks, uvik.net, enterprisedna.co, rywalker.com, respan.ai agno-vs-langgraph. (T2 EU) SWE-Rebench \u2014 Nebius's continuously-updated SWE-bench variant using a rolling window of fresh GitHub issues sourced after each model's release date to prevent training-data contamination; last updated Sept 15, 2026; positioned against SWE-bench Verified (OpenAI 2024, 500 tasks, now partially leaked); broader context: 2026 agent eval shifted from measuring answers to measuring multi-step execution; early-2026 SWE-bench Verified leaderboard: Devin / Claude extended-thinking / Manus at 60-75%, Cursor / Cline / Codex CLI at 45-60%; framed for Gabe as the contamination-aware reference point when reading benchmark numbers; sources: openhands.dev AI-coding-benchmarks-explained, kdnuggets.com top-10-benchmarks-2026, benchlm.ai swe-rebench, adaline.ai evaluating-ai-agents. (T2 US) GitHub Copilot Agent Mode \u2014 August 2026 release sequence added task-level reasoning controls, code-review effort levels, agent-adoption reporting, Agent Plugins 1.0 across VS Code / GitHub web / Visual Studio / JetBrains; cloud-agent mode runs on ephemeral GH Actions branch and opens a PR; MCP integration pulls full-stack context (DB schemas, repos, docs) through the same protocol as OpenAI Apps SDK (am item #1); framed for Gabe as a shorter on-ramp to agentic coding than installing Cursor or Claude Code separately for someone already on GitHub; sources: neowin.net GitHub-Copilot-agent-mode, dev.to complete-guide-2026, i-programmer.info, convly.ai Copilot-review-2026. Hero images uniformly null (WebFetch egress-blocked on candidate domains). tier_counts {1:2, 2:3, 3:0}. Caps: ~42k/100k tokens, 14/50 fetches, ~9 min wall time \u2014 well under all three. Final: 5 items added, 0 kept, 0 dropped, 5 total in pm snapshot."
     }
   ]
 }
