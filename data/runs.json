@@ -1,6 +1,34 @@
 {
   "runs": [
     {
+      "run_id": "2027-01-02T06:13:00Z-enrichment",
+      "phase": "enrichment",
+      "status": "success",
+      "started_at": "2027-01-02T06:13:00Z",
+      "ended_at": "2027-01-02T06:45:00Z",
+      "wall_time_ms": 1920000,
+      "tokens_used": 18000,
+      "tokens_breakdown": {
+        "rss_sweep": 0,
+        "scrape_sweep": 1200,
+        "tier_ranking": 0,
+        "deep_fetch": 0,
+        "discovery_search": 13000,
+        "curation": 2400,
+        "output_write": 1400
+      },
+      "fetches_made": 6,
+      "items_input": 0,
+      "items_output": 2,
+      "items_added": 2,
+      "items_kept": 0,
+      "items_dropped": 0,
+      "snapshot_written": "2027-01-02-am",
+      "error": "no yesterday pm items — performed mini-digest only",
+      "partial": false,
+      "notes": "Yesterday PM (2027-01-01-pm) is empty (8th in a row starting Dec 26) — sub-task 1 is a no-op (nothing to prune or enrich). Sub-task 2 (late-breaking) ran four WebSearch queries (Jan 2 model announcements; Anthropic/OpenAI/DeepMind Jan 1; Qwen/DeepSeek/Mistral Jan 2027; explicit \"January 1/2 2027\" AI announcements) and two WebFetch calls (anthropic.com/news reachable — placeholder date rolled to \"January 2, 2027\" above the news list with no article beneath, same headerless-slot pattern; ai.google.dev — ENOTFOUND, off-allowlist). Two late-breaking items added. (1) Gemini 3.8 Flash / 3.6 Flash API pricing doubled at the Jan 1 rollover — Google's own pricing page (reported by Forkast, TechRepublic, TechZine, DEV.to, and Hashout) confirms the input $0.75→$1.50 and output $3.75→$7.50 step plus matching Priority/Flex moves. Tier-2 because it's a developer-cost step Gabe's Python scripts could feel. (2) California AB-1609 (customer-service chatbot disclosure), Illinois frontier-AI transparency/governance requirements, and CA CCPA automated-decision-making pre-use notice rules all took effect Jan 1 per Morrison Foerster's 2027 AI regulatory calendar. Tier-3 because it's policy context, not a product ship. No Tier-1 model releases surfaced. openai.com, deepmind.google, simonwillison.net, thursdai.news, huggingface.co remain off the session's allowed-network list — primary-source checks there still rely on WebSearch only. New Year's quiet appears to be lifting at the regulatory/commercial edge even while lab pipelines stay dark."
+    },
+    {
       "run_id": "2027-01-01T17:08:00Z-digest",
       "phase": "digest",
       "status": "success",
